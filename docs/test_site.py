@@ -1,0 +1,69 @@
+"""Offline checks for Mira Val public service landing page (no network calls)."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+import re
+import unittest
+
+PAGE = Path(__file__).with_name("index.html")
+TEXT = PAGE.read_text(encoding="utf-8")
+
+class Tags(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ids = set()
+        self.hrefs = []
+        self.tags = []
+        self.meta = []
+    def handle_starttag(self, name, attrs):
+        attrs = dict(attrs)
+        self.tags.append(name)
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        if name == "a":
+            self.hrefs.append(attrs.get("href", ""))
+        if name == "meta":
+            self.meta.append(attrs)
+
+class LandingPageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.page = Tags()
+        cls.page.feed(TEXT)
+
+    def test_internal_anchors_resolve(self):
+        for href in self.page.hrefs:
+            if href.startswith("#"):
+                self.assertIn(href[1:], self.page.ids)
+
+    def test_no_insecure_links(self):
+        for href in self.page.hrefs:
+            self.assertTrue(href.startswith("#") or href.startswith("mailto:") or href.startswith("https://"), href)
+
+    def test_working_contact(self):
+        inbox = [h for h in self.page.hrefs if h.startswith("mailto:")]
+        self.assertGreaterEqual(len(inbox), 5)
+        self.assertTrue(all(h.startswith("mailto:miravaloff@gmail.com") for h in inbox))
+
+    def test_no_tracking_scripts_or_forms(self):
+        self.assertNotIn("script", self.page.tags)
+        self.assertNotIn("form", self.page.tags)
+        self.assertNotIn("iframe", self.page.tags)
+
+    def test_pricing_and_evidence_are_grounded(self):
+        for s in ("from $49", "from $99", "from $149", "from $199", "52 / 52", "synthetic data", "AI-assisted"):
+            self.assertIn(s.lower(), TEXT.lower())
+
+    def test_starts_with_html5_and_has_accessibility(self):
+        self.assertTrue(TEXT.lstrip().lower().startswith("<!doctype html>"))
+        self.assertIn('lang="en"', TEXT)
+        self.assertIn('name="viewport"', TEXT)
+        self.assertIn("prefers-reduced-motion", TEXT)
+
+    def test_external_urls_have_valid_hosts(self):
+        for href in self.page.hrefs:
+            if href.startswith("https://"):
+                self.assertEqual(urlparse(href).hostname, "github.com")
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08131e">
+  <meta name="description" content="Mira Val builds small, testable Python data-cleaning and automation pilots. CSV, CRM deduplication, webhook QA. Fixed-price scopes from $49.">
+  <title>Mira Val — Python Data & Automation Pilots</title>
+  <style>
+    :root{color-scheme:dark;--ink:#eaf2f5;--muted:#a6bac7;--line:#294252;--accent:#76e0c3;--accent2:#b6caff;--bg:#08131e;--panel:#102332}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#12374b 0%,#08131e 45%);font:16px/1.62 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+    a{color:var(--accent)}a:focus-visible,.button:focus-visible{outline:3px solid #f5cd79;outline-offset:4px}
+    .wrap{max-width:1080px;margin:auto;padding:0 26px}.nav{display:flex;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px;gap:20px;flex-wrap:wrap}
+    .brand{font-weight:800;letter-spacing:.055em;color:var(--ink);text-decoration:none}.mark{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--accent);border-radius:10px;margin-right:9px;color:var(--accent)}
+    .navlinks{display:flex;gap:22px;flex-wrap:wrap}.navlinks a{font-size:14px;text-decoration:none;color:var(--muted)}.navlinks a:hover{color:var(--accent)}
+    .hero{padding:100px 0 88px;display:grid;grid-template-columns:1.5fr 1fr;gap:46px;align-items:center}
+    .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;margin:0 0 19px}
+    h1,h2,h3{line-height:1.16;letter-spacing:-.035em}h1{font-size:clamp(39px,6vw,70px);margin:0 0 22px}h2{font-size:clamp(30px,3.4vw,43px);margin:0 0 15px}h3{font-size:20px;margin:0 0 8px}
+    .hero p{font-size:18px;color:var(--muted);max-width:570px}.buttons{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+    .button{display:inline-flex;align-items:center;justify-content:center;padding:12px 21px;border-radius:9px;text-decoration:none;font-weight:800;border:1px solid #679f99;color:#081b1d;background:var(--accent)}.button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+    .panel{border:1px solid var(--line);background:linear-gradient(150deg,rgba(30,65,79,.55),rgba(12,30,42,.8));border-radius:18px;padding:25px;box-shadow:0 14px 40px #0002}
+    .panel small{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}.code{font:13px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#cbe3ed;overflow-wrap:anywhere}
+    .dot{color:var(--accent)}.separator{border-top:1px solid var(--line);margin:18px 0}.number{font-size:33px;font-weight:900;color:var(--accent)}
+    .section{padding:63px 0}.lead{color:var(--muted);max-width:700px;margin:0 0 30px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .service{background:var(--panel);padding:25px;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}.service p{color:var(--muted);margin:8px 0 20px}.service .footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.price{font-weight:900;font-size:20px;color:var(--accent)}
+    .pill{font-size:12px;font-weight:800;display:inline-block;border:1px solid #437b78;color:var(--accent);padding:4px 9px;border-radius:99px;margin-bottom:10px}
+    .process{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.step{border-top:2px solid var(--accent);padding-top:18px}.step p{color:var(--muted)}
+    .work{border:1px solid var(--line);border-radius:14px;padding:22px}.work p{color:var(--muted)}.work a{overflow-wrap:anywhere}
+    .cta{background:linear-gradient(125deg,#153d4b,#16283e);border:1px solid #3b817a;border-radius:18px;padding:38px}.cta p{color:var(--muted)}footer{padding:24px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    .sr{position:absolute;left:-9999px}ul{padding-left:20px}li{margin:4px 0}
+    @media(max-width:750px){.hero{grid-template-columns:1fr;padding:58px 0}.grid,.process{grid-template-columns:1fr}.hero p{font-size:16px}.panel{max-width:550px}.section{padding:45px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true">MV</span>MIRA VAL</a>
+  <nav class="navlinks" aria-label="Main navigation"><a href="#services">Services</a><a href="#proof">Code & tests</a><a href="#process">Process</a><a href="#contact">Get a quote</a></nav>
+</header>
+<main id="top">
+  <section class="wrap hero" aria-labelledby="headline">
+    <div>
+      <p class="eyebrow">Small projects · Clear scope · Reproducible work</p>
+      <h1 id="headline">Messy data in.<br>Useful results out.</h1>
+      <p>CSV cleanup, CRM consolidation and Python automation pilots with readable code, regression tests and a clear handover. Start with one small, fixed-price milestone.</p>
+      <div class="buttons">
+        <a class="button" href="mailto:miravaloff@gmail.com?subject=Mira%20Val%20%E2%80%94%20pilot%20quote%20request">Request a quote</a>
+        <a class="button secondary" href="https://github.com/helgephoenix/mira-val-python-data-quality">See working code</a>
+      </div>
+    </div>
+    <aside class="panel" aria-label="Public engineering proof">
+      <small>Verified public examples</small>
+      <div class="separator"></div>
+      <div class="number">52 / 52</div>
+      <div>Passing unit tests across three Python demos in published CI</div>
+      <div class="separator"></div>
+      <div class="code"><span class="dot">●</span> CSV dedupe .......... 24 PASS<br><span class="dot">●</span> CRM contacts ........ 13 PASS<br><span class="dot">●</span> Webhook event pilot .. 15 PASS</div>
+      <div class="separator"></div>
+      <a href="https://github.com/helgephoenix/mira-val-python-data-quality/actions/workflows/python-tests.yml">View public GitHub Actions runs</a>
+    </aside>
+  </section>
+  <section class="wrap section" id="services">
+    <p class="eyebrow">Choose a starting point</p>
+    <h2>Focused, affordable pilots</h2>
+    <p class="lead">These are example scopes and indicative starting prices, not instant-checkout products or promises of a final quote.</p>
+    <div class="grid">
+      <article class="service"><div><span class="pill">DATA QA</span><h3>CSV / JSON quality audit</h3><p>Check duplicates, missing values, schema inconsistencies and give you a concrete findings report without modifying originals.</p></div><div class="footer"><span class="price">from $49</span><a href="mailto:miravaloff@gmail.com?subject=CSV%2FJSON%20quality%20audit">Ask about audit</a></div></article>
+      <article class="service"><div><span class="pill">CLEANUP</span><h3>Product CSV cleanup</h3><p>Reproducible deduplication and validation with agreed rules, a cleaned export and a machine-readable audit report.</p></div><div class="footer"><span class="price">from $99</span><a href="mailto:miravaloff@gmail.com?subject=Product%20CSV%20cleanup">Ask about cleanup</a></div></article>
+      <article class="service"><div><span class="pill">CRM OPERATIONS</span><h3>Contact consolidation</h3><p>Normalize CSV exports, merge only safely matched contacts and flag ambiguous conflicts for human review.</p></div><div class="footer"><span class="price">from $149</span><a href="mailto:miravaloff@gmail.com?subject=CRM%20contact%20consolidation">Ask about CRM</a></div></article>
+      <article class="service"><div><span class="pill">AUTOMATION QA</span><h3>Webhook / retry testing</h3><p>Test sale, refund, retry and out-of-order scenarios with synthetic events, an idempotency report and a reproducible fixture runner.</p></div><div class="footer"><span class="price">from $199</span><a href="mailto:miravaloff@gmail.com?subject=Webhook%20automation%20QA">Ask about automation</a></div></article>
+    </div>
+  </section>
+  <section class="wrap section" id="proof">
+    <p class="eyebrow">Inspect before you pay</p>
+    <h2>Source code, not screenshots</h2>
+    <p class="lead">Public examples use <strong>synthetic data only</strong> and have automated tests. They are engineering demonstrations, not claims of completed paid customer projects.</p>
+    <div class="grid">
+      <article class="work"><h3>CSV deduplication</h3><p>Exact-row duplicate removal, original column preservation, atomic export and SHA-256 audit JSON.</p><a href="https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/csv_deduplication">Inspect Python implementation</a></article>
+      <article class="work"><h3>CRM contact reconciliation</h3><p>Conservative normalization; ambiguous matches are flagged rather than silently merged.</p><a href="https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/crm_contacts">Inspect Python implementation</a></article>
+      <article class="work"><h3>Sales & refunds offline QA</h3><p>SQLite event ledger demonstrates deduplicated events, simulated retries and out-of-order refunds.</p><a href="https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/gumroad_airtable_offline_pilot">Inspect offline pilot</a></article>
+      <article class="work"><h3>Automatic test evidence</h3><p>Three independent suites, 52 passing synthetic checks on GitHub Actions. Real integrations still need customer credentials, consent and acceptance testing.</p><a href="https://github.com/helgephoenix/mira-val-python-data-quality/actions">Inspect CI results</a></article>
+    </div>
+  </section>
+  <section class="wrap section" id="process">
+    <p class="eyebrow">No surprises</p><h2>How a pilot works</h2>
+    <div class="process">
+      <div class="step"><h3>01 · Define the input</h3><p>Share format, estimated volume, expected output, constraints, deadline and a small synthetic sample if possible. No customer records or secrets by email initially.</p></div>
+      <div class="step"><h3>02 · Agree on a milestone</h3><p>We confirm price, scope, acceptance tests, revisions and a payment route in writing before any production-data work.</p></div>
+      <div class="step"><h3>03 · Review the result</h3><p>Get a script, example output, test instructions, validation notes and clear limitations. Live deployment is a separate approved step.</p></div>
+    </div>
+  </section>
+  <section class="wrap section" id="contact">
+    <div class="cta">
+      <p class="eyebrow">Next step</p><h2>Tell us about one small task.</h2>
+      <p>Please include your input format, the output you need, approximate record count, budget and deadline. We reply with a scoped proposal rather than asking you to buy a subscription.</p>
+      <div class="buttons"><a class="button" href="mailto:miravaloff@gmail.com?subject=Mira%20Val%20pilot%20inquiry&amp;body=Input%20format%3A%0AApproximate%20size%3A%0AExpected%20output%3A%0ABudget%3A%0ADeadline%3A%0APayment%20method%3A">Email Mira Val</a><a class="button secondary" href="https://github.com/helgephoenix/mira-val-python-data-quality/blob/main/PAID_PILOTS.md">Detailed scope & pricing</a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Mira Val · AI-assisted engineering with human oversight. Examples use synthetic fixtures. No paid-customer history or guaranteed outcomes are asserted. No analytics, tracking or external scripts on this page.</div></footer>
+</body>
+</html>
