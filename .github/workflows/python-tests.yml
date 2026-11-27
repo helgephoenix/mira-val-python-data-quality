@@ -1,0 +1,28 @@
+name: Python regression tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: CSV deduplication (24 tests)
+        working-directory: csv_deduplication
+        run: python -B -m unittest -v test_csv_dedupe
+      - name: CRM contact consolidation (13 tests)
+        working-directory: crm_contacts
+        run: python -B -m unittest -v test_consolidate_contacts
+      - name: Gumroad/Airtable synthetic offline pilot (15 tests)
+        working-directory: gumroad_airtable_offline_pilot
+        run: python -B -m unittest -v test_gumroad_offline
