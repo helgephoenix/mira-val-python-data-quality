@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.key
+*.pem
+*.log
+*.zip
+crm_contacts/sample_output/
+csv_deduplication/cleaned_catalog.csv
+csv_deduplication/cleaned_catalog.csv.report.json

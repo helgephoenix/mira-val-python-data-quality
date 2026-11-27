@@ -1,0 +1,25 @@
+# Mira Val | Python Data Quality Demos
+
+Independent, fully offline Python data-cleaning demos. All datasets are synthetic. This portfolio does not claim previous paid customer delivery. No external APIs, wallets or credentials are required.
+
+## Product CSV deduplication: 24 passing automated tests
+
+Run from the csv_deduplication directory:
+- python -m unittest -v test_csv_dedupe
+- python csv_dedupe.py synthetic_product_catalog.csv cleaned_catalog.csv
+
+Exact-row duplicates are removed by default, with original column order preserved; optional business-key mode must be agreed on before client processing. Includes a SHA-256 audit JSON.
+
+## CRM contacts consolidation: 13 passing automated tests
+
+Run from the crm_contacts directory:
+- python -m unittest -v test_consolidate_contacts
+- python consolidate_contacts.py source_A_synthetic.csv source_B_synthetic.csv --out sample_output
+
+Normalizes columns and contact data, merges only verified matches, flags conflicts and ambiguous matches for human review rather than silently dropping records.
+
+## Scope and safety
+
+Production orders need a written scope, input schema, permission to handle source data, agreed duplicate policy and acceptance criteria. Only synthetic sample data is included in this repository, which is public technical evidence, not a record of paid client engagements.
+
+Python 3.12+, standard library only. MIT-licensed. Project: Mira Val.

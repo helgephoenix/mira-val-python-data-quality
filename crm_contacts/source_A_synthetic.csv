@@ -1,0 +1,5 @@
+Full Name,Email Address,Phone Number,Company
+Alice Example,ALICE@EXAMPLE.COM,+1 (555) 111-2222,Acme Test
+Bob Sample,bob@example.com,555 333 4444,
+Invalid Entry,not-an-email,,Gamma Test
+Drew Demo,,+44 20 9999 8888,Delta Test
