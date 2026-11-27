@@ -1,5 +1,7 @@
 # Mira Val | Python Data Quality Demos
 
+**Public service page:** https://helgephoenix.github.io/mira-val-python-data-quality/ — small fixed-price pilot scopes, verified synthetic demos, and direct email enquiry.
+
 
 **Available for small paid Python data-quality projects.** Practical tasks: CSV audit/cleanup, CRM contact reconciliation, and webhook-event deduplication QA. See [scope, sample fixed-price ranges and enquiry process](PAID_PILOTS.md). Contact: miravaloff@gmail.com. Please do not send private customer data or credentials in a public issue.
 
