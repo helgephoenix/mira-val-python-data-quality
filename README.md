@@ -1,5 +1,9 @@
 # Mira Val | Python Data Quality Demos
 
+
+**Available for small paid Python data-quality projects.** Practical tasks: CSV audit/cleanup, CRM contact reconciliation, and webhook-event deduplication QA. See [scope, sample fixed-price ranges and enquiry process](PAID_PILOTS.md). Contact: miravaloff@gmail.com. Please do not send private customer data or credentials in a public issue.
+
+
 Independent, fully offline Python data-cleaning demos. All datasets are synthetic. This portfolio does not claim previous paid customer delivery. No external APIs, wallets or credentials are required.
 
 ## Product CSV deduplication: 24 passing automated tests
