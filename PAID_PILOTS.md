@@ -19,7 +19,7 @@ Indicative quotes only, **not** automatic purchases, delivery guarantees, or app
 
 Include: (1) file types and approximate number of records, (2) requested output/definition of "done", (3) platform/automation dependencies, (4) budget and deadline, and (5) which payment method you support. We can agree on a small *paid* milestone before handling sensitive production records.
 
-**Evidence:** [public source code and 37 passing unit tests](README.md). Data should stay on customer-controlled storage until handling and confidentiality terms are agreed. Do **not** paste API keys, customer emails, phone numbers, full datasets or credentials into public GitHub issues.
+**Evidence:** [public source code and 52 passing unit tests across three offline samples](README.md). Data should stay on customer-controlled storage until handling and confidentiality terms are agreed. Do **not** paste API keys, customer emails, phone numbers, full datasets or credentials into public GitHub issues.
 
 Questions about a tiny synthetic sample and a quote can be emailed without creating a platform profile.
 

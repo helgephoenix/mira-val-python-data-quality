@@ -22,6 +22,14 @@ Run from the crm_contacts directory:
 
 Normalizes columns and contact data, merges only verified matches, flags conflicts and ambiguous matches for human review rather than silently dropping records.
 
+## Synthetic Gumroad sale/refund -> Airtable idempotency pilot: 15 passing tests
+
+Run from the gumroad_airtable_offline_pilot directory:
+- python -m unittest -v test_gumroad_offline
+- python gumroad_offline.py
+
+Offline SQLite event ledger and Airtable upsert payload simulation cover webhook retries, recovery after a simulated failure, refund updates and out-of-order delivery. **Not a live Gumroad/Airtable connector**; production needs account-owner authorization, event authenticity checks, secure credentials, monitoring and a real end-to-end test with the merchant. No merchant data or API is used.
+
 ## Scope and safety
 
 Production orders need a written scope, input schema, permission to handle source data, agreed duplicate policy and acceptance criteria. Only synthetic sample data is included in this repository, which is public technical evidence, not a record of paid client engagements.
