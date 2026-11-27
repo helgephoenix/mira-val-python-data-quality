@@ -32,6 +32,10 @@ Run from the gumroad_airtable_offline_pilot directory:
 
 Offline SQLite event ledger and Airtable upsert payload simulation cover webhook retries, recovery after a simulated failure, refund updates and out-of-order delivery. **Not a live Gumroad/Airtable connector**; production needs account-owner authorization, event authenticity checks, secure credentials, monitoring and a real end-to-end test with the merchant. No merchant data or API is used.
 
+## Offline n8n event QA example: 29 passing Node.js checks
+
+[View the importable **inactive** n8n three-node workflow and source](n8n_event_qa/README.md). It demonstrates one manual-trigger synthetic fixture with duplicate-event suppression, refund-before-sale reconciliation, invalid-event rejection and an audit summary. The JavaScript logic and exported Code-node snippets pass 29 Node.js checks. **n8n editor/runtime execution is not yet verified.** This is not a live webhook and has no persistent cross-run idempotency.
+
 ## Scope and safety
 
 Production orders need a written scope, input schema, permission to handle source data, agreed duplicate policy and acceptance criteria. Only synthetic sample data is included in this repository, which is public technical evidence, not a record of paid client engagements.

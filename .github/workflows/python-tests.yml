@@ -1,4 +1,4 @@
-name: Python regression tests
+name: Python, landing and n8n example tests
 
 on:
   push:
@@ -26,3 +26,15 @@ jobs:
       - name: Gumroad/Airtable synthetic offline pilot (15 tests)
         working-directory: gumroad_airtable_offline_pilot
         run: python -B -m unittest -v test_gumroad_offline
+      - name: Public landing page structure (7 tests)
+        working-directory: docs
+        run: python -B -m unittest -v test_site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Offline event idempotency and n8n Code-node evaluation (29 tests)
+        working-directory: n8n_event_qa
+        run: |
+          python -B build_workflow.py
+          git diff --exit-code -- mira_event_qa_workflow.json
+          node --test test_event_qa.cjs test_workflow.cjs

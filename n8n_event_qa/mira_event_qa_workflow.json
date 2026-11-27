@@ -1,0 +1,74 @@
+{
+  "name": "Mira Val | Offline Event Idempotency QA (Synthetic)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "mira-manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{events:[{\"event_id\":\"sale_01\",\"order_id\":\"order_01\",\"type\":\"sale\",\"amount_cents\":7500,\"occurred_at\":\"2026-11-28T00:00:00.000Z\"},{\"event_id\":\"refund_02\",\"order_id\":\"order_02\",\"type\":\"refund\",\"amount_cents\":2000,\"occurred_at\":\"2026-11-28T00:01:00.000Z\"},{\"event_id\":\"sale_02\",\"order_id\":\"order_02\",\"type\":\"sale\",\"amount_cents\":5000,\"occurred_at\":\"2026-11-28T00:02:00.000Z\"},{\"event_id\":\"sale_01\",\"order_id\":\"order_01\",\"type\":\"sale\",\"amount_cents\":7500,\"occurred_at\":\"2026-11-28T00:00:00.000Z\"},{\"event_id\":\"refund_03\",\"order_id\":\"order_03\",\"type\":\"refund\",\"amount_cents\":1500,\"occurred_at\":\"2026-11-28T00:04:00.000Z\"}]}}];"
+      },
+      "id": "mira-fixture",
+      "name": "Generate Synthetic Events",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        450,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "\"use strict\";\n\n// Deterministic, in-memory QA fixture: not a production webhook service.\n// All data is invented; state resets on every invocation.\nfunction reconcile(events) {\n  if (!Array.isArray(events)) throw new TypeError(\"events must be an array\");\n  const seen = new Set();\n  const orders = new Map();\n  const accepted = [];\n  const duplicate = [];\n  const rejected = [];\n  const pendingRefunds = new Map();\n\n  for (let index = 0; index < events.length; index++) {\n    const e = events[index];\n    const invalid = !e || typeof e !== \"object\" || Array.isArray(e) ||\n      typeof e.event_id !== \"string\" || !/^[A-Za-z0-9_-]{1,60}$/.test(e.event_id) ||\n      typeof e.order_id !== \"string\" || !/^[A-Za-z0-9_-]{1,60}$/.test(e.order_id) ||\n      ![\"sale\", \"refund\"].includes(e.type) ||\n      !Number.isSafeInteger(e.amount_cents) || e.amount_cents <= 0 ||\n      !Number.isFinite(Date.parse(e.occurred_at)) ||\n      new Date(e.occurred_at).toISOString() !== e.occurred_at;\n    if (invalid) {\n      rejected.push({ index, reason: \"INVALID_EVENT\" });\n      continue;\n    }\n    // Event IDs are idempotency keys only inside this single fixture run.\n    if (seen.has(e.event_id)) {\n      duplicate.push({ index, event_id: e.event_id });\n      continue;\n    }\n    seen.add(e.event_id);\n    if (e.type === \"sale\") {\n      if (orders.has(e.order_id)) {\n        rejected.push({ index, event_id: e.event_id, reason: \"MULTIPLE_SALES_PER_ORDER\" });\n        continue;\n      }\n      const record = { order_id: e.order_id, sale_cents: e.amount_cents, refunded_cents: 0 };\n      orders.set(e.order_id, record);\n      accepted.push({ index, event_id: e.event_id, status: \"SALE_RECORDED\" });\n      const pending = pendingRefunds.get(e.order_id) || [];\n      for (const pendingEvent of pending) {\n        if (record.refunded_cents + pendingEvent.amount_cents > record.sale_cents) {\n          rejected.push({ index: pendingEvent.index, event_id: pendingEvent.event_id, reason: \"REFUND_EXCEEDS_SALE\" });\n        } else {\n          record.refunded_cents += pendingEvent.amount_cents;\n          accepted.push({ index: pendingEvent.index, event_id: pendingEvent.event_id, status: \"PENDING_REFUND_SETTLED\" });\n        }\n      }\n      pendingRefunds.delete(e.order_id);\n    } else {\n      const order = orders.get(e.order_id);\n      if (!order) {\n        const q = pendingRefunds.get(e.order_id) || [];\n        q.push({ index, event_id: e.event_id, amount_cents: e.amount_cents });\n        pendingRefunds.set(e.order_id, q);\n        continue;\n      }\n      if (order.refunded_cents + e.amount_cents > order.sale_cents) {\n        rejected.push({ index, event_id: e.event_id, reason: \"REFUND_EXCEEDS_SALE\" });\n      } else {\n        order.refunded_cents += e.amount_cents;\n        accepted.push({ index, event_id: e.event_id, status: \"REFUND_RECORDED\" });\n      }\n    }\n  }\n\n  const pending = [...pendingRefunds.values()].flat().map(e => ({\n    index: e.index, event_id: e.event_id, reason: \"WAITING_FOR_SALE\"\n  }));\n  const rows = [...orders.values()].sort((a, b) => a.order_id.localeCompare(b.order_id));\n  const net_cents = rows.reduce((sum, r) => sum + r.sale_cents - r.refunded_cents, 0);\n  return {\n    summary: { input_events: events.length, accepted: accepted.length,\n      duplicate: duplicate.length, rejected: rejected.length,\n      pending: pending.length, orders: rows.length, net_cents },\n    orders: rows, accepted, duplicate, rejected, pending\n  };\n}\nconst incoming = $input.first().json.events;\nreturn [{json:reconcile(incoming)}];\n"
+      },
+      "id": "mira-validator",
+      "name": "Validate and Reconcile (In Memory)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        320
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Generate Synthetic Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Synthetic Events": {
+      "main": [
+        [
+          {
+            "node": "Validate and Reconcile (In Memory)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [],
+  "pinData": {}
+}
