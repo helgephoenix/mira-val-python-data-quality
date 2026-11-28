@@ -45,6 +45,25 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(report['issues'], {'duplicate_header': 1,
                          'missing_required_column': 1, 'missing_required_value': 1})
 
+    def test_streaming_large_input(self):
+        # A generator cannot be rewound and never stores the complete dataset.
+        def lines():
+            yield 'id,email\n'
+            for i in range(100000):
+                yield f'{i},example@example.org\n'
+        self.assertEqual(audit(lines(), ['id', 'email']),
+                         {'valid': True, 'rows_read': 100000, 'issues': {}})
+
+    def test_streaming_late_error(self):
+        def lines():
+            yield 'id,email\n'
+            for i in range(10000):
+                yield f'{i},example@example.org\n'
+            yield '10000,\n'
+        self.assertEqual(audit(lines(), ['email']),
+                         {'valid': False, 'rows_read': 10001,
+                          'issues': {'missing_required_value': 1}})
+
     def test_no_data_in_report(self):
         self.assertNotIn('SECRET', repr(self.check('id\nSECRET,extra\n')))
 
