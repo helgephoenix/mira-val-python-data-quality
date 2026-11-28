@@ -16,10 +16,13 @@ def audit(stream, required=()):
             issues['missing_header'] += 1
         else:
             issues['empty_header'] += sum(not name.strip() for name in header)
-            issues['duplicate_header'] += len(header) - len(set(header))
-            missing = set(required) - set(header)
+            header_counts = Counter(header)
+            issues['duplicate_header'] += len(header) - len(header_counts)
+            missing = set(required) - header_counts.keys()
             issues['missing_required_column'] += len(missing)
-            positions = [header.index(name) for name in required if name not in missing and header.count(name) == 1]
+            required_set = set(required)
+            positions = [i for i, name in enumerate(header)
+                         if name in required_set and header_counts[name] == 1]
             for row in reader:
                 rows += 1
                 if len(row) != len(header):

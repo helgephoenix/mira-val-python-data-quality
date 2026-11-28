@@ -35,6 +35,16 @@ class ContractTests(unittest.TestCase):
     def test_bad_quotes(self):
         self.assertEqual(self.check('id\n"unterminated')['issues'], {'invalid_csv_or_encoding': 1})
 
+    def test_wide_required_schema(self):
+        names = [f'col{i}' for i in range(4096)]
+        content = ','.join(names) + '\n' + ','.join(['x'] * len(names)) + '\n'
+        self.assertTrue(self.check(content, reversed(names))['valid'])
+
+    def test_duplicate_required_header_and_missing_value(self):
+        report = self.check('id,id,email\n,,\n', ['id', 'email', 'absent'])
+        self.assertEqual(report['issues'], {'duplicate_header': 1,
+                         'missing_required_column': 1, 'missing_required_value': 1})
+
     def test_no_data_in_report(self):
         self.assertNotIn('SECRET', repr(self.check('id\nSECRET,extra\n')))
 
