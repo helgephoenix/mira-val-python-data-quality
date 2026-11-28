@@ -90,3 +90,12 @@ test("never sends network calls or stores customer data", () => {
   const source = require("node:fs").readFileSync(require("node:path").join(__dirname, "page.js"), "utf8");
   assert.doesNotMatch(source, /\bfetch\s*\(|XMLHttpRequest|localStorage|sessionStorage|navigator\.sendBeacon/);
 });
+
+test("static planner forbids form posts and third-party scripts", () => {
+  const html = require("node:fs").readFileSync(require("node:path").join(__dirname, "index.html"), "utf8");
+  assert.ok(html.includes("connect-src 'none'"));
+  assert.ok(html.includes("form-action 'none'"));
+  assert.ok(html.includes('<script src="./logic.js" defer></script>'));
+  assert.ok(html.includes('<script src="./page.js" defer></script>'));
+  assert.doesNotMatch(html, /<iframe\b|<form[^>]+action=|googletagmanager|analytics|stripe\.com/i);
+});
