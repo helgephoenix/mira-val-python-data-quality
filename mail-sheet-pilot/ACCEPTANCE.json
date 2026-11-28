@@ -1,0 +1,78 @@
+{
+  "device": "Acer DESKTOP-GCBBDJS",
+  "input_12": {
+    "attachments_extracted": false,
+    "conflicting_message_ids": 0,
+    "duplicates_skipped": 0,
+    "include_text": false,
+    "input_files": 12,
+    "network_calls": 0,
+    "note": "Synthetic-demo tool. Inspect any optional free text before sharing; pattern redaction is not a PII guarantee.",
+    "review_counts": {
+      "ATTACHMENT_NOT_PROCESSED": 1
+    },
+    "rows_exported": 12,
+    "schema": "mira.email_sheet.audit.v1",
+    "sender_refs_stable_between_runs": false
+  },
+  "input_300": {
+    "attachments_extracted": false,
+    "conflicting_message_ids": 0,
+    "duplicates_skipped": 6,
+    "include_text": false,
+    "input_files": 300,
+    "network_calls": 0,
+    "note": "Synthetic-demo tool. Inspect any optional free text before sharing; pattern redaction is not a PII guarantee.",
+    "review_counts": {
+      "ATTACHMENT_NOT_PROCESSED": 10
+    },
+    "rows_exported": 294,
+    "schema": "mira.email_sheet.audit.v1",
+    "sender_refs_stable_between_runs": false
+  },
+  "no_client_data": true,
+  "no_paid_api": true,
+  "no_private_mira_core": true,
+  "privacy_check": "subject/excerpt omitted; sender refs HMAC pseudonyms; no network calls; fictitious input only",
+  "schema": "mira.sales.mail-sheet.acceptance.v97",
+  "source_hashes": {
+    ".gitignore": "eaae695ba9bb5d85b3c79ecb629bc3a66329db96cf035e6579d76f69802c83a8",
+    "GITHUB_WORKFLOW.yml": "aa47dceebf7e18c5e305ea297d2def636a67b459007dfcfc3d928febff5bc88b",
+    "LICENSE": "fbeb94a359033b243d04f8a5ce123cd456d68545eda4704ccff811fdc7b4d28b",
+    "README.md": "dd50656bba56897f5f48e5b7a6ba90f15351b8bbe68dab61f3dcb7659e405250",
+    "TESTS.txt": "4692fb12256374df1523d35c027f3716f05693006cd17a81198a172de9cc4787",
+    "fixtures/synthetic_00000.eml": "2d4903118bc5090933ced4d7ed8937125bd6f8dce4282345e952891296b46634",
+    "fixtures/synthetic_00001.eml": "c04e72104bcd4483bbf652712e9279860919459a334233aae0220543a9ab562a",
+    "fixtures/synthetic_00002.eml": "ab25103c02a11da5ad3a372506830f2ee0e436c42983450cb0572ea1448bd67f",
+    "fixtures/synthetic_00003.eml": "ddfc48a750ceea68aee2f4e3c124619824ad481b3463193c0cdcebfd3626b14c",
+    "fixtures/synthetic_00004.eml": "f52ee7dd23cb28e682d522b0c96e24abaf76da5802d1e0b0320a29994e7ca4bc",
+    "fixtures/synthetic_00005.eml": "881897c9f82503583e3bd0ff724f7c20d54ae5bc5352ba43f7885b76bf93ba59",
+    "fixtures/synthetic_00006.eml": "41d18c986a23f98500d2f959c1c827a2db968788147effa299c9df3c86a01b51",
+    "fixtures/synthetic_00007.eml": "81c6ecbcb514c368c80897086d634a61ef3b7f92579d1df453f40bc94c36b6dd",
+    "fixtures/synthetic_00008.eml": "849fbd8fb239aa8edf00147d52a19d09837aba035e776d07f30341f358c1a7cb",
+    "fixtures/synthetic_00009.eml": "f6a7fdb581b1c63f64dbed2fb05892a2d08a63791569365d3158fc2d868caad9",
+    "fixtures/synthetic_00010.eml": "a3a8703fe732db42fc973f5537b6e32333844e45eaf8d13b18bbf8badc2bcf1a",
+    "fixtures/synthetic_00011.eml": "1c4ca9414dd4153c461b05f65cd3ab37b8550e5ea9f5494f9cd364ffb3d0f1f2",
+    "generate_synthetic.py": "5608dfc1ffbe93c44646914a2f0ea5fee7eddea3a6091ccd600d0134f1f9db02",
+    "mail_sheet.py": "375f53aee94d2d91caaf0458306bad43c1be198e63d7cb00cd6fb663bf975615",
+    "sample-12-audit.json": "181895771446dfe2b68c1fec3a63b3a77ce0f445b3dd69c13d278b4d32ac7094",
+    "sample-12.csv": "88153f03107efe4d44e4f247a422735e2a7a8db359bd7acb16b81c0a4275e662",
+    "sample-300-audit.json": "3d33de25d27e182f78c175b76f74b26eaffb0a95721d1851b6f8bfc727b6819f",
+    "sample-300.csv": "5057c1c2f52bb6450eed575d244ed8516ad28ef481b6286173b8ae8999c1f90d",
+    "test_generator.py": "7dd332b78b801f7b0a3156b55f1ed169e5a2f4656b171d4402ab9e5f0719898b",
+    "test_mail_sheet.py": "56604affbfffcbad7009be9d006a90c7a1ff89dfd8c03a627c42027bb9746072"
+  },
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "unit_tests": {
+    "errors": 0,
+    "failures": 0,
+    "seconds": 3.873,
+    "skipped": 1,
+    "total": 52
+  },
+  "warnings": [
+    "Synthetic demo, not paid client project or production deployment",
+    "Regex opt-in text redaction is incomplete, human review required",
+    "One Windows symlink test skipped when unprivileged"
+  ]
+}
