@@ -8,6 +8,19 @@
 
 Independent, fully offline Python data-cleaning demos. All datasets are synthetic. This portfolio does not claim previous paid customer delivery. No external APIs, wallets or credentials are required.
 
+## Installable CSV contract validator
+
+[CSV Contract v0.1.0](csv_contract/README.md) checks UTF-8 CSV files before imports or migrations. It reports structural errors and missing required fields without including raw cell values. It has no runtime dependencies.
+
+From the repository root, in a Python 3.12+ virtual environment:
+
+```sh
+python -m pip install .
+mira-csv-contract example.csv --required id
+```
+
+A nonzero exit code can stop a pipeline before ingestion. See [integration examples](csv_contract/INTEGRATION.md) and [contributing guidelines](CONTRIBUTING.md). This package is available from source; it is not yet published to PyPI.
+
 ## Product CSV deduplication: 24 passing automated tests
 
 Run from the csv_deduplication directory:

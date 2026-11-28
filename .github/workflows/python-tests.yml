@@ -44,3 +44,19 @@ jobs:
           python -B build_workflow.py
           git diff --exit-code -- mira_event_qa_workflow.json
           node --test test_event_qa.cjs test_workflow.cjs
+      - name: Offline CSV contract validator
+        working-directory: csv_contract
+        run: python -B -m unittest -v test_csv_contract test_cli
+      - name: Build and smoke-test installable CSV contract wheel
+        run: |
+          python -m pip wheel --no-deps . --wheel-dir "${RUNNER_TEMP}/mira-wheel"
+          python -m venv "${RUNNER_TEMP}/mira-venv"
+          "${RUNNER_TEMP}/mira-venv/bin/python" -m pip install --no-index --no-deps "${RUNNER_TEMP}"/mira-wheel/*.whl
+          printf 'id,email\n1,example@example.org\n' > "${RUNNER_TEMP}/valid.csv"
+          "${RUNNER_TEMP}/mira-venv/bin/mira-csv-contract" "${RUNNER_TEMP}/valid.csv" --required id
+          printf 'id,email\n1,\n' > "${RUNNER_TEMP}/invalid.csv"
+          set +e
+          "${RUNNER_TEMP}/mira-venv/bin/mira-csv-contract" "${RUNNER_TEMP}/invalid.csv" --required email
+          code=$?
+          set -e
+          test "$code" -eq 1
