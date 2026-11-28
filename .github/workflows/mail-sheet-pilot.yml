@@ -1,0 +1,34 @@
+name: Mail-to-Sheet synthetic pilot tests
+
+on:
+  pull_request:
+    paths:
+      - "mail-sheet-pilot/**"
+      - ".github/workflows/mail-sheet-pilot.yml"
+  push:
+    branches: [main]
+    paths:
+      - "mail-sheet-pilot/**"
+      - ".github/workflows/mail-sheet-pilot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit and synthetic-batch tests
+        working-directory: mail-sheet-pilot
+        run: python -m unittest -q test_mail_sheet test_generator
+      - name: Produce small privacy-first example
+        working-directory: mail-sheet-pilot
+        run: |
+          python generate_synthetic.py --out /tmp/mira-synthetic --count 12
+          python mail_sheet.py /tmp/mira-synthetic --csv /tmp/mira-example.csv --audit /tmp/mira-audit.json
