@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta name="description" content="A private, in-browser planner for a small Mira Val CSV, CRM or webhook QA pilot. No account, tracking, or data upload.">
+  <title>Plan a small QA pilot | Mira Val</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08131e;--panel:#102332;--edge:#305061;--ink:#ebf4f7;--muted:#afc5cf;--mint:#76e0c3;--gold:#ffda90}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#15374a,var(--bg) 56%);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
+    a{color:var(--mint)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .wrap{max-width:1030px;margin:0 auto;padding:0 24px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:26px;padding-bottom:24px}
+    .brand{font-weight:800;letter-spacing:.1em;color:var(--ink);text-decoration:none}header nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+    main{padding:32px 0 70px}.eyebrow{font-weight:800;text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:var(--mint)}
+    h1{font-size:clamp(35px,5vw,60px);line-height:1.08;letter-spacing:-.05em;margin:12px 0 22px}h2{font-size:23px;margin:0 0 12px;line-height:1.3}
+    .lead{max-width:760px;color:var(--muted);font-size:18px}.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);gap:24px;margin-top:36px}
+    .panel{background:var(--panel);border:1px solid var(--edge);border-radius:18px;padding:28px;box-shadow:0 15px 45px #0003}
+    label{font-weight:650;display:block;margin:20px 0 8px}select,input[type=number]{width:100%;background:#091924;color:var(--ink);border:1px solid #547483;border-radius:8px;padding:12px 14px;font:inherit}
+    .check{display:flex;align-items:start;gap:10px;font-size:15px;font-weight:500;line-height:1.5;margin:14px 0}.check input{width:18px;height:18px;accent-color:var(--mint);flex:none;margin-top:3px}
+    .note{color:var(--muted);font-size:14px;line-height:1.55;margin:8px 0}.warning{color:var(--gold)}
+    button,.button{display:inline-flex;align-items:center;justify-content:center;min-height:45px;border-radius:9px;font-size:16px;font-weight:800;padding:10px 20px;text-decoration:none;cursor:pointer}
+    button{border:1px solid var(--mint);background:var(--mint);color:#082021;margin-top:22px}
+    .button{background:transparent;color:var(--ink);border:1px solid #568277;margin-top:12px}
+    .status{margin-top:22px;border-top:1px solid var(--edge);padding-top:20px;min-height:42px;color:var(--muted)}
+    .status strong{color:var(--ink)}.steps{padding-left:20px}.steps li{margin:13px 0;color:var(--muted)}
+    .price{font-size:25px;color:var(--mint);font-weight:900}.foot{border-top:1px solid var(--edge);padding:28px 0 50px;color:var(--muted);font-size:13px}
+    [hidden]{display:none!important}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}.panel{padding:21px}header{align-items:start}h1{font-size:39px}main{padding-top:8px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="https://helgephoenix.github.io/mira-val-python-data-quality/">MIRA VAL / PUBLIC DEMO</a>
+    <nav aria-label="Navigation">
+      <a href="https://helgephoenix.github.io/mira-val-python-data-quality/">Services</a>
+      <a href="https://uvxmv2fxyt3s.run.agentplace.io/">Chat with the demo agent</a>
+      <a href="https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/public_intake">Source &amp; safeguards</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <p class="eyebrow">Privacy-first / scope before price</p>
+    <h1>Plan a small QA pilot.<br>Keep your real data private.</h1>
+    <p class="lead">Choose a service and share only high-level metadata. This page runs in your browser, has no tracking or submission endpoint, and never stores your answers. When ready, it creates a draft in your own email application—nothing is sent until you choose to send it.</p>
+    <div class="grid">
+      <section class="panel" aria-labelledby="formheading">
+        <h2 id="formheading">1. Outline the task</h2>
+        <form id="intake" autocomplete="off">
+          <label for="service">Type of help</label>
+          <select id="service" name="service" required>
+            <option value="">Choose a small pilot</option>
+            <option value="csv_audit">CSV / JSON quality audit — indicative from $49</option>
+            <option value="crm_reconciliation">CRM contact reconciliation — indicative from $149</option>
+            <option value="webhook_qa">Webhook retry / idempotency QA — indicative from $199</option>
+          </select>
+          <label for="volume">Approximate number of synthetic rows or events (optional)</label>
+          <input id="volume" name="volume" type="number" inputmode="numeric" min="0" max="10000000" step="1" placeholder="e.g., 500">
+          <p class="note">A count, not an upload. Do not enter names, emails, messages, file contents or API addresses.</p>
+          <label for="criteria">Are measurable acceptance criteria already defined?</label>
+          <select id="criteria" name="criteria" required>
+            <option value="">Choose one</option>
+            <option value="yes">Yes, I have specific tests or an expected output</option>
+            <option value="no">Not yet, I need help defining them</option>
+          </select>
+          <label class="check"><input id="synthetic" type="checkbox"> I will use entirely synthetic examples, not actual customer records.</label>
+          <label class="check"><input id="personal" type="checkbox"> My proposed input contains real customer or personal records.</label>
+          <label class="check"><input id="credentials" type="checkbox"> My proposed input contains passwords, API keys or access tokens.</label>
+          <p class="note warning">If either sensitive-data box is checked, this planner will stop. Never paste or attach sensitive material here or in the first email.</p>
+          <button type="submit">Create a safe enquiry draft</button>
+        </form>
+        <div id="result" class="status" role="status" aria-live="polite">No data has been sent or stored.</div>
+        <a id="emailDraft" class="button" hidden>Open email draft</a>
+      </section>
+      <aside class="panel" aria-labelledby="sideheading">
+        <h2 id="sideheading">2. What happens next?</h2>
+        <ol class="steps">
+          <li>We review the approximate scope, synthetic fixtures and the acceptance criteria.</li>
+          <li>A human confirms a non-binding quote, availability and an authorized payment route.</li>
+          <li>Only after agreement do we discuss an approved way to handle any production data.</li>
+        </ol>
+        <p class="price">No payment collected</p>
+        <p class="note">This is an independent, human-reviewed project, not a registered enterprise or a claim of previous paid-client deployments.</p>
+        <h2>Prefer a conversation?</h2>
+        <p class="note">Try the <a href="https://uvxmv2fxyt3s.run.agentplace.io/">public demo agent</a> using synthetic examples only. It cannot take payment, book meetings or access private systems.</p>
+        <p class="note">The <a href="https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/public_intake">open-source Python intake contract</a> demonstrates the same conservative metadata handling with automated tests.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap foot">Mira Val — public, synthetic demonstration only. No analytics, remote forms, embedded chat widgets or payment processing on this page.</footer>
+  <script src="./logic.js" defer></script>
+  <script src="./page.js" defer></script>
+</body>
+</html>
