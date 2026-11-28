@@ -1,0 +1,10 @@
+# Never commit raw real emails, secrets, or generated production data.
+*.key
+*.pem
+.env
+__pycache__/
+*.pyc
+.private/
+real-input/
+real-output/
+bench-input/
