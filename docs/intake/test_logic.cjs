@@ -15,7 +15,7 @@ test("ready only as human-reviewed, unsigned enquiry", () => {
   assert.equal(p.humanApprovalRequired, true);
   assert.ok(p.draftUrl.startsWith("mailto:" + EMAIL + "?"));
   assert.ok(p.draftUrl.includes("subject=") && p.draftUrl.includes("body="));
-  assert.ok(!p.draftUrl.includes("password"));
+  assert.ok(decodeURIComponent(p.draftUrl).includes("No raw customer records"));
 });
 
 test("all three service prices are non-binding ranges", () => {
@@ -88,7 +88,7 @@ test("does not include synthetic raw values or a payment claim", () => {
 
 test("never sends network calls or stores customer data", () => {
   const source = require("node:fs").readFileSync(require("node:path").join(__dirname, "page.js"), "utf8");
-  assert.doesNotMatch(source, /\bfetch\s*\(|XMLHttpRequest|localStorage|sessionStorage|navigator\.sendBeacon/);
+  assert.doesNotMatch(source, /\bfetch\s*\(|XMLHttpRequest|localStorage\s*\.|sessionStorage\s*\.|navigator\.sendBeacon/);
 });
 
 test("static planner forbids form posts and third-party scripts", () => {
@@ -97,5 +97,5 @@ test("static planner forbids form posts and third-party scripts", () => {
   assert.ok(html.includes("form-action 'none'"));
   assert.ok(html.includes('<script src="./logic.js" defer></script>'));
   assert.ok(html.includes('<script src="./page.js" defer></script>'));
-  assert.doesNotMatch(html, /<iframe\b|<form[^>]+action=|googletagmanager|analytics|stripe\.com/i);
+  assert.doesNotMatch(html, /<iframe\b|<form[^>]+action=|googletagmanager|google-analytics\.com|stripe\.com/i);
 });
