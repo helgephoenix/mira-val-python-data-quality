@@ -8,6 +8,12 @@
 
 Independent, fully offline Python data-cleaning demos. All datasets are synthetic. This portfolio does not claim previous paid customer delivery. No external APIs, wallets or credentials are required.
 
+## Public QA agent and metadata-only intake
+
+The [public QA intake agent](https://uvxmv2fxyt3s.run.agentplace.io/) is a **separate, limited demo** for discussing CSV, CRM and webhook QA. It is not a privileged service and it has no access to private tools, personal conversations, production data or accounts. Never send it secrets or real customer records. A person must review any proposed scope, schedule or payment arrangement.
+
+The reusable [public metadata-only intake contract](public_intake/README.md) is an offline Python 3.12+ example with **14 regression tests**. It blocks sensitive input flags and unexpected fields, does not echo raw input values, never books or charges, and always requires human approval. It is **not** an automated data-loss-prevention product or a substitute for a real security review.
+
 ## Installable CSV contract validator
 
 [CSV Contract v0.1.0](csv_contract/README.md) checks UTF-8 CSV files before imports or migrations. It reports structural errors and missing required fields without including raw cell values. It has no runtime dependencies.
