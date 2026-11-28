@@ -26,6 +26,12 @@ jobs:
       - name: Gumroad/Airtable synthetic offline pilot (15 tests)
         working-directory: gumroad_airtable_offline_pilot
         run: python -B -m unittest -v test_gumroad_offline
+      - name: Synthetic text-insights analyzer (10 tests)
+        working-directory: synthetic_text_insights
+        run: python -B -m unittest -v test_text_insights
+      - name: Synthetic text-insights CSV exporter (5 tests)
+        working-directory: synthetic_text_insights
+        run: python -B -m unittest -v test_export_insights
       - name: Public landing page structure (7 tests)
         working-directory: docs
         run: python -B -m unittest -v test_site
