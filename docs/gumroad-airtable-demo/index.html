@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira Val — Gumroad to Airtable Pilot</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#30405b;--ink:#eaf1fc;--muted:#9baac4;--accent:#5ef2c4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+main{max-width:1060px;padding:36px 22px 65px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(29px,5vw,50px);letter-spacing:-.03em;line-height:1.05;margin:10px 0 20px}
+h2{font-size:20px;margin:0 0 14px}.lead{color:var(--muted);max-width:760px;font-size:17px}.tag{display:inline-block;border:1px solid #527763;border-radius:999px;color:#91f2c9;padding:5px 12px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:30px 0}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.stat strong{display:block;font-size:36px;letter-spacing:-.05em}.stat small{color:var(--muted)}
+.panel{margin:16px 0}.panel p{color:var(--muted)}.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.tablewrap{max-width:100%;overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:#a9bad3;font-weight:600;border-bottom:1px solid var(--line);padding:12px 8px}
+td{border-bottom:1px solid #233047;padding:11px 8px;white-space:nowrap}tr:last-child td{border-bottom:0}
+.good{color:#7beab9}.muted{color:var(--muted)}.hold{color:#f4cc86}
+button,.file-label{display:inline-flex;align-items:center;gap:8px;background:#5ef2c4;border:0;border-radius:9px;padding:11px 16px;color:#081623;font-weight:750;cursor:pointer;font:inherit}
+input[type=file]{display:block;width:100%;border:1px dashed #57718f;padding:12px;color:#bcd2e5;border-radius:12px;margin-top:10px}
+code{color:#b9e8f5}ul{padding-left:22px}li{margin:8px 0}footer{margin-top:35px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;font-size:13px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Mira Val • Verified engineering demonstration</div>
+<h1>Gumroad sales → Airtable records.</h1>
+<p class="lead">Safe CSV import, careful validation and duplicate-proof upserts. Explore a working offline preview prepared with synthetic customer records — not a simulation of paid contract acceptance or actual Airtable connectivity.</p>
+<span class="tag">LOCAL DEMO • NO API CALLS</span>
+<section class="grid" aria-label="Test fixture metrics">
+<div class="stat"><strong id="raw">5</strong><small>CSV rows</small></div>
+<div class="stat"><strong id="unique">4</strong><small>Unique sales</small></div>
+<div class="stat"><strong id="dedup">1</strong><small>Duplicate collapsed</small></div>
+<div class="stat"><strong id="batches">1</strong><small>Upsert batch</small></div>
+</section>
+<div class="grid2">
+<section class="panel">
+<h2>Prepared sales</h2>
+<p>Choose the generated <code>output/airtable-upsert-preview.json</code> to render the actual program output. No data is uploaded; processing is entirely inside your browser.</p>
+<label for="preview"><strong>Load local upsert preview</strong></label>
+<input id="preview" type="file" accept=".json,application/json">
+<p id="message" class="muted" role="status">Showing four synthetic sample records.</p>
+<div class="tablewrap"><table><thead><tr><th>Sale ID</th><th>Product</th><th>Gross</th><th>Refunded</th></tr></thead><tbody id="sales"></tbody></table></div>
+</section>
+<section class="panel">
+<h2>What is already built</h2>
+<ul>
+<li>Python 3.12, no dependencies to install</li>
+<li>Decimal-safe currency conversion and UTC dates</li>
+<li>Conflicting duplicate IDs rejected, exact duplicates collapsed</li>
+<li>Deterministic batches of up to 10 sales</li>
+<li><code>performUpsert</code> keyed by stable <code>Sale ID</code></li>
+<li>Sync checkpoint updates only after Airtable acknowledgment</li>
+<li>10 automated tests passed; 1 privilege-limited skip</li>
+</ul>
+<h2>What is not claimed</h2>
+<p class="hold">No real Airtable write, no access to buyer data and no paid engagement has been confirmed. A buyer-authorized staging test is the next milestone.</p>
+</section>
+</div>
+<section class="panel">
+<h2>Suggested first paid milestone</h2>
+<p><strong>$100 funded staging acceptance</strong> from a proposed $350 fixed project: validate a sanitized Gumroad export, align Airtable fields, complete one authorized staging import and prove that running it twice does not create duplicate sales.</p>
+<p class="muted">The client supplies a staging environment and approves mapping and data handling before any live run. The remaining $250 covers agreed production delivery and handover.</p>
+</section>
+<footer>This page uses synthetic records. It has no external requests, analytics, cookies, fonts or APIs. Open the project README and run the included unit tests for the technical evidence.</footer>
+</main>
+<script>
+'use strict';
+const sample=[
+ {'Sale ID':'sale_001','Product':'Creator Toolkit','Gross Cents':1900,'Currency':'USD','Refunded':false},
+ {'Sale ID':'sale_002','Product':'Automation Workbook','Gross Cents':950,'Currency':'EUR','Refunded':true},
+ {'Sale ID':'sale_003','Product':'Creator Toolkit','Gross Cents':2500,'Currency':'USD','Refunded':false},
+ {'Sale ID':'sale_004','Product':'Template Bundle','Gross Cents':0,'Currency':'GBP','Refunded':false}
+];
+function display(items){
+ const body=document.getElementById('sales');body.replaceChildren();
+ for(const r of items.slice(0,60)){
+  const row=document.createElement('tr');
+  const amount=(Number(r['Gross Cents'])/100).toFixed(2)+' '+String(r.Currency||'');
+  for(const value of [String(r['Sale ID']||''),String(r.Product||''),amount,r.Refunded?'Yes':'No']){
+   const cell=document.createElement('td');cell.textContent=value;row.append(cell);
+  }
+  body.append(row);
+ }
+ document.getElementById('unique').textContent=String(items.length);
+ document.getElementById('batches').textContent=String(Math.ceil(items.length/10));
+}
+display(sample);
+document.getElementById('preview').addEventListener('change',async event=>{
+ const file=event.target.files?.[0];if(!file)return;
+ const status=document.getElementById('message');
+ try{
+  if(file.size>1000000)throw Error('Preview exceeds 1 MB');
+  const data=JSON.parse(await file.text());
+  if(data.schema!=='mira.gumroad-airtable.pilot.v1'||data.performUpsert?.fieldsToMergeOn?.[0]!=='Sale ID'||!Array.isArray(data.requests))throw Error('Unexpected export schema');
+  const rows=data.requests.flatMap(x=>Array.isArray(x.records)?x.records.map(r=>r.fields):[]);
+  if(rows.length>1000||rows.some(x=>typeof x?.['Sale ID']!=='string'))throw Error('Invalid records');
+  display(rows);status.textContent='Loaded '+rows.length+' records from the generated local preview. No network used.';
+  status.className='good';
+ }catch(e){status.textContent='Could not load preview: '+e.message;status.className='hold';}
+});
+</script>
+</body>
+</html>
