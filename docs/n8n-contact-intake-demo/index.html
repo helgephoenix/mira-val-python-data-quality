@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Try Mira Val’s browser-only n8n contact intake simulator and compare scoped services for staging, Sheets or CRM delivery, and Postgres hardening.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mira Val | n8n Contact Intake">
+  <meta property="og:description" content="Inspect sample JSON and simulated responses, then compare three scoped n8n implementation services.">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>Mira Val | n8n Contact Intake Demo &amp; Services</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <div class="brand"><span aria-hidden="true" class="mark">M</span> Mira Val</div>
+    <nav aria-label="On this page"><a href="#demo">Simulator</a><a href="#services">Services</a></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="hero-heading">
+      <div>
+        <p class="eyebrow">Workflow automation / Contact intake</p>
+        <h1 id="hero-heading">Know what gets through your contact form.</h1>
+        <p class="hero-copy">Inspect the JSON an n8n workflow would receive and see why it would accept or reject a submission. Then choose what to build: a staging check, a destination for new leads, or a database that can handle retries.</p>
+        <a class="button primary" href="#demo">Try the simulator <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside class="flow" aria-labelledby="flow-title">
+        <h2 class="eyebrow" id="flow-title">What the starter kit does</h2>
+        <ol role="list">
+          <li><span aria-hidden="true">01</span><div><strong>Receive</strong><p>The starter workflow defines a webhook that expects JSON.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><strong>Validate</strong><p>Check the request shape and required fields.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><strong>Respond</strong><p>Return a status and a machine-readable code.</p></div></li>
+        </ol>
+        <p class="evidence">Source kit v1.0.1: offline static review and synthetic tests only. No live backend, CRM, storage, or client deployments are demonstrated here.</p>
+      </aside>
+    </section>
+
+    <section id="demo" class="demo-band" aria-labelledby="demo-heading">
+      <div class="wrap section-pad">
+        <p class="eyebrow">01 / Interactive demo</p>
+        <h2 id="demo-heading">Inspect an intake request</h2>
+        <p class="section-intro">Edit the sample and run local validation. Or select a preset to see a simulated response for the wrong JSON shape or an invalid field.</p>
+        <p class="disclaimer" id="simulation-notice"><strong>SIMULATION: no data transmitted or stored.</strong> Fictional inputs only. Do not enter personal or confidential information.</p>
+        <p id="sim-unavailable">The simulator needs JavaScript. The service descriptions below are still available.</p>
+        <div class="lab">
+          <fieldset id="sim-controls" class="controls" disabled aria-describedby="simulation-notice">
+            <legend>Sample inputs</legend>
+            <label for="scenario">Response scenario</label>
+            <select id="scenario" aria-describedby="scenario-hint" autocomplete="off">
+              <option value="success" selected>Validate my sample (200 when valid)</option>
+              <option value="bad-body">400 · Invalid JSON body shape</option>
+              <option value="bad-fields">422 · Invalid email field</option>
+            </select>
+            <p class="hint" id="scenario-hint">400 and 422 use fixed fictional requests, never your entries.</p>
+            <div id="editable-fields">
+              <label for="lead-name">Name</label>
+              <input id="lead-name" type="text" maxlength="80" required autocomplete="off" spellcheck="false" aria-invalid="false" aria-describedby="name-error">
+              <p class="error" id="name-error" hidden></p>
+              <label for="lead-email">Email</label>
+              <input id="lead-email" type="email" maxlength="254" required autocomplete="off" spellcheck="false" aria-invalid="false" aria-describedby="email-hint email-error">
+              <p class="hint" id="email-hint">Use a fictional address such as hello@example.test.</p>
+              <p class="error" id="email-error" hidden></p>
+              <label for="lead-message">Message</label>
+              <textarea id="lead-message" rows="3" maxlength="2000" required autocomplete="off" spellcheck="false" aria-invalid="false" aria-describedby="message-error"></textarea>
+              <p class="error" id="message-error" hidden></p>
+            </div>
+            <div class="actions">
+              <button class="button primary" type="button" id="run-simulation">Run simulation</button>
+              <button class="button secondary" type="button" id="load-sample">Load sample</button>
+              <button class="button secondary" type="button" id="clear-simulation">Clear &amp; reset</button>
+            </div>
+          </fieldset>
+          <div class="console" aria-labelledby="console-title">
+            <h3 id="console-title">Request inspector <span class="tag">Local only</span></h3>
+            <div class="console-body">
+              <section aria-labelledby="request-label">
+                <h4 id="request-label">Request body <span>JSON</span></h4>
+                <pre id="request-preview" tabindex="0" aria-labelledby="request-label">No request preview yet.</pre>
+              </section>
+              <section aria-labelledby="response-label">
+                <h4 id="response-label">Simulated response <span>JSON</span></h4>
+                <pre id="response-preview" tabindex="0" aria-labelledby="response-label">No response preview yet.</pre>
+              </section>
+              <p id="run-status" role="status" aria-atomic="true">Ready. No request sent.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="wrap section-pad" aria-labelledby="services-heading">
+      <p class="eyebrow">02 / Implementation services</p>
+      <h2 id="services-heading">Start with the milestone you need</h2>
+      <p class="section-intro">Proposed fixed scopes in USD. Confirm prerequisites and acceptance criteria first. Work starts only after funding. The buyer provides hosting, vendor accounts and access. No work has been funded or delivered through this demo.</p>
+      <div class="packages">
+        <article>
+          <p class="eyebrow">01 / Verify</p>
+          <h3>Staging setup</h3>
+          <p class="price">$149</p>
+          <dl>
+            <dt>Funded milestone</dt><dd>Evidence from one client-provided staging environment: a valid synthetic request and one rejection reach the expected responses.</dd>
+            <dt>Includes</dt><dd>Import and configure one workflow and one same-origin HTTPS route on staging with an existing proxy; hand off a smoke-test checklist.</dd>
+            <dt>Excludes</dt><dd>New infrastructure, live cutover, lead storage, destination integrations and ongoing support.</dd>
+          </dl>
+        </article>
+        <article>
+          <p class="eyebrow">02 / Route</p>
+          <h3>Google Sheets or one CRM</h3>
+          <p class="price">$490</p>
+          <dl>
+            <dt>Funded milestone</dt><dd>One accepted synthetic lead reaches the agreed test destination; one invalid lead is rejected without a destination write.</dd>
+            <dt>Includes</dt><dd>Map name, email and message to one sheet tab or one supported CRM object, configure buyer-provided access in staging, and document the mapping and failure path.</dd>
+            <dt>Excludes</dt><dd>Multiple destinations, bidirectional sync, migrations, vendor fees, database hardening and production rollout.</dd>
+          </dl>
+        </article>
+        <article>
+          <p class="eyebrow">03 / Harden</p>
+          <h3>Postgres hardening</h3>
+          <p class="price">$1450</p>
+          <dl>
+            <dt>Funded milestone</dt><dd>Staging evidence that an identical retry creates no duplicate row or outbox entry and a changed payload with the same ID is rejected.</dd>
+            <dt>Includes</dt><dd>One intake workflow and schema on buyer-provided Postgres: unique submission ID, payload hash, transactional outbox, replay/conflict tests, and a rollback runbook.</dd>
+            <dt>Excludes</dt><dd>Outbox delivery integrations, managed hosting, high availability, legacy migrations, production cutover and on-call support.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+    <section class="contact" aria-labelledby="contact-heading">
+      <div class="wrap contact-inner">
+        <div><p class="eyebrow">03 / Next step</p><h2 id="contact-heading">Discuss a staging milestone</h2><p>The email link opens a draft in your email app. It is not a checkout or a lead form.</p></div>
+        <div class="actions">
+          <a href="mailto:miravaloff@gmail.com?subject=Mira%20Val%20n8n%20staging%20pilot" class="button primary">Email about a staging pilot</a>
+          <a href="https://github.com/helgephoenix/mira-val-python-data-quality" rel="noreferrer" class="button secondary">View Mira Val on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap site-footer"><span>Mira Val</span><span>Independent portfolio demo · No submitted leads</span></footer>
+</body>
+</html>
