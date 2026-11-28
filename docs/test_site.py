@@ -66,7 +66,9 @@ class LandingPageTests(unittest.TestCase):
         for href in self.page.hrefs:
             if href.startswith("https://"):
                 parsed = urlparse(href)
-                self.assertIn(parsed.hostname, {"github.com", "helgephoenix.github.io"})
+                self.assertIn(parsed.hostname, {"github.com", "helgephoenix.github.io", "uvxmv2fxyt3s.run.agentplace.io"})
+                if parsed.hostname == "uvxmv2fxyt3s.run.agentplace.io":
+                    self.assertIn(parsed.path, ("", "/"), href)
                 if parsed.hostname == "helgephoenix.github.io":
                     self.assertTrue(
                         parsed.path.startswith("/mira-val-python-data-quality/"),
