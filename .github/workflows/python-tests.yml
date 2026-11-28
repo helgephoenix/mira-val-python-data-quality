@@ -32,6 +32,9 @@ jobs:
       - name: Synthetic text-insights CSV exporter (5 tests)
         working-directory: synthetic_text_insights
         run: python -B -m unittest -v test_export_insights
+      - name: Public metadata intake contract (14 tests)
+        working-directory: public_intake
+        run: python -B -m unittest -v test_qualify
       - name: Public landing page structure (7 tests)
         working-directory: docs
         run: python -B -m unittest -v test_site
