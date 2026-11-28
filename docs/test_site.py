@@ -51,7 +51,7 @@ class LandingPageTests(unittest.TestCase):
         self.assertNotIn("iframe", self.page.tags)
 
     def test_pricing_and_evidence_are_grounded(self):
-        for s in ("from $49", "from $99", "from $149", "from $199", "52 / 52", "synthetic data", "AI-assisted"):
+        for s in ("from $49", "from $99", "from $149", "from $199", "from $75", "52 CI + 15 local", "synthetic data", "AI-assisted"):
             self.assertIn(s.lower(), TEXT.lower())
 
     def test_starts_with_html5_and_has_accessibility(self):
