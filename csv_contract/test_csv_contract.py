@@ -1,5 +1,6 @@
 import io
 import unittest
+import tracemalloc
 from csv_contract import audit
 
 
@@ -63,6 +64,25 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(audit(lines(), ['email']),
                          {'valid': False, 'rows_read': 10001,
                           'issues': {'missing_required_value': 1}})
+
+    def test_streaming_memory_budget(self):
+        # Measure Python allocations, not process RSS. A fixed narrow schema
+        # should not retain rows as the input grows.
+        def lines():
+            yield 'id,email\n'
+            for i in range(100000):
+                yield f'{i},example@example.org\n'
+
+        tracemalloc.start()
+        try:
+            report = audit(lines(), ['id', 'email'])
+            _, peak = tracemalloc.get_traced_memory()
+        finally:
+            tracemalloc.stop()
+        self.assertEqual(report['rows_read'], 100000)
+        self.assertTrue(report['valid'])
+        self.assertLess(peak, 2 * 1024 * 1024,
+                        f'Python allocation peak: {peak} bytes')
 
     def test_no_data_in_report(self):
         self.assertNotIn('SECRET', repr(self.check('id\nSECRET,extra\n')))
