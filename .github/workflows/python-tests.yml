@@ -47,6 +47,8 @@ jobs:
           python -B build_workflow.py
           git diff --exit-code -- mira_event_qa_workflow.json
           node --test test_event_qa.cjs test_workflow.cjs
+      - name: Public browser intake and privacy gates (15 tests)
+        run: node --test docs/intake/test_logic.cjs
       - name: Offline CSV contract validator
         working-directory: csv_contract
         run: python -B -m unittest -v test_csv_contract test_cli
