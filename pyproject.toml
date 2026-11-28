@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mira-val-csv-contract"
+version = "0.1.0"
+description = "Offline privacy-preserving CSV contract checks for imports and pipelines"
+readme = "csv_contract/README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+keywords = ["csv", "data-quality", "validation", "etl"]
+
+[project.urls]
+Repository = "https://github.com/helgephoenix/mira-val-python-data-quality"
+
+[project.scripts]
+mira-csv-contract = "csv_contract:main"
+
+[tool.setuptools]
+py-modules = ["csv_contract"]
+package-dir = {"" = "csv_contract"}
