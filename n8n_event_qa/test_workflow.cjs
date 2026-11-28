@@ -44,5 +44,7 @@ test("expected demo totals are stable", () => {
 });
 test("embedded Code source includes same core logic as unit-tested file", () => {
   const core = fs.readFileSync(__dirname + "/event_qa.js", "utf8").split("// Permits standalone Node tests;")[0].trimEnd();
-  assert.ok(validator.parameters.jsCode.startsWith(core));
+  // Windows Git checkout can use CRLF while JSON generation normalizes to LF.
+  const normalizeEol = s => s.replace(/\r\n/g, "\n");
+  assert.ok(normalizeEol(validator.parameters.jsCode).startsWith(normalizeEol(core)));
 });
