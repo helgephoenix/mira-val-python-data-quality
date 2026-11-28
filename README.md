@@ -36,6 +36,10 @@ Offline SQLite event ledger and Airtable upsert payload simulation cover webhook
 
 [View the importable **inactive** n8n three-node workflow and source](n8n_event_qa/README.md). It demonstrates one manual-trigger synthetic fixture with duplicate-event suppression, refund-before-sale reconciliation, invalid-event rejection and an audit summary. The JavaScript logic and exported Code-node snippets pass 29 Node.js checks. **n8n editor/runtime execution is not yet verified.** This is not a live webhook and has no persistent cross-run idempotency.
 
+## Synthetic text-insights pilot: 15 passing local tests
+
+[View the **offline synthetic text-insights code, sample CSV, README and tests**](synthetic_text_insights/README.md). This independent Python standard-library prototype produces JSON/CSV text-cue reports with a small English keyword and sentiment cue-list heuristic. It is not trained NLP, multilingual sentiment analysis, topic modelling, or a client production deployment. The analyzer and export tests passed locally (10 + 5) before publishing.
+
 ## Scope and safety
 
 Production orders need a written scope, input schema, permission to handle source data, agreed duplicate policy and acceptance criteria. Only synthetic sample data is included in this repository, which is public technical evidence, not a record of paid client engagements.
