@@ -61,9 +61,17 @@ class LandingPageTests(unittest.TestCase):
         self.assertIn("prefers-reduced-motion", TEXT)
 
     def test_external_urls_have_valid_hosts(self):
+        # Public portfolio demos are served by our own GitHub Pages domain.
+        # Continue to reject every third-party or insecure destination.
         for href in self.page.hrefs:
             if href.startswith("https://"):
-                self.assertEqual(urlparse(href).hostname, "github.com")
+                parsed = urlparse(href)
+                self.assertIn(parsed.hostname, {"github.com", "helgephoenix.github.io"})
+                if parsed.hostname == "helgephoenix.github.io":
+                    self.assertTrue(
+                        parsed.path.startswith("/mira-val-python-data-quality/"),
+                        href,
+                    )
 
 if __name__ == "__main__":
     unittest.main()
