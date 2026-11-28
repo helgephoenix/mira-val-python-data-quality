@@ -1,0 +1,15 @@
+﻿{
+  "attachments_extracted": false,
+  "conflicting_message_ids": 0,
+  "duplicates_skipped": 0,
+  "include_text": false,
+  "input_files": 12,
+  "network_calls": 0,
+  "note": "Synthetic-demo tool. Inspect any optional free text before sharing; pattern redaction is not a PII guarantee.",
+  "review_counts": {
+    "ATTACHMENT_NOT_PROCESSED": 1
+  },
+  "rows_exported": 12,
+  "schema": "mira.email_sheet.audit.v1",
+  "sender_refs_stable_between_runs": false
+}
