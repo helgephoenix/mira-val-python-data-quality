@@ -1,0 +1,39 @@
+name: Public website health (no API or secrets)
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/public_site_smoke.py'
+      - 'docs/test_public_site_smoke.py'
+      - '.github/workflows/public-site-health.yml'
+  pull_request:
+    paths:
+      - 'docs/public_site_smoke.py'
+      - 'docs/test_public_site_smoke.py'
+      - '.github/workflows/public-site-health.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-site-health-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run offline tests
+        working-directory: docs
+        run: python -B -m unittest -v test_public_site_smoke
+      - name: Check live public website and three demos
+        working-directory: docs
+        run: python -B public_site_smoke.py
