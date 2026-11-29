@@ -4,11 +4,13 @@ on:
   pull_request:
     paths:
       - "mail-sheet-pilot/**"
+      - "docs/mail-sheet-pilot/**"
       - ".github/workflows/mail-sheet-pilot.yml"
   push:
     branches: [main]
     paths:
       - "mail-sheet-pilot/**"
+      - "docs/mail-sheet-pilot/**"
       - ".github/workflows/mail-sheet-pilot.yml"
   workflow_dispatch:
 
@@ -32,3 +34,14 @@ jobs:
         run: |
           python generate_synthetic.py --out /tmp/mira-synthetic --count 12
           python mail_sheet.py /tmp/mira-synthetic --csv /tmp/mira-example.csv --audit /tmp/mira-audit.json
+
+  static-browser-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Static preview behavior and privacy assertions
+        run: node --test docs/mail-sheet-pilot/test_app.cjs
