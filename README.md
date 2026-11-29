@@ -25,7 +25,7 @@ The [CSV Quality Kit v0.1.0](delivery/README_DELIVERY.md) combines the existing 
 
 ## Installable CSV contract validator
 
-[CSV Contract v0.1.0](csv_contract/README.md) checks UTF-8 CSV files before imports or migrations. It reports structural errors and missing required fields without including raw cell values. It has no runtime dependencies.
+[CSV Contract](csv_contract/README.md) (source version 0.1.1; see [changelog](CHANGELOG.md)) checks UTF-8 CSV files before imports or migrations. It reports structural errors and missing required fields without including raw cell values. It has no runtime dependencies.
 
 From the repository root, in a Python 3.12+ virtual environment:
 
