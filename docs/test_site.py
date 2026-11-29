@@ -51,8 +51,19 @@ class LandingPageTests(unittest.TestCase):
         self.assertNotIn("iframe", self.page.tags)
 
     def test_pricing_and_evidence_are_grounded(self):
-        for s in ("from $49", "from $99", "from $149", "from $199", "from $75", "52 CI + 15 local", "synthetic data", "AI-assisted"):
+        for s in ("from $49", "from $99", "from $149", "from $199", "from $75", "52 Python + 33 JS", "synthetic data", "AI-assisted"):
             self.assertIn(s.lower(), TEXT.lower())
+
+    def test_mail_to_sheet_public_demo_has_grounded_links(self):
+        url = "https://helgephoenix.github.io/mira-val-python-data-quality/mail-sheet-pilot/"
+        self.assertGreaterEqual(self.page.hrefs.count(url), 2)
+        self.assertIn("Offline email metadata extraction", TEXT)
+        self.assertIn("No mailbox login", TEXT)
+        preview = PAGE.parent / "mail-sheet-pilot" / "index.html"
+        self.assertTrue(preview.is_file(), "Linked public demo is missing from repository")
+        page_text = preview.read_text(encoding="utf-8")
+        self.assertIn("Synthetic", page_text) if "Synthetic" in page_text else self.assertIn("fictional", page_text)
+        self.assertNotRegex(page_text.lower(), r'<input[^>]+type=["\']file["\']')
 
     def test_starts_with_html5_and_has_accessibility(self):
         self.assertTrue(TEXT.lstrip().lower().startswith("<!doctype html>"))
