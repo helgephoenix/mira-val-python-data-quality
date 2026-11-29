@@ -65,6 +65,13 @@ class LandingPageTests(unittest.TestCase):
         self.assertIn("Synthetic", page_text) if "Synthetic" in page_text else self.assertIn("fictional", page_text)
         self.assertNotRegex(page_text.lower(), r'<input[^>]+type=["\']file["\']')
 
+    def test_leadflow_case_study_is_verifiable(self):
+        self.assertIn("LeadFlow — tested intake automation", TEXT)
+        self.assertIn("Seven unit tests pass", TEXT)
+        self.assertIn("formula-safe CSV export", TEXT)
+        self.assertIn("no real crm or customer deployment", TEXT.lower())
+        self.assertIn("https://github.com/helgephoenix/leadflow-intake-demo", self.page.hrefs)
+
     def test_starts_with_html5_and_has_accessibility(self):
         self.assertTrue(TEXT.lstrip().lower().startswith("<!doctype html>"))
         self.assertIn('lang="en"', TEXT)
