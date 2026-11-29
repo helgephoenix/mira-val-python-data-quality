@@ -46,17 +46,17 @@
       <div class="buttons">
         <a class="button" href="https://helgephoenix.github.io/mira-val-python-data-quality/intake/">Plan a safe pilot</a>
         <a class="button secondary" href="mailto:miravaloff@gmail.com?subject=Mira%20Val%20%E2%80%94%20pilot%20quote%20request">Request a quote</a>
-        <a class="button secondary" href="https://github.com/helgephoenix/mira-val-python-data-quality">See working code</a>
+        <a class="button secondary" href="mail-sheet-pilot/">Try Mail-to-Sheet demo</a>
         <a class="button secondary" href="https://uvxmv2fxyt3s.run.agentplace.io/">Try the QA intake agent</a>
       </div>
     </div>
     <aside class="panel" aria-label="Public engineering proof">
       <small>Verified public examples</small>
       <div class="separator"></div>
-      <div class="number">52 CI + 15 local</div>
-      <div>52 passing Python tests across three demos in published CI, plus 15 passing synthetic text-insights tests verified locally on Acer.</div>
+      <div class="number">52 Python + 33 JS</div>
+      <div>The Mail-to-Sheet pilot has 52 Python test cases and 33 JavaScript tests; one Windows symlink test was skipped locally. GitHub CI passed. All examples use fictional data.</div>
       <div class="separator"></div>
-      <div class="code"><span class="dot">●</span> CSV dedupe .......... 24 PASS<br><span class="dot">●</span> CRM contacts ........ 13 PASS<br><span class="dot">●</span> Webhook event pilot .. 15 PASS</div>
+      <div class="code"><span class="dot">●</span> CSV dedupe .......... 24 PASS<br><span class="dot">●</span> CRM contacts ........ 13 PASS<br><span class="dot">●</span> Webhook event pilot .. 15 PASS<br><span class="dot">●</span> Mail-to-Sheet ....... 52 Python / 33 JS</div>
       <div class="separator"></div>
       <a href="https://github.com/helgephoenix/mira-val-python-data-quality/actions/workflows/python-tests.yml">View public GitHub Actions runs</a>
     </aside>
@@ -71,6 +71,7 @@
       <article class="service"><div><span class="pill">CRM OPERATIONS</span><h3>Contact consolidation</h3><p>Normalize CSV exports, merge only safely matched contacts and flag ambiguous conflicts for human review.</p></div><div class="footer"><span class="price">from $149</span><a href="mailto:miravaloff@gmail.com?subject=CRM%20contact%20consolidation">Ask about CRM</a></div></article>
       <article class="service"><div><span class="pill">TEXT EXPLORATION</span><h3>Text-insights report</h3><p>Explore a small text CSV with keyword counts and basic English sentiment cues. JSON/CSV outputs and tests included; not validated sentiment classification or production NLP.</p></div><div class="footer"><span class="price">from $75</span><a href="mailto:miravaloff@gmail.com?subject=Text-insights%20pilot">Ask about text insights</a></div></article>
       <article class="service"><div><span class="pill">AUTOMATION QA</span><h3>Webhook / retry testing</h3><p>Test sale, refund, retry and out-of-order scenarios with synthetic events, an idempotency report and a reproducible fixture runner.</p></div><div class="footer"><span class="price">from $199</span><a href="mailto:miravaloff@gmail.com?subject=Webhook%20automation%20QA">Ask about automation</a></div></article>
+      <article class="service"><div><span class="pill">EMAIL DATA QA</span><h3>Exported .eml → Excel-ready CSV</h3><p>Offline email metadata extraction, duplicate detection and exception reporting with sender pseudonyms. No mailbox login; content omitted by default.</p></div><div class="footer"><span class="price">from $149</span><a href="mailto:miravaloff@gmail.com?subject=Offline%20email-to-sheet%20pilot">Ask about Mail-to-Sheet</a></div></article>
     </div>
   </section>
   <section class="wrap section" id="proof">
@@ -78,6 +79,8 @@
     <h2>Source code, not screenshots</h2>
     <p class="lead">Public examples use <strong>synthetic data only</strong> and have automated tests. They are engineering demonstrations, not claims of completed paid customer projects.</p>
     <div class="grid">
+      <article class="work"><h3>Mail-to-Sheet — interactive preview</h3><p>Filter 12 fictional email records by category and priority and download the sample CSV. The browser never reads customer mail or uploads files.</p><a href="mail-sheet-pilot/">Try the working browser demo</a></article>
+      <article class="work"><h3>Mail-to-Sheet — Python &amp; audit</h3><p>Read the offline .eml parser, deduplication tests and 300-record synthetic batch audit. 52 Python test cases; one Windows symlink skip.</p><a href="https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/mail-sheet-pilot">Inspect source and tests</a></article>
       <article class="work"><h3>CSV deduplication</h3><p>Exact-row duplicate removal, original column preservation, atomic export and SHA-256 audit JSON.</p><a href="https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/csv_deduplication">Inspect Python implementation</a></article>
       <article class="work"><h3>CRM contact reconciliation</h3><p>Conservative normalization; ambiguous matches are flagged rather than silently merged.</p><a href="https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/crm_contacts">Inspect Python implementation</a></article>
       <article class="work"><h3>Sales & refunds offline QA</h3><p>SQLite event ledger demonstrates deduplicated events, simulated retries and out-of-order refunds.</p><a href="https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/gumroad_airtable_offline_pilot">Inspect offline pilot</a></article>
