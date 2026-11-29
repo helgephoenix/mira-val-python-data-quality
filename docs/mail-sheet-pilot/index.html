@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a fictional email-to-CSV quality assurance example. No inbox connection or uploads.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Mail-to-Sheet Pilot | Mira Val</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./sample-data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="../" aria-label="Mira Val home">
+        <span class="brand-mark" aria-hidden="true">MV</span>
+        <span><strong>MIRA VAL</strong><small>Technical portfolio / synthetic QA</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#explore">Explore sample</a>
+        <a href="#method">How it works</a>
+        <a href="https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/mail-sheet-pilot" rel="noopener noreferrer" target="_blank">Source code</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Tested Python portfolio project</p>
+          <h1 id="hero-heading">Turn exported emails into <span>reviewable rows.</span></h1>
+          <p class="lead">This is a static, fictional preview of an offline Python pipeline that organizes email metadata, identifies repeats and flags exceptions before a human approves the spreadsheet.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#explore">Inspect synthetic results</a>
+            <a class="btn btn-quiet" href="https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/mail-sheet-pilot" rel="noopener noreferrer" target="_blank">View executable Python</a>
+          </div>
+          <p class="trust-note">No inbox access. No file upload. No AI API. No customer data.</p>
+        </div>
+        <aside class="hero-panel" aria-label="Quality assurance summary">
+          <p class="panel-kicker">Synthetic batch / verified on Acer</p>
+          <div class="metric"><strong>300</strong><span>fictional input emails</span></div>
+          <div class="metric"><strong>294</strong><span>exported rows</span></div>
+          <div class="metric"><strong>6</strong><span>exact duplicates removed</span></div>
+          <div class="panel-rule"></div>
+          <div class="panel-bottom"><span class="check-symbol" aria-hidden="true">✓</span> 52 automated tests, no failures</div>
+          <p class="panel-footnote">One Windows permission-related test skipped; separate Linux CI passed.</p>
+        </aside>
+      </section>
+      <section class="section" id="explore" aria-labelledby="explore-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / Interactive preview</p>
+            <h2 id="explore-title">Explore 12 fictional rows</h2>
+            <p class="muted">Filter this static example. The browser does not parse or upload your emails.</p>
+          </div>
+          <button class="btn btn-outline" type="button" id="download">Download this sample CSV</button>
+        </div>
+        <div class="filters" role="group" aria-label="Filter fictional mail records">
+          <label for="category">Category
+            <select id="category">
+              <option value="all">All categories</option>
+              <option value="billing">Billing</option>
+              <option value="support">Support</option>
+              <option value="sales">Sales</option>
+              <option value="general">General</option>
+            </select>
+          </label>
+          <label for="priority">Priority
+            <select id="priority">
+              <option value="all">All priorities</option>
+              <option value="high">High</option>
+              <option value="normal">Normal</option>
+            </select>
+          </label>
+          <label for="search">Find by case ID or category
+            <input id="search" type="search" placeholder="e.g. billing" autocomplete="off">
+          </label>
+        </div>
+        <div class="table-topline"><strong id="result-count" aria-live="polite">12 fictional rows</strong><span>PII fields omitted by default</span></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Synthetic email table; horizontally scrollable">
+          <table>
+            <thead><tr>
+              <th scope="col">Case ID</th><th scope="col">UTC received</th>
+              <th scope="col">Category</th><th scope="col">Priority</th>
+              <th scope="col">Attachment</th><th scope="col">Review flags</th>
+            </tr></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+        <p id="empty-message" class="empty" hidden>No fictional rows match these filters.</p>
+        <div class="audit-strip">
+          <div><strong>Data source</strong><span>Program-generated .eml examples only</span></div>
+          <div><strong>Default text policy</strong><span>Subjects and body excerpts omitted</span></div>
+          <div><strong>Audit trail</strong><span>Aggregate counts + exception flags</span></div>
+        </div>
+      </section>
+      <section class="section method" id="method" aria-labelledby="method-title">
+        <p class="eyebrow">02 / Real executable workflow</p>
+        <h2 id="method-title">A bounded workflow, not a mailbox bot</h2>
+        <ol class="steps">
+          <li><span class="step-count">01</span><h3>Export an approved batch</h3><p>The customer supplies a small, authorized folder of .eml files to a local machine. The demo never logs into an email account.</p></li>
+          <li><span class="step-count">02</span><h3>Run offline Python</h3><p>The script creates Excel-compatible CSV, pseudonymizes senders, skips repeated IDs and creates an aggregate audit JSON file.</p></li>
+          <li><span class="step-count">03</span><h3>Review and accept</h3><p>Flagged dates, missing sender/body and attachments are checked by a human. Client-specific field mappings and production integrations are separate work.</p></li>
+        </ol>
+        <div class="boundary">
+          <h3>What this does not claim</h3>
+          <p>No paid client history, live CRM connection, complete privacy anonymization, or successful production deployment is represented. All counts shown above are from artificial input and reproducible source tests.</p>
+        </div>
+      </section>
+      <section class="cta" aria-labelledby="cta-title">
+        <div>
+          <p class="eyebrow">03 / Discuss a funded pilot</p>
+          <h2 id="cta-title">Have a small data-cleanup problem?</h2>
+          <p>Request a scope discussion with a sanitized schema and approximate record count. No customer messages or credentials should be emailed before agreeing a secure handoff.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:miravaloff@gmail.com?subject=Mail-to-Sheet%20paid%20pilot%20scope">Request a scoped pilot</a>
+      </section>
+    </main>
+    <footer class="footer">
+      <span>© 2026 Mira Val · Independent, AI-assisted, human-reviewed demos</span>
+      <a href="https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/mail-sheet-pilot" rel="noopener noreferrer" target="_blank">Python source and acceptance tests</a>
+    </footer>
+  </div>
+</body>
+</html>

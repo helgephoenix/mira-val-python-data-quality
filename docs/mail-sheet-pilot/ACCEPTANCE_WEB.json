@@ -1,0 +1,23 @@
+{
+  "browser_filter_receipt": "BROWSER_QA.json",
+  "browser_visual": "LOCAL_TABLE_FOCUSED.png",
+  "category_filter_verified": "Billing -> 3 fictional rows",
+  "device": "Acer DESKTOP-GCBBDJS",
+  "js_failures": 0,
+  "js_tests": 33,
+  "no_external_api": true,
+  "no_real_client_data": true,
+  "no_upload": true,
+  "node_test_seconds": 0.258,
+  "public_site_target": "https://helgephoenix.github.io/mira-val-python-data-quality/mail-sheet-pilot/",
+  "schema": "mira.val.web-demo.acceptance.v98",
+  "source_sha256": {
+    "README.md": "04575df52e4e38929ff888eec9951669b9fb4836aa74473ef02f361d9df1e33c",
+    "app.js": "2d35f699430bae7e2b32092abfc412822a36427824c15426065a440e15718ab5",
+    "index.html": "c1b5af4fb82b3bd8cff6fab130403064fc0bdf2a4a371d8f7fa8e6d63c57abc9",
+    "sample-data.js": "b1aa82c5546abbeb89239fee2a22303d8680e959c9c3175e7ef45e6230079b78",
+    "styles.css": "72bf37b7eee327795ace23b34296a052702a9d5c24b2acdaaab216b4cf076dad",
+    "test_app.cjs": "a3a6bfff96d357dcdfe15b9a2c235ce67e4274f95eebba6797dd9b7d4b4bb85b"
+  },
+  "status": "PASS_STATIC_SYNTHETIC_ONLY"
+}
