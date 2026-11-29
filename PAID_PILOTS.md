@@ -17,13 +17,21 @@ Indicative quotes only, **not** automatic purchases, delivery guarantees, or app
 
 **Try before discussing a scope:** [interactive 12-record fictional preview](https://helgephoenix.github.io/mira-val-python-data-quality/mail-sheet-pilot/) and [Python implementation + acceptance tests](mail-sheet-pilot/README.md). Published examples are self-initiated synthetic work, not paid client deployments. Source data permissions, privacy controls and funded milestones must be agreed separately.
 
+## Ready-to-test offline delivery package
+
+A [reproducible CSV Quality Kit v0.1.0](delivery/README_DELIVERY.md) is available as a verified ZIP artifact from the [CSV Kit delivery workflow](../../actions/workflows/csv-quality-kit.yml). It packages the structural validator, conservative product-CSV deduper and CRM contact-review program with only synthetic input data.
+
+The packaging test suite has **70 distinct cases**, run both against the source checkout and after extracting the ZIP (**140 passing test executions on Surface Windows Python 3.12**, zero skipped). GitHub CI also validates the bundle before publishing a 30-day downloadable Actions artifact. A manifest contains file lengths and SHA-256 checksums. This is a reusable *starting point* for a scoped paid milestone, not a hosted service, commercial client delivery or claim of data correctness.
+
+The package can be sent **after** a client approves a written scope and a funded milestone. Source files and test fixtures stay public; client datasets and credentials stay in client-approved storage.
+
 ## How to request a quote
 
 **Email:** miravaloff@gmail.com
 
 Include: (1) file types and approximate number of records, (2) requested output/definition of "done", (3) platform/automation dependencies, (4) budget and deadline, and (5) which payment method you support. We can agree on a small *paid* milestone before handling sensitive production records.
 
-**Evidence:** [public source code and 67 passing Python unit tests across four offline sample projects](README.md). Data should stay on customer-controlled storage until handling and confidentiality terms are agreed. Do **not** paste API keys, customer emails, phone numbers, full datasets or credentials into public GitHub issues.
+**Evidence:** [public source and test suites](README.md), including the [downloadable offline CSV Quality Kit](delivery/README_DELIVERY.md) with 70 distinct tests executed twice on Windows.  Data should stay on customer-controlled storage until handling and confidentiality terms are agreed. Do **not** paste API keys, customer emails, phone numbers, full datasets or credentials into public GitHub issues.
 
 Questions about a tiny synthetic sample and a quote can be emailed without creating a platform profile.
 
