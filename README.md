@@ -19,6 +19,10 @@ The [public QA intake agent](https://uvxmv2fxyt3s.run.agentplace.io/) is a **sep
 
 The reusable [public metadata-only intake contract](public_intake/README.md) is an offline Python 3.12+ example with **14 regression tests**. It blocks sensitive input flags and unexpected fields, does not echo raw input values, never books or charges, and always requires human approval. It is **not** an automated data-loss-prevention product or a substitute for a real security review.
 
+## Downloadable offline CSV Quality Kit
+
+The [CSV Quality Kit v0.1.0](delivery/README_DELIVERY.md) combines the existing validator, CSV deduplication and CRM contact consolidation into a deterministic ZIP, with a strict source-only allowlist and SHA-256 manifest. [View downloadable build artifacts and CI](../../actions/workflows/csv-quality-kit.yml). It contains fictional examples only, requires no paid API, and is not evidence of prior client contracts. On Surface Windows Python 3.12, 70 tests passed against the checkout and the extracted archive (140 executions).
+
 ## Installable CSV contract validator
 
 [CSV Contract v0.1.0](csv_contract/README.md) checks UTF-8 CSV files before imports or migrations. It reports structural errors and missing required fields without including raw cell values. It has no runtime dependencies.
