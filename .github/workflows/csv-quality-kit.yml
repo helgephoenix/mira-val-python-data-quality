@@ -1,0 +1,82 @@
+name: Offline CSV Quality Kit delivery
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'delivery/**'
+      - 'csv_contract/**'
+      - 'csv_deduplication/**'
+      - 'crm_contacts/**'
+      - 'LICENSE'
+      - '.github/workflows/csv-quality-kit.yml'
+  pull_request:
+    paths:
+      - 'delivery/**'
+      - 'csv_contract/**'
+      - 'csv_deduplication/**'
+      - 'crm_contacts/**'
+      - 'LICENSE'
+      - '.github/workflows/csv-quality-kit.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '19 5 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: csv-quality-kit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independent package and source checks
+        run: |
+          python -B -m unittest discover -s delivery -p 'test_*.py' -v
+          python -B -m unittest discover -s csv_contract -p 'test_*.py' -v
+          python -B -m unittest discover -s csv_deduplication -p 'test_*.py' -v
+          python -B -m unittest discover -s crm_contacts -p 'test_*.py' -v
+      - name: Build deterministic package with manifest
+        run: |
+          python -B delivery/build_csv_kit.py --out dist/MiraVal-CSV-Quality-Kit-0.1.0.zip
+          python -B delivery/build_csv_kit.py --verify dist/MiraVal-CSV-Quality-Kit-0.1.0.zip
+          sha256sum dist/MiraVal-CSV-Quality-Kit-0.1.0.zip
+      - name: Run every product suite from isolated extracted ZIP
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+          import sys
+          import tempfile
+          from zipfile import ZipFile
+          from delivery.build_csv_kit import verify
+
+          archive = Path('dist/MiraVal-CSV-Quality-Kit-0.1.0.zip').resolve()
+          assert verify(archive)['valid']
+          with tempfile.TemporaryDirectory(prefix='csv-kit-extract-') as t:
+              root = Path(t)
+              with ZipFile(archive) as z:
+                  z.extractall(root)
+              kit = root / 'MiraVal-CSV-Quality-Kit-0.1.0'
+              for suite in ('csv_contract', 'csv_deduplication', 'crm_contacts', 'delivery'):
+                  subprocess.run(
+                      [sys.executable, '-B', '-m', 'unittest', 'discover',
+                       '-s', suite, '-p', 'test_*.py', '-v'],
+                      cwd=kit, check=True, timeout=120)
+          print('PASS_EXTRACTED_70_TESTS')
+          PY
+      - name: Publish verified offline source kit
+        uses: actions/upload-artifact@v4
+        with:
+          name: MiraVal-CSV-Quality-Kit-v0.1.0
+          path: dist/MiraVal-CSV-Quality-Kit-0.1.0.zip
+          if-no-files-found: error
+          retention-days: 30
