@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mira-val-csv-contract"
-version = "0.1.0"
+version = "0.1.1"
 description = "Offline privacy-preserving CSV contract checks for imports and pipelines"
 readme = "csv_contract/README.md"
 requires-python = ">=3.12"
