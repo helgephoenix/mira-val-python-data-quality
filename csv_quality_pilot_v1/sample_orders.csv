@@ -1,0 +1,6 @@
+order_id,email,amount,status
+1001,alice@example.invalid,12.50,paid
+1002,bob@example.invalid,24.00,pending
+1002,cara@example.invalid,-3.00,review
+1004,dan@example.invalid,not-a-number,paid
+1005,,100,refunded

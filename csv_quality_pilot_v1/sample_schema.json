@@ -1,0 +1,21 @@
+{
+  "required": [
+    "order_id",
+    "email",
+    "amount",
+    "status"
+  ],
+  "unique": [
+    "order_id"
+  ],
+  "numeric": [
+    "amount"
+  ],
+  "allowed": {
+    "status": [
+      "paid",
+      "pending",
+      "refunded"
+    ]
+  }
+}

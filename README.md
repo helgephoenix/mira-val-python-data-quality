@@ -2,6 +2,8 @@
 
 **Public service page:** https://helgephoenix.github.io/mira-val-python-data-quality/ — small fixed-price pilot scopes, verified synthetic demos, and direct email enquiry.
 
+**New CSV Quality Pilot:** [run the source-bound offline example](csv_quality_pilot_v1/README.md) with configurable required/unique/numeric/enumerated checks, SHA-256 JSON and privacy-safe HTML output. Windows Python 3.12: 16 tests passed and one symlink-permission test skipped. Fictional data only; no client contract implied.
+
 ## Mail-to-Sheet: interactive .eml-to-CSV pilot
 
 **[Try the live fictional email-to-spreadsheet example](https://helgephoenix.github.io/mira-val-python-data-quality/mail-sheet-pilot/)** or [inspect the standalone Python implementation, test suite and audit](mail-sheet-pilot/README.md). The offline tool converts exported `.eml` messages to Excel-compatible CSV, flags repeats and attachments, and omits email text by default. The interactive browser page works solely on fictional records and never connects to an inbox or accepts uploads. **52 Python tests (one Windows symlink test skipped locally) and 33 JavaScript tests** were checked before publishing; this is independent sample work, not previous paid-client delivery.
