@@ -58,6 +58,19 @@ jobs:
           status=0
           "$cli" invalid.csv --required id || status=$?
           test "$status" -eq 1
+      - name: Rebuild wheel from source distribution
+        shell: bash
+        run: |
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/rebuilt-wheel" release-dist/*.tar.gz
+          python -m twine check --strict "$RUNNER_TEMP"/rebuilt-wheel/*.whl
+          python -m venv "$RUNNER_TEMP/rebuilt-venv"
+          "$RUNNER_TEMP/rebuilt-venv/bin/pip" install --no-index --no-deps "$RUNNER_TEMP"/rebuilt-wheel/*.whl
+          cd "$RUNNER_TEMP"
+          cli="$RUNNER_TEMP/rebuilt-venv/bin/mira-csv-contract"
+          "$cli" valid.csv --required id
+          status=0
+          "$cli" invalid.csv --required id || status=$?
+          test "$status" -eq 1
       - name: Checksums
         working-directory: release-dist
         run: sha256sum *.whl *.tar.gz > SHA256SUMS
