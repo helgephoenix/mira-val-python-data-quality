@@ -1,0 +1,4 @@
+row_number,issue_code
+4,duplicate_invoice_id
+4,subtotal_tax_total_mismatch
+5,invalid_invoice_date

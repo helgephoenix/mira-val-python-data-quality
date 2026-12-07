@@ -2,6 +2,14 @@
 
 **What we deliver:** tested Python code, deterministic input/output examples, a validation report, and a clear acceptance checklist. AI-assisted implementation with operator oversight. Published demos use synthetic data and are not claims of previous paid client work.
 
+## Invoice CSV reconciliation pilot — from USD 49
+
+**Validation only.** For one client-authorized UTF-8 invoice CSV of up to **500 rows, 20 columns and 1 MB**, we can review duplicate invoice IDs, ISO dates, 3-letter currency codes, cent-accurate subtotal/tax/total arithmetic, and report missing or invalid values. The client keeps their unmodified original. The agreed output is an issues CSV (row numbers and issue codes, without copying sensitive values) plus a checksum-backed JSON summary and three acceptance checks. Any correction, tax-specific logic or business-system integration requires separate written agreement.
+
+[Inspect the runnable synthetic example and 26 passing Windows tests](invoice_reconciliation_pilot/README.md), including four entirely fictional invoice rows and three deliberately demonstrated issues. This is **independent demo work**, not a previous paid customer engagement, an OCR/PDF parser, accounting advice, a tax-compliance assurance, or proof of a funded milestone.
+
+[Ask for a small fixed-scope quote](mailto:miravaloff@gmail.com?subject=Invoice%20CSV%20reconciliation%20pilot). Send a fictional or redacted row layout, expected columns, record count, and acceptance criteria; do not send live customer invoices, credentials or banking records until handling permissions and a secure funded arrangement are agreed. "From USD 49" is indicative, **not an automatic order or guarantee**.
+
 ## Entry-level paid pilot — USD 29
 
 **CSV import rescue (fixed scope).** For one client-authorized UTF-8 CSV file of up to **500 rows and 20 columns**, we will diagnose one reproducible import-format issue or apply up to **two agreed validation/cleanup rules**. Deliverables: an untouched original, a corrected CSV or validation-only findings, a brief before/after row-count report, a runnable Python 3 standard-library check and one revision against the written acceptance criteria. No private customer files are needed to obtain a quote; send a fictional or redacted five-row example.

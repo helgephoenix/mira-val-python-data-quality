@@ -1,0 +1,32 @@
+test_clean (test_invoice_reconcile.InvoiceReconcileTests.test_clean) ... ok
+test_cli_limit_validation (test_invoice_reconcile.InvoiceReconcileTests.test_cli_limit_validation) ... ok
+test_collision_prevented (test_invoice_reconcile.InvoiceReconcileTests.test_collision_prevented) ... ok
+test_duplicate (test_invoice_reconcile.InvoiceReconcileTests.test_duplicate) ... ok
+test_duplicate_headers_holds (test_invoice_reconcile.InvoiceReconcileTests.test_duplicate_headers_holds) ... ok
+test_exact_decimal_cents (test_invoice_reconcile.InvoiceReconcileTests.test_exact_decimal_cents) ... ok
+test_excel_formula_never_echoed (test_invoice_reconcile.InvoiceReconcileTests.test_excel_formula_never_echoed) ... ok
+test_extra_columns_holds (test_invoice_reconcile.InvoiceReconcileTests.test_extra_columns_holds) ... ok
+test_good_leap (test_invoice_reconcile.InvoiceReconcileTests.test_good_leap) ... ok
+test_invalid_currency (test_invoice_reconcile.InvoiceReconcileTests.test_invalid_currency) ... ok
+test_invalid_leap (test_invoice_reconcile.InvoiceReconcileTests.test_invalid_leap) ... ok
+test_invalid_subtotal (test_invoice_reconcile.InvoiceReconcileTests.test_invalid_subtotal) ... ok
+test_mismatch (test_invoice_reconcile.InvoiceReconcileTests.test_mismatch) ... ok
+test_missing_invoice (test_invoice_reconcile.InvoiceReconcileTests.test_missing_invoice) ... ok
+test_missing_required_column_holds (test_invoice_reconcile.InvoiceReconcileTests.test_missing_required_column_holds) ... ok
+test_nan_rejected (test_invoice_reconcile.InvoiceReconcileTests.test_nan_rejected) ... ok
+test_negative_amount (test_invoice_reconcile.InvoiceReconcileTests.test_negative_amount) ... ok
+test_no_external_file_data_in_summary (test_invoice_reconcile.InvoiceReconcileTests.test_no_external_file_data_in_summary) ... ok
+test_non_utf8_holds (test_invoice_reconcile.InvoiceReconcileTests.test_non_utf8_holds) ... ok
+test_original_file_unchanged (test_invoice_reconcile.InvoiceReconcileTests.test_original_file_unchanged) ... ok
+test_output_does_not_claim_customer (test_invoice_reconcile.InvoiceReconcileTests.test_output_does_not_claim_customer) ... ok
+test_reconciliation_idempotent (test_invoice_reconcile.InvoiceReconcileTests.test_reconciliation_idempotent) ... ok
+test_size_cap_holds (test_invoice_reconcile.InvoiceReconcileTests.test_size_cap_holds) ... ok
+test_three_decimals (test_invoice_reconcile.InvoiceReconcileTests.test_three_decimals) ... ok
+test_too_many_rows_holds (test_invoice_reconcile.InvoiceReconcileTests.test_too_many_rows_holds) ... ok
+test_utf8_bom_supported (test_invoice_reconcile.InvoiceReconcileTests.test_utf8_bom_supported) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.069s
+
+OK
+{"status": "HOLD", "reason": "unsupported_quote_limit"}

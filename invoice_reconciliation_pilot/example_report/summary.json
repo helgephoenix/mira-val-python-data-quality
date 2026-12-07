@@ -1,0 +1,18 @@
+{
+  "client_contract_verified": false,
+  "client_data_used": false,
+  "generated_utc": "2026-12-07T18:20:18.753605+00:00",
+  "input_rows": 4,
+  "issue_code_counts": {
+    "duplicate_invoice_id": 1,
+    "invalid_invoice_date": 1,
+    "subtotal_tax_total_mismatch": 1
+  },
+  "issues_count": 3,
+  "issues_csv_sha256": "a9733cad24a9ae5c2e2cc56a7f5df1632fe9dbe66d76589871ea9d94d942ad94",
+  "note": "Validation-only. No OCR, no automatic correction or financial assurance.",
+  "raw_invoice_values_in_report": false,
+  "schema": "mira.invoice_csv.reconciliation.validation.v1",
+  "source_sha256": "2275cac67d6e5e280071b68044e58ae14fa802eabedc0f10d2097a1470491655",
+  "version": "0.1.0"
+}
