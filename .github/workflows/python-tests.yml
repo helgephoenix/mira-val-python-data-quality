@@ -47,6 +47,9 @@ jobs:
       - name: C06 synthetic two-CSV schema diff (40 tests)
         working-directory: csv_schema_diff_c06
         run: python -B -m unittest -v test_schema_diff
+      - name: C07 synthetic offline HTTP API failure harness (48 tests)
+        working-directory: api_http_stub_c07
+        run: python -B -m unittest -v test_offline_http_triage
       - name: Public landing page structure (7 tests)
         working-directory: docs
         run: python -B -m unittest -v test_site
