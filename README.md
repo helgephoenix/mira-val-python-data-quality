@@ -1,5 +1,7 @@
 # Mira Val | Python Data Quality Demos
 
+**E-commerce QA sample:** [16 clearly synthetic storefront test cases, 6 sample bug reports and a reproducible 40-test validator](ecommerce-qa-synthetic/README.md). [Request a paid, buyer-authorized e-commerce QA pilot](ecommerce-qa-synthetic/README.md#hire-mira-val-for-a-real-scoped-qa-pilot); this is a portfolio demonstration, not previous client work.
+
 **Public service page:** https://helgephoenix.github.io/mira-val-python-data-quality/ — small fixed-price pilot scopes, verified synthetic demos, and direct email enquiry.
 
 **New CSV Quality Pilot:** [run the source-bound offline example](csv_quality_pilot_v1/README.md) with configurable required/unique/numeric/enumerated checks, SHA-256 JSON and privacy-safe HTML output. Windows Python 3.12: 16 tests passed and one symlink-permission test skipped. Fictional data only; no client contract implied.
