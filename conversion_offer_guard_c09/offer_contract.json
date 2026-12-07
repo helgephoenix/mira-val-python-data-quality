@@ -1,0 +1,39 @@
+{
+  "schema": "mira.c09.synthetic_offer_link_contract.v1",
+  "caveat": "A synthetic static website offer contract; no buyer identity, booking or payment verification.",
+  "services": [
+    {
+      "id": "csv_29",
+      "title": "CSV import rescue",
+      "price_usd": 29,
+      "max_rows": 500,
+      "max_columns": 20,
+      "max_megabytes": null,
+      "proof_url": "https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/csv_rescue_intake",
+      "mailto_address": "miravaloff@gmail.com",
+      "mailto_subject": "USD 29 CSV import rescue pilot",
+      "repo_readme": "csv_rescue_intake/README.md",
+      "scope_keywords": [
+        "one import issue",
+        "two agreed cleanup rules"
+      ]
+    },
+    {
+      "id": "invoice_49",
+      "title": "Invoice reconciliation",
+      "price_usd": 49,
+      "max_rows": 500,
+      "max_columns": 20,
+      "max_megabytes": 1,
+      "proof_url": "https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/invoice_reconciliation_pilot",
+      "mailto_address": "miravaloff@gmail.com",
+      "mailto_subject": "USD 49 Invoice CSV validation pilot",
+      "repo_readme": "invoice_reconciliation_pilot/README.md",
+      "scope_keywords": [
+        "duplicates",
+        "dates",
+        "currency"
+      ]
+    }
+  ]
+}
