@@ -28,12 +28,21 @@ def step_count(text):
 def validate_tables(cases,bugs,readme):
  """Pure validation; negative unit tests can mutate memory, never real files."""
  checks=[]
- ensure("SYNTHETIC / SELF-INITIATED SAMPLE / NOT CLIENT WORK" in readme,
+ # Check the currently published, buyer-readable README language, not retired
+ # exact legacy phrases. Formatting/case variations cannot silently bypass a gate.
+ normalized=re.sub(r"\s+"," ",readme.replace("**","").replace(chr(96),"")).casefold()
+ ensure("public, self-initiated portfolio sample" in normalized and
+        "not a client delivery" in normalized,
         "Mandatory synthetic disclaimer",checks)
- ensure("not an invocation of Razorpay sandbox" in readme,
+ ensure("did not call razorpay" in normalized,
         "No sandbox use disclaimer",checks)
- ensure("Start only after a funded milestone" in readme,
+ ensure("no real test work starts until" in normalized and
+        "payment arrangements are agreed" in normalized,
         "Paid pilot and authorization gate",checks)
+ ensure("12 agreed staging test cases" in normalized and
+        "reproducible bug reports" in normalized and
+        "acceptance is the delivery of evidence" in normalized,
+        "Milestone acceptance artifacts",checks)
  ensure(len(cases)==16,"Exactly 16 illustrative cases",checks)
  ensure(len(bugs)==6,"Exactly six fictional bug reports",checks)
  ensure(len({c.get("case_id") for c in cases})==len(cases),
@@ -102,8 +111,9 @@ def validate_tables(cases,bugs,readme):
          "Bug explicitly fictional "+bid,checks)
  ensure(any(b["severity"]=="CRITICAL" for b in bugs),
         "Critical-risk illustration included",checks)
- ensure("Freelancer job **40848471**" in readme,
-        "Owner-supplied job context labeled",checks)
+ ensure("$99 for a bounded pilot" in normalized and
+        "not an accepted customer contract" in normalized,
+        "Quote clearly nonbinding",checks)
  return {"status":"VALID_SYNTHETIC_PORTFOLIO_DATA",
          "cases":len(cases),"illustrative_pass":10,"illustrative_fail":6,
          "bug_reports":len(bugs),"checks_passed":len(checks),
