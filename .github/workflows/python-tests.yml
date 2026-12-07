@@ -38,6 +38,9 @@ jobs:
       - name: USD 29 CSV rescue metadata intake (35 tests)
         working-directory: csv_rescue_intake
         run: python -B -m unittest -v test_validate_intake
+      - name: C04 fictional invoice acceptance (42 tests)
+        working-directory: invoice_acceptance_c04
+        run: python -B -m unittest -v test_invoice_acceptance
       - name: Public landing page structure (7 tests)
         working-directory: docs
         run: python -B -m unittest -v test_site

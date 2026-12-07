@@ -4,6 +4,8 @@
 
 **New invoice reconciliation pilot:** [offline synthetic invoice CSV validator, 26 passing Windows tests and a 4-row example with 3 detected issues](invoice_reconciliation_pilot/README.md). It checks duplicate invoices, date/currency formats, and exact subtotal + tax = total without altering the source or leaking source values into reports. This is a self-created portfolio sample, **not paid client work**. [Request an invoice CSV QA quote](PAID_PILOTS.md#invoice-csv-reconciliation-pilot--from-usd-49).
 
+**New USD 49 invoice CSV acceptance sample (C04):** [10 fully fictional invoice records, a five-gate acceptance matrix, a local stdlib CLI and 42 passing Windows tests](invoice_acceptance_c04/README.md). The example deliberately reports six issues, never processes PDF/scanned invoices, never writes XLSX and has no customer or funded order. This is a separate, narrowly scoped validation-only offer, not an accepted invoice-to-Excel data-entry contract.
+
 **E-commerce QA sample:** [16 clearly synthetic storefront test cases, 6 sample bug reports and a reproducible 43-test validator](ecommerce-qa-synthetic/README.md). [Request a paid, buyer-authorized e-commerce QA pilot](ecommerce-qa-synthetic/README.md#hire-mira-val-for-a-real-scoped-qa-pilot); this is a portfolio demonstration, not previous client work.
 
 **Public service page:** https://helgephoenix.github.io/mira-val-python-data-quality/ — small fixed-price pilot scopes, verified synthetic demos, and direct email enquiry.
