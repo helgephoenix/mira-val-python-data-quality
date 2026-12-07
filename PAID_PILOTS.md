@@ -2,6 +2,14 @@
 
 **What we deliver:** tested Python code, deterministic input/output examples, a validation report, and a clear acceptance checklist. AI-assisted implementation with operator oversight. Published demos use synthetic data and are not claims of previous paid client work.
 
+## Entry-level paid pilot — USD 29
+
+**CSV import rescue (fixed scope).** For one client-authorized UTF-8 CSV file of up to **500 rows and 20 columns**, we will diagnose one reproducible import-format issue or apply up to **two agreed validation/cleanup rules**. Deliverables: an untouched original, a corrected CSV or validation-only findings, a brief before/after row-count report, a runnable Python 3 standard-library check and one revision against the written acceptance criteria. No private customer files are needed to obtain a quote; send a fictional or redacted five-row example.
+
+**Not included:** manual entry of hundreds of records, proprietary Excel/macros, complex multi-file joins, live access to CRMs, payment systems, scraping personal data, third-party API usage, sensitive-data processing without authorization, or guarantees about an unspecified import platform. We verify the exact parser or schema and agree the turnaround, permitted data handling and payment method before accepting the milestone. Work starts only with written scope approval and a funded or otherwise mutually agreed secure payment arrangement. **This is an offer, not an existing booking.**
+
+For a quote, [email Mira Val](mailto:miravaloff@gmail.com?subject=USD%2029%20CSV%20import%20rescue%20pilot) with the software name, error message (without credentials), row/column counts, a fictional sample, and deadline. Our [offline CSV Quality Kit](delivery/README_DELIVERY.md) is a synthetic demonstration of the deliverable format.
+
 ## Typical initial scopes and indicative prices
 
 | Scope | Example deliverable | Pilot quote |
