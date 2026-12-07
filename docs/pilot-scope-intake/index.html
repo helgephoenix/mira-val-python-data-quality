@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="description" content="Six-question metadata-only CSV and invoice pilot scope planner. No uploaded files, accounts or automatic sending. Optional $29 CSV and $49 invoice QA test pilot enquiries.">
+  <title>Six-question CSV pilot scope | Mira Val</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./logic.js"></script>
+  <script defer src="./page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#questionnaire">Skip to six-question planner</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="logo" href="../">Mira Val <span>/ Scope planner</span></a>
+      <nav aria-label="Page links"><a href="#questionnaire">Six questions</a><a href="#pricing">Pilot limits</a><a href="#privacy">Privacy</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="main-title">
+      <p class="eyebrow">Six safe questions · No backend · No upload</p>
+      <h1 id="main-title">Outline a small CSV problem without sharing the file.</h1>
+      <p class="lead">Build a local, reviewable description of a possible test pilot. You can choose a $29 CSV import-rescue pilot, a $49 invoice CSV validation pilot, or preview without requesting either.</p>
+      <p class="alert" role="note" id="privacy"><strong>Never enter customer data.</strong> Use only invented generic column labels and approximate counts, not actual CSV rows, private invoice details, names, email addresses, passwords, confidential header names or credentials. Answers stay in this tab; nothing is sent, saved or uploaded by this page. A prepared email opens only if you explicitly select a pilot, generate a draft and follow its link.</p>
+    </section>
+    <div class="layout">
+      <section id="questionnaire" class="panel" aria-labelledby="questions-title">
+        <p class="eyebrow">Step 1 / Questionnaire</p>
+        <h2 id="questions-title">Six non-sensitive requirements</h2>
+        <form id="scope-form" autocomplete="off" novalidate>
+          <div class="field">
+            <label for="headers">1. Fictional CSV header names</label>
+            <p class="hint" id="headers-hint">Only invented generic names, separated by commas, e.g. <code>id,date,amount</code>. No values, personal details, secret column names, or file content. Up to 20 labels.</p>
+            <input id="headers" name="headers" type="text" maxlength="160" placeholder="id,date,amount" aria-describedby="headers-hint" required spellcheck="false" autocapitalize="off">
+          </div>
+          <div class="field">
+            <label for="count">2. Approximate number of CSV rows</label>
+            <p class="hint" id="count-hint">A number only. Pilot assessment is capped at 500 rows; this does not read them.</p>
+            <input id="count" name="count" type="number" min="1" max="500" step="1" placeholder="20" inputmode="numeric" aria-describedby="count-hint" required>
+          </div>
+          <div class="field">
+            <label for="output">3. Expected output</label>
+            <select id="output" name="output" required aria-describedby="output-hint">
+              <option value="">Choose an outcome</option>
+              <option value="issue_report">Row-number-only issue report</option>
+              <option value="corrected_csv">Cleaned CSV (CSV pilot only)</option>
+              <option value="summary_json">Validation summary (JSON)</option>
+            </select>
+            <p class="hint" id="output-hint">The $49 invoice QA test pilot validates but does not automatically correct invoice files.</p>
+          </div>
+          <div class="field">
+            <fieldset class="permission-set">
+              <legend>4. Permissions and safe disclosure</legend>
+              <label class="checkbox-label" for="permission"><input id="permission" name="permission" type="checkbox" required> I am authorized to describe only these generic metadata fields. I will not paste customer records, invoices, secrets or confidential headers here.</label>
+            </fieldset>
+            <p class="hint">Self-attestation is not proof of data ownership or commercial permission. Both must be checked privately before work.</p>
+          </div>
+          <div class="field">
+            <label for="deadline">5. Requested deadline</label>
+            <p class="hint" id="deadline-hint">Choose a calendar date, from today through 180 days ahead. A request is not a delivery commitment.</p>
+            <input id="deadline" name="deadline" type="date" aria-describedby="deadline-hint" required>
+          </div>
+          <div class="field">
+            <label for="budget">6. Budget range (USD)</label>
+            <select id="budget" name="budget" required aria-describedby="budget-hint">
+              <option value="">Choose a broad range</option>
+              <option value="under29">Under $29</option>
+              <option value="29to48">$29–48</option>
+              <option value="49to98">$49–98</option>
+              <option value="99plus">$99 or more</option>
+              <option value="unsure">Not yet decided</option>
+            </select>
+            <p class="hint" id="budget-hint">An approximate budget is not authorization to charge or a guaranteed fixed offer.</p>
+          </div>
+          <fieldset class="pilot-set" aria-describedby="pilot-hint">
+            <legend>Optional pilot selection — explicit opt-in</legend>
+            <label><input type="radio" name="pilot" value="none" checked> Preview locally only — no contact</label>
+            <label><input type="radio" name="pilot" value="csv29"> Request information on a <strong>$29 CSV import rescue test pilot</strong></label>
+            <label><input type="radio" name="pilot" value="invoice49"> Request information on a <strong>$49 invoice CSV QA test pilot</strong></label>
+            <p class="hint" id="pilot-hint">No pilot is preselected. Selecting a pilot does not send anything or create an order. The email link appears only after you prepare a valid draft.</p>
+          </fieldset>
+          <div class="actions">
+            <button type="button" class="button" id="prepare-button">Prepare local summary</button>
+            <button type="button" class="button secondary" id="example-button">Fill invented example</button>
+            <button type="button" class="button quiet" id="clear-button">Clear all fields</button>
+          </div>
+        </form>
+        <section class="outcome" aria-labelledby="outcome-title">
+          <h3 id="outcome-title">Review your local draft</h3>
+          <p id="status" role="status" aria-live="polite" aria-atomic="true">Nothing processed or sent. Complete six fields or load the invented example.</p>
+          <ul id="errors" aria-label="Validation issues"></ul>
+          <pre id="preview" tabindex="0" aria-label="Local text preview, not submitted">No draft prepared.</pre>
+          <a id="email-link" class="button" hidden>Open a prepared email in your own app — review before sending</a>
+          <p class="hint">Opening an email draft is not sending it. If you send it yourself, your email provider and the recipient will receive the included high-level metadata. Never attach a real CSV or invoice without a separately agreed secure process.</p>
+        </section>
+      </section>
+      <aside class="side" aria-label="Scope and safety details">
+        <section class="panel" id="pricing" aria-labelledby="pricing-title">
+          <p class="eyebrow">Step 2 / Compare honest test scopes</p>
+          <h2 id="pricing-title">Choose only what fits</h2>
+          <article class="scope">
+            <h3>CSV import rescue <span class="price">from $29</span></h3>
+            <p>One authorized UTF-8 CSV, up to 500 rows and 20 columns, one reproducible import-format issue <strong>or</strong> two agreed cleanup rules. Output: findings or corrected CSV, audit and one limited recheck.</p>
+            <a href="https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/csv_rescue_intake">Inspect $29 public scope and tests</a>
+          </article>
+          <article class="scope">
+            <h3>Invoice CSV validation <span class="price">from $49</span></h3>
+            <p>One authorized UTF-8 invoice CSV, up to 500 rows, 20 columns and 1 MB. Duplicate, date, currency and cent-accurate subtotal checks. Report only; no OCR, tax advice or automatic correction.</p>
+            <a href="https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/invoice_reconciliation_pilot">Inspect $49 source and 26 synthetic tests</a>
+          </article>
+          <p class="hint">These are indicative small test-pilot starting prices, not an accepted contract, a payment request or a guaranteed final quote.</p>
+        </section>
+        <section class="panel" aria-labelledby="terms-title">
+          <p class="eyebrow">Step 3 / Only if both sides agree</p>
+          <h2 id="terms-title">No promise, no payment</h2>
+          <p>A real job starts only after written scope approval, independent source and rights permission checks, secure handling arrangements and a funded milestone or mutually agreed protected payment. We cannot guarantee a successful import, invoice accuracy, availability, turnaround time or any particular outcome.</p>
+          <p>This public example is self-created synthetic work, not a history of funded clients. Nothing is collected automatically. No actual customer records are accepted here.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap footer">Mira Val · Original fictional metadata-only scope planner · No file upload, analytics, local storage, account login or automatic email sending.</footer>
+</body>
+</html>

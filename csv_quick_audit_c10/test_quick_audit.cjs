@@ -19,8 +19,8 @@ const one = header + "SYN-001,2026-02-28,10.00";
 const twenty = header + Array.from({length: 20}, (_,i) =>
   "SYN-" + String(i+1).padStart(3,"0") + ",2026-02-28,10.00").join("\n");
 
-test("01 real fictional fixture equals hardcoded demo",() =>
-  assert.equal(core.EXAMPLE, fixture.trimEnd()));
+test("01 fictional fixture equals hardcoded demo across Windows Git CRLF",() =>
+  assert.equal(core.EXAMPLE, fixture.replace(/\r\n/g,"\n").trimEnd()));
 test("02 original sample has six data rows",() => assert.equal(audit(fixture).rows,6));
 test("03 original sample has exactly five findings",() => assert.equal(audit(fixture).findings.length,5));
 test("04 original sample two duplicate lines",() =>
