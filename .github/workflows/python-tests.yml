@@ -35,6 +35,9 @@ jobs:
       - name: Public metadata intake contract (14 tests)
         working-directory: public_intake
         run: python -B -m unittest -v test_qualify
+      - name: USD 29 CSV rescue metadata intake (35 tests)
+        working-directory: csv_rescue_intake
+        run: python -B -m unittest -v test_validate_intake
       - name: Public landing page structure (7 tests)
         working-directory: docs
         run: python -B -m unittest -v test_site

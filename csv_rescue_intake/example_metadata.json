@@ -1,0 +1,20 @@
+{
+  "file_count": 1,
+  "approximate_rows": 120,
+  "column_count": 8,
+  "request_type": "one_reproducible_import_error",
+  "cleanup_rule_count": 0,
+  "has_reproduction_steps": true,
+  "target_schema_known": true,
+  "sample_kind": "synthetic_or_redacted",
+  "preferred_output": "corrected_csv",
+  "acceptance_criteria_defined": true,
+  "deadline_days": 3,
+  "contains_personal_data": false,
+  "contains_credentials": false,
+  "contains_sensitive_production_data": false,
+  "requires_live_login": false,
+  "requires_third_party_api": false,
+  "written_scope_approved": false,
+  "secure_payment_arrangement_confirmed": false
+}

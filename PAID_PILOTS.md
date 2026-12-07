@@ -16,6 +16,8 @@
 
 **Not included:** manual entry of hundreds of records, proprietary Excel/macros, complex multi-file joins, live access to CRMs, payment systems, scraping personal data, third-party API usage, sensitive-data processing without authorization, or guarantees about an unspecified import platform. We verify the exact parser or schema and agree the turnaround, permitted data handling and payment method before accepting the milestone. Work starts only with written scope approval and a funded or otherwise mutually agreed secure payment arrangement. **This is an offer, not an existing booking.**
 
+For an exact fixed-scope intake, see the [USD 29 customer checklist and offline metadata validator](csv_rescue_intake/README.md). It requires only counts, categorical flags and fictional/redacted examples; it never confirms payment, accepts source files or authorizes work to start.
+
 For a quote, [email Mira Val](mailto:miravaloff@gmail.com?subject=USD%2029%20CSV%20import%20rescue%20pilot) with the software name, error message (without credentials), row/column counts, a fictional sample, and deadline. Our [offline CSV Quality Kit](delivery/README_DELIVERY.md) is a synthetic demonstration of the deliverable format.
 
 ## Typical initial scopes and indicative prices
