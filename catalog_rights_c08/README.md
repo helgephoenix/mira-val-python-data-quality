@@ -6,7 +6,7 @@ Original Python 3.12 standard-library, offline-only, deterministic catalog demon
 
 - [10 invented product rows](fictional_ten_products.csv): exactly nine columns, generated `SYN-###` IDs, fictional descriptions and **image filenames only**, no downloaded images.
 - [Schema, price, currency and rights checker](catalog_guard.py): stdlib `csv`, `decimal`, `html.escape`, `hashlib`. No client data and zero external requests.
-- [56 independent Windows unit tests](test_catalog_guard.py) for duplicate SKU, prohibited image reuse, unknown rights, invalid/ambiguous prices, normalization, structured outputs, malformed/unsafe inputs, deterministic preview and protected HTML.
+- [57 independent Windows regression tests](test_catalog_guard.py), including fresh Git Windows CRLF checkout compatibility for duplicate SKU, prohibited image reuse, unknown rights, invalid/ambiguous prices, normalization, structured outputs, malformed/unsafe inputs, deterministic preview and protected HTML.
 - [One-page optional USD 49 fixed-scope packet](C08_ONE_PAGE_BUYER_PACKET_UNSENT.md) with five acceptance gates, written permission and funded-milestone requirement; **UNSENT**, not a client contract.
 - [Reproducible sample outputs](demo_output/summary.json), [audit.csv](demo_output/audit.csv), [preview.csv](demo_output/preview.csv), and exactly [one static listing card](demo_output/listing_card.html). The HTML uses **original inline geometric SVG placeholder art**, not a product photograph, third-party file, remote image or real checkout.
 
