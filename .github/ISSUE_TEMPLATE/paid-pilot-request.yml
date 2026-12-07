@@ -1,0 +1,75 @@
+name: "Mira Val — small paid pilot enquiry"
+description: "Request a quote for a tightly scoped CSV, CRM, Python or QA task. Public metadata only."
+title: "[Pilot enquiry] "
+labels: []
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is a public GitHub issue.** Do not include names of customers, email addresses, private files, credentials, data samples from clients, API keys, billing details or proprietary code.
+        Submit only high-level requirements. For a confidential quote, email miravaloff@gmail.com instead.
+        This form is an enquiry, **not an order**. Price, access, acceptance criteria and payment are agreed separately.
+  - type: dropdown
+    id: service
+    attributes:
+      label: Service category
+      description: Choose the closest fit.
+      options:
+        - "CSV / JSON data quality audit"
+        - "Product CSV cleanup / deduplication"
+        - "CRM contact QA / deduplication"
+        - "Python / Windows automation"
+        - "Bug reproduction / script repair"
+        - "Offline email-export (.eml) to CSV"
+        - "Other small Python QA pilot"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Desired result
+      description: Explain what the output should look like, using generic non-private examples.
+      placeholder: "Validate a single exported product CSV for missing IDs, duplicate rows and invalid dates, and provide an offline report."
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Approximate size / complexity
+      options:
+        - "One small file or one simple workflow"
+        - "Two to five files / small connected workflow"
+        - "More complex — please quote separately"
+        - "Unsure"
+    validations:
+      required: true
+  - type: dropdown
+    id: budget
+    attributes:
+      label: Budget range
+      options:
+        - "$49–$99"
+        - "$100–$149"
+        - "$150–$299"
+        - "$300 or more"
+        - "Request a quote"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria (no private details)
+      description: Name up to 3 observable outcomes that would make the pilot complete.
+      placeholder: "A reproducible local command, clean JSON summary, HTML exceptions report."
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Data safety and consent
+      options:
+        - label: "I will not post confidential or personal data in this public issue."
+          required: true
+        - label: "I understand this enquiry creates no commitment to purchase or deliver work."
+          required: true
