@@ -4,6 +4,8 @@
 
 **Public service page:** https://helgephoenix.github.io/mira-val-python-data-quality/ — small fixed-price pilot scopes, verified synthetic demos, and direct email enquiry.
 
+**Entry paid pilot — USD 29:** [CSV import rescue, up to 500 rows / 20 columns, one import error or two agreed rules](PAID_PILOTS.md#entry-level-paid-pilot--usd-29). [Request a quote by email](mailto:miravaloff@gmail.com?subject=USD%2029%20CSV%20import%20rescue%20pilot). Written scope and secure payment terms must be agreed before work; not an existing customer order.
+
 **New CSV Quality Pilot:** [run the source-bound offline example](csv_quality_pilot_v1/README.md) with configurable required/unique/numeric/enumerated checks, SHA-256 JSON and privacy-safe HTML output. Windows Python 3.12: 16 tests passed and one symlink-permission test skipped. Fictional data only; no client contract implied.
 
 ## Mail-to-Sheet: interactive .eml-to-CSV pilot
