@@ -15,7 +15,7 @@ class ProductCardTests(unittest.TestCase):
   return v.analyze(raw if raw is not None else SAFE.read_bytes(),
                    svg if svg is not None else SVG.read_bytes())
  def change(self,old,new,source=None):
-  raw=(source if source is not None else SAFE.read_bytes()).decode("utf-8")
+  raw=(source if source is not None else SAFE.read_bytes()).decode("utf-8").replace("\r\n","\n")
   self.assertEqual(raw.count(old),1,"mutation must match exactly once")
   return raw.replace(old,new,1).encode("utf-8")
  def expect(self,old,new,code):
@@ -32,7 +32,7 @@ class ProductCardTests(unittest.TestCase):
   self.assertEqual(set(codes),SIX)
   self.assertEqual(r["status"],"SYNTHETIC_BUGS")
  def test_03_declared_bug_report_matches_checker(self):
-  content=(ROOT/"synthetic_bug_reports.csv").read_bytes()
+  content=(ROOT/"synthetic_bug_reports.csv").read_bytes().replace(b"\r\n",b"\n")
   codes,_=self.check(BROKEN.read_bytes())
   self.assertEqual(content,v.issues_csv(codes))
  def test_04_bug_report_has_severity_and_steps(self):
@@ -119,7 +119,7 @@ class ProductCardTests(unittest.TestCase):
               'checkoutButton.disabled = false;\n      statusMessage.textContent',
               "JS_STOCK_GUARD_MISSING")
  def test_31_checkout_listener_forbidden(self):
-  html=SAFE.read_bytes().decode("utf-8")
+  html=SAFE.read_bytes().decode("utf-8").replace("\r\n","\n")
   altered=html.replace('syncSelection();\n  </script>',
                        'checkoutButton.addEventListener("click", ()=>{});\n    syncSelection();\n  </script>')
   self.assertNotEqual(altered,html)
@@ -163,7 +163,7 @@ class ProductCardTests(unittest.TestCase):
    info=json.loads(p.stdout)
    self.assertEqual(info["issue_count"],6)
    self.assertEqual((Path(td)/"out"/"bugs.csv").read_bytes(),
-                    (ROOT/"synthetic_bug_reports.csv").read_bytes())
+                    (ROOT/"synthetic_bug_reports.csv").read_bytes().replace(b"\r\n",b"\n"))
  def test_42_cli_missing_source_holds_without_output(self):
   with tempfile.TemporaryDirectory() as td:
    p=subprocess.run([sys.executable,"-B",str(ROOT/"validate_card.py"),
@@ -191,6 +191,18 @@ class ProductCardTests(unittest.TestCase):
   self.assertIn('addEventListener("change", syncSelection)',text)
   self.assertIn('previewButton.disabled = !available;',text)
   self.assertEqual(text.count('checkoutButton.disabled = true;'),2)
+
+ def test_46_git_windows_crlf_checkout_supported(self):
+  # Git may checkout text fixtures as CRLF on Windows; semantics must not drift.
+  html_lf=SAFE.read_bytes().replace(b"\r\n",b"\n")
+  html_crlf=html_lf.replace(b"\n",b"\r\n")
+  broken_lf=BROKEN.read_bytes().replace(b"\r\n",b"\n")
+  broken_crlf=broken_lf.replace(b"\n",b"\r\n")
+  csv_lf=(ROOT/"synthetic_bug_reports.csv").read_bytes().replace(b"\r\n",b"\n")
+  self.assertEqual(self.check(html_crlf)[0],[])
+  broken_codes,_=self.check(broken_crlf)
+  self.assertEqual(set(broken_codes),SIX)
+  self.assertEqual(v.issues_csv(broken_codes),csv_lf)
 
 if __name__=="__main__":
  unittest.main(verbosity=2)

@@ -6,7 +6,7 @@
 
 - [Safe HTML product card](index.html) and [original local vector illustration](product-art.svg); source-controlled, standalone and offline. Opening the HTML file locally allows browser-native radio selection with arrow keys. This interactive behavior is **provided by HTML and local JavaScript**, but the automated Python tests verify **static markup and source guards**, not executed browser keyboard events.
 - [Deliberately broken synthetic variant](synthetic_broken.html), only for negative QA. **Do not mistake it for production UI:** its nonfunctional checkout button is intentionally misconfigured and has no handler or payment integration.
-- [Python 3.12 standard-library checker](validate_card.py), [45 regression tests](test_validate_card.py) and [six concise reproducible synthetic bug reports](synthetic_bug_reports.csv).
+- [Python 3.12 standard-library checker](validate_card.py), [46 regression tests](test_validate_card.py) and [six concise reproducible synthetic bug reports](synthetic_bug_reports.csv).
 - The safe card shows a fictional notebook sleeve: list **$50.00**, sale **$40.00**, discount **20%**. Three native shade radio inputs have fictional stock **4 / 0 / 2**; the initially selected Sand option has zero stock. The preview action starts disabled and is only a local selection simulation if an in-stock shade is chosen. The checkout button stays disabled permanently.
 - The artwork was created for this synthetic example as an original local SVG. The rights flags describe *this authored fixture*, not permission or verification to use a customer's images.
 

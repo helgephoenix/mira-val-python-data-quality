@@ -1,0 +1,5 @@
+order_id,order_date,total_usd,status
+FICT-001,2026-12-01,10.00,new
+FICT-002,2026-12-02,20.00,packed
+FICT-003,2026-12-03,30.00,new
+FICT-004,2026-12-04,40.00,shipped

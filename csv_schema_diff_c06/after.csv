@@ -1,0 +1,5 @@
+order_id,order_date,total_usd,fulfillment_status,channel
+FICT-001,2026-12-01,10.00,new,web
+FICT-002,2026-12-02,20.00,packed,web
+FICT-003,2026-12-03,unknown,new,app
+FICT-004,2026-12-04,40.00,shipped,web
