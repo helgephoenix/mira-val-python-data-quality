@@ -1,0 +1,7 @@
+bug_id,severity,issue_code,reproduction_steps,expected,synthetic_observed
+BUG-C05-001,HIGH,CHECKOUT_ENABLED,Inspect checkout button disabled state.,Checkout disabled for all variants in a synthetic demo.,Checkout button is not disabled.
+BUG-C05-002,MEDIUM,DISCOUNT_INCONSISTENT,"Compare list price 50, sale price 40 and displayed discount.",Exactly 20% off the displayed list price.,Discount label or metadata disagrees.
+BUG-C05-003,MEDIUM,IMAGE_ALT_MISSING,Open broken fixture; inspect img alt attribute.,Descriptive nonempty synthetic art alt.,Image alternative is missing.
+BUG-C05-004,MEDIUM,IMAGE_RIGHTS_UNVERIFIED,Inspect img data-image-rights and data-image-license.,Original synthetic artwork with rights flag.,Rights attestation is missing.
+BUG-C05-005,HIGH,OUT_OF_STOCK_PREVIEW_ENABLED,Load broken fixture with zero-stock Sand checked; inspect preview disabled.,Preview disabled when selected stock is zero.,Zero-stock selection initially permits preview.
+BUG-C05-006,MEDIUM,RADIO_LABEL_MISSING,Tab to shade choices; inspect radio labels for each id.,Every keyboard-selectable shade has a linked label.,One radio has no linked label.
