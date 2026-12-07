@@ -6,6 +6,8 @@
 
 **New USD 49 invoice CSV acceptance sample (C04):** [10 fully fictional invoice records, a five-gate acceptance matrix, a local stdlib CLI and 42 passing Windows tests](invoice_acceptance_c04/README.md). The example deliberately reports six issues, never processes PDF/scanned invoices, never writes XLSX and has no customer or funded order. This is a separate, narrowly scoped validation-only offer, not an accepted invoice-to-Excel data-entry contract.
 
+**New C05 original synthetic product-card QA:** [standalone offline HTML card, original local SVG, keyboard-selectable shade radios, 45 Python regression tests and six deliberately synthetic bug reports](ecommerce_card_c05/README.md). [Open source HTML](ecommerce_card_c05/index.html) and [reproducible bug-report CSV](ecommerce_card_c05/synthetic_bug_reports.csv). Indicative USD 69 static QA scope, not a buyer order or a real checkout test. No customer data or payment service used.
+
 **E-commerce QA sample:** [16 clearly synthetic storefront test cases, 6 sample bug reports and a reproducible 43-test validator](ecommerce-qa-synthetic/README.md). [Request a paid, buyer-authorized e-commerce QA pilot](ecommerce-qa-synthetic/README.md#hire-mira-val-for-a-real-scoped-qa-pilot); this is a portfolio demonstration, not previous client work.
 
 **Public service page:** https://helgephoenix.github.io/mira-val-python-data-quality/ — small fixed-price pilot scopes, verified synthetic demos, and direct email enquiry.
