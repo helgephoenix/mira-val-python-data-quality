@@ -1,5 +1,5 @@
 name: "Mira Val — small paid pilot enquiry"
-description: "Request a quote for a tightly scoped CSV, CRM, Python or QA task. Public metadata only."
+description: "Request a quote for a tightly scoped CSV, CRM, Python, website or e-commerce QA task. Public metadata only."
 title: "[Pilot enquiry] "
 labels: []
 assignees: []
@@ -21,6 +21,7 @@ body:
         - "CRM contact QA / deduplication"
         - "Python / Windows automation"
         - "Bug reproduction / script repair"
+        - "E-commerce storefront / checkout QA (authorized sandbox)"
         - "Offline email-export (.eml) to CSV"
         - "Other small Python QA pilot"
     validations:
