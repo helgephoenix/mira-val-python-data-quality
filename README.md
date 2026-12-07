@@ -12,6 +12,8 @@
 
 **Request a quote:** [open the short public paid-pilot enquiry form](https://github.com/helgephoenix/mira-val-python-data-quality/issues/new?template=paid-pilot-request.yml) (service type, budget, outcome and acceptance criteria only). **Do not post confidential information or client data in public issues.** For a confidential first enquiry, email miravaloff@gmail.com instead.
 
+**Now available on Contra (new service listings, not prior client contracts):** [offline CSV quality audit — USD 69](https://contra.com/s/YrEbokEq-csv-quality-audit-and-offline-issue-report) and [Windows Python automation pilot — USD 125](https://contra.com/s/QOEYbOmc-windows-python-automation-with-logs-and-tests). Both require an agreed scope, acceptance criteria, authorized data/access and payment arrangement before work. These are service offers, not claims of completed orders or earnings.
+
 **Available for small paid Python data-quality projects.** Practical tasks: CSV audit/cleanup, CRM contact reconciliation, and webhook-event deduplication QA. See [scope, sample fixed-price ranges and enquiry process](PAID_PILOTS.md). Contact: miravaloff@gmail.com. Please do not send private customer data or credentials in a public issue.
 
 
