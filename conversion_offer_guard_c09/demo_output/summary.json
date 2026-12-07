@@ -1,0 +1,25 @@
+{
+  "acceptance_matrix_sha256": "d9c6b5a8dcc9fe78eccf79c00a80e180a93dab4fd81c70d9ab698076f9de265e",
+  "buyer_verified": false,
+  "client_funded": false,
+  "contract_sha256": "cb1f6b99857096fdcaf309b9e5ef3a23cf1bfc465026d5a073bffb6ebc7d13d9",
+  "csv_readme_sha256": "7d1e5d0bb5066d38f74716c07fcf888e248d146d54f4c8706ffda3b1c331da8d",
+  "customer_data_used": false,
+  "email_sent": false,
+  "gate_count": 10,
+  "held": 0,
+  "held_gates": [],
+  "html_sha256": "fdd89a6e9c43f53c4270fceafbddc23e4cd060721d5d033255b94bd83db83724",
+  "invoice_readme_sha256": "62df132c5420a3a639f6c61af98793944b90e527b7756b612f620f2f4f038abd",
+  "live_site_executed": false,
+  "no_guarantee_of_sales_or_conversion": true,
+  "note": "Local static HTML link and disclosure QA only; not deliverability or live user journey QA.",
+  "passed": 10,
+  "price_services": {
+    "csv_29": 29,
+    "invoice_49": 49
+  },
+  "schema": "mira.c09.synthetic_offer_link_contract.v1",
+  "status": "STATIC_CONVERSION_GATES_PASS",
+  "work_may_start": false
+}
