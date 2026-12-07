@@ -1,5 +1,7 @@
 # Mira Val | Python Data Quality Demos
 
+**Request a paid pilot without email:** [open the public GitHub enquiry form](https://github.com/helgephoenix/mira-val-python-data-quality/issues/new?template=paid_pilot_enquiry.yml). Use fictional/redacted examples only — never post real invoices, customer details, passwords or proprietary files. A request is not an accepted order; scope, price, permissions and payment must be agreed before work.
+
 **New invoice reconciliation pilot:** [offline synthetic invoice CSV validator, 26 passing Windows tests and a 4-row example with 3 detected issues](invoice_reconciliation_pilot/README.md). It checks duplicate invoices, date/currency formats, and exact subtotal + tax = total without altering the source or leaking source values into reports. This is a self-created portfolio sample, **not paid client work**. [Request an invoice CSV QA quote](PAID_PILOTS.md#invoice-csv-reconciliation-pilot--from-usd-49).
 
 **E-commerce QA sample:** [16 clearly synthetic storefront test cases, 6 sample bug reports and a reproducible 40-test validator](ecommerce-qa-synthetic/README.md). [Request a paid, buyer-authorized e-commerce QA pilot](ecommerce-qa-synthetic/README.md#hire-mira-val-for-a-real-scoped-qa-pilot); this is a portfolio demonstration, not previous client work.
