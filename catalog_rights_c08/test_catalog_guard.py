@@ -357,12 +357,22 @@ class CatalogTests(unittest.TestCase):
     def test_54_published_synthetic_demo_matches_current_source(self):
         audit,preview,summary,accepted=v.analyze(SAMPLE.read_bytes())
         demo=HERE/"demo_output"
-        self.assertEqual((demo/"audit.csv").read_bytes(),audit)
-        self.assertEqual((demo/"preview.csv").read_bytes(),preview)
-        self.assertEqual((demo/"listing_card.html").read_bytes(),v.listing_html(accepted[0],summary))
-        expected={**summary,"listing_html_sha256":v.sha((demo/"listing_card.html").read_bytes()),
+        # Git may checkout text demo outputs as CRLF on Windows. The source
+        # contract compares their canonical UTF-8 LF content, not host EOLs.
+        self.assertEqual((demo/"audit.csv").read_bytes().replace(b"\r\n",b"\n"),audit)
+        self.assertEqual((demo/"preview.csv").read_bytes().replace(b"\r\n",b"\n"),preview)
+        self.assertEqual((demo/"listing_card.html").read_bytes().replace(b"\r\n",b"\n"),
+                         v.listing_html(accepted[0],summary))
+        expected={**summary,
+                  "listing_html_sha256":v.sha((demo/"listing_card.html").read_bytes().replace(b"\r\n",b"\n")),
                   "output_file_count":4}
-        self.assertEqual(json.loads((demo/"summary.json").read_text("utf-8")),expected)
+        published=json.loads((demo/"summary.json").read_text("utf-8"))
+        # The source_SHA256 genuinely changes if the same CSV bytes are CRLF
+        # on Windows. The committed synthetic sample receipt pins LF source.
+        self.assertEqual(published["source_sha256"],
+                         v.sha(SAMPLE.read_bytes().replace(b"\r\n",b"\n")))
+        self.assertEqual({k:x for k,x in published.items() if k!="source_sha256"},
+                         {k:x for k,x in expected.items() if k!="source_sha256"})
 
     def test_55_audit_row_severity_and_no_real_client_claim(self):
         audit,_,summary,_=v.analyze(SAMPLE.read_bytes())
@@ -377,6 +387,17 @@ class CatalogTests(unittest.TestCase):
         for phrase in ("USD 49","UNSENT","written permission","funded milestone",
                        "No guarantee","only fictional data"):
             self.assertIn(phrase,offer)
+
+    def test_57_windows_crlf_synthetic_source_schema_invariant(self):
+        canonical=SAMPLE.read_bytes().replace(b"\r\n",b"\n")
+        as_windows=canonical.replace(b"\n",b"\r\n")
+        lf=v.analyze(canonical)
+        crlf=v.analyze(as_windows)
+        # Source hashes properly differ, but both CSV/HTML results must agree.
+        self.assertEqual(lf[0],crlf[0])
+        self.assertEqual(lf[1],crlf[1])
+        self.assertEqual(lf[2]["held_row_count"],crlf[2]["held_row_count"])
+        self.assertEqual(lf[2]["safe_preview_row_count"],crlf[2]["safe_preview_row_count"])
 
 if __name__=="__main__":
     unittest.main(verbosity=2)
