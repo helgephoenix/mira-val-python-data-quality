@@ -50,6 +50,9 @@ jobs:
       - name: C07 synthetic offline HTTP API failure harness (48 tests)
         working-directory: api_http_stub_c07
         run: python -B -m unittest -v test_offline_http_triage
+      - name: C08 synthetic 10-product catalog and image-rights QA (56 tests)
+        working-directory: catalog_rights_c08
+        run: python -B -m unittest -v test_catalog_guard
       - name: Public landing page structure (7 tests)
         working-directory: docs
         run: python -B -m unittest -v test_site
