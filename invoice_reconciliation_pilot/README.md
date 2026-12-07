@@ -1,5 +1,7 @@
 # Invoice CSV Reconciliation — Synthetic Pilot
 
+**Indicative buyer offer: from USD 49 for one authorized invoice CSV validation only.** This is a public synthetic demonstration and a starting quote, not an accepted order, a fixed invoice-to-Excel data-entry agreement, a verified customer, or confirmation of any payment. Buyer-specific acceptance, secure data handling and payment arrangements must be approved in writing before real work.
+
 This is a **validation-only** Python 3.12+ command-line prototype for a small paid pilot. It is an independently developed **synthetic portfolio example, not prior client work** and not an OCR/PDF parser or bookkeeping service.
 
 ## Example
