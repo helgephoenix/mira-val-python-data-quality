@@ -70,6 +70,8 @@ jobs:
           node --test test_event_qa.cjs test_workflow.cjs
       - name: Public browser intake and privacy gates (15 tests)
         run: node --test docs/intake/test_logic.cjs
+      - name: C10 no-upload fictional CSV quick audit (63 tests)
+        run: node --test csv_quick_audit_c10/test_quick_audit.cjs
       - name: Offline CSV contract validator
         working-directory: csv_contract
         run: python -B -m unittest -v test_csv_contract test_cli
