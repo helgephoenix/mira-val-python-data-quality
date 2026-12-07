@@ -41,6 +41,9 @@ jobs:
       - name: C04 fictional invoice acceptance (42 tests)
         working-directory: invoice_acceptance_c04
         run: python -B -m unittest -v test_invoice_acceptance
+      - name: C05 offline synthetic product-card QA (45 tests)
+        working-directory: ecommerce_card_c05
+        run: python -B -m unittest -v test_validate_card
       - name: Public landing page structure (7 tests)
         working-directory: docs
         run: python -B -m unittest -v test_site
