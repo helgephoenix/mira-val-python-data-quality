@@ -12,12 +12,16 @@ class SyntheticPortfolioValidatorTests(unittest.TestCase):
   cls.readme=(ROOT/"README.md").read_text(encoding="utf-8")
  def inputs(self):
   return copy.deepcopy(self.cases),copy.deepcopy(self.bugs),self.readme
- def rejected(self,mutator):
+ def rejected(self,mutator,reason=None):
   a,b,r=self.inputs()
   changed=mutator(a,b,r)
-  if changed is not None:r=changed
-  with self.assertRaises(v.DemoValidationError):
+  if isinstance(changed,str):
+   self.assertNotEqual(r,changed,"README negative test must actually mutate text")
+   r=changed
+  with self.assertRaises(v.DemoValidationError) as caught:
    v.validate_tables(a,b,r)
+  if reason is not None:
+   self.assertEqual(reason,str(caught.exception))
  def test_01_actual_validator_passes(self):
   x=v.validate_root(ROOT)
   self.assertEqual(x["status"],"VALID_SYNTHETIC_PORTFOLIO_DATA")
@@ -74,11 +78,11 @@ class SyntheticPortfolioValidatorTests(unittest.TestCase):
  def test_23_live_credential_rejected(self):
   self.rejected(lambda a,b,r:a[0].update(preconditions="Unsafe rzp_live_not_real credential"))
  def test_24_missing_disclaimer_rejected(self):
-  self.rejected(lambda a,b,r:r.replace("SYNTHETIC / SELF-INITIATED SAMPLE / NOT CLIENT WORK","CLIENT DELIVERABLE"))
+  self.rejected(lambda a,b,r:r.replace("public, self-initiated portfolio sample","unverified marketing claim"),"Mandatory synthetic disclaimer")
  def test_25_missing_sandbox_disclaimer_rejected(self):
-  self.rejected(lambda a,b,r:r.replace("not an invocation of Razorpay sandbox","invoked Razorpay sandbox"))
+  self.rejected(lambda a,b,r:r.replace("did **not** call Razorpay","did call Razorpay"),"No sandbox use disclaimer")
  def test_26_missing_funded_milestone_gate_rejected(self):
-  self.rejected(lambda a,b,r:r.replace("funded milestone","unfunded milestone"))
+  self.rejected(lambda a,b,r:r.replace("payment arrangements are agreed","payment is not discussed"),"Paid pilot and authorization gate")
  def test_27_invalid_layer_rejected(self):
   self.rejected(lambda a,b,r:a[0].update(layer="Real production endpoint"))
  def test_28_wrong_fictional_bug_state_rejected(self):
@@ -111,5 +115,11 @@ class SyntheticPortfolioValidatorTests(unittest.TestCase):
   self.assertIs(x["real_website_tested"],False)
   self.assertIs(x["real_payment_confirmed"],False)
   self.assertIs(x["razorpay_sandbox_called"],False)
+ def test_41_nonbinding_quote_guard(self):
+  self.rejected(lambda a,b,r:r.replace("not an accepted customer contract","already an accepted paid customer contract"),"Quote clearly nonbinding")
+ def test_42_client_delivery_disclaimer_guard(self):
+  self.rejected(lambda a,b,r:r.replace("not a client delivery","a verified client delivery"),"Mandatory synthetic disclaimer")
+ def test_43_milestone_acceptance_guard(self):
+  self.rejected(lambda a,b,r:r.replace("Acceptance is the delivery of evidence","Acceptance is automatic"),"Milestone acceptance artifacts")
 if __name__=="__main__":
  unittest.main(verbosity=2)
