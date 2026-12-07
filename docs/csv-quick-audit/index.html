@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Try a small fictional CSV row audit entirely in your browser. Checks missing headers, duplicate demo SKUs, dates and amounts. No CSV uploads or login.">
+  <title>CSV Quick Audit | Mira Val — Fictional browser-only sample</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./quick_audit.js"></script>
+  <script defer src="./page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#audit">Skip to CSV audit</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="logo" href="../">Mira Val <span> / Demo lab</span></a>
+      <nav aria-label="Page links"><a href="#audit">Try sample</a><a href="#limits">Scope and privacy</a><a href="#pilot">Optional $29 pilot</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="heading">
+      <p class="eyebrow">Standalone · No login · No upload</p>
+      <h1 id="heading">Find small CSV problems <em>before</em> an import.</h1>
+      <p class="lead">Try a deliberately fictional CSV in this browser tab. Spot missing required headers, duplicate sample identifiers, invalid ISO dates and invalid monetary amounts. No real files, accounts or remote services are needed.</p>
+      <p class="alert" role="note"><strong>Privacy boundary:</strong> use fictional data only. Do not paste customer records, real invoices, names, email addresses, credentials or sensitive information. The demo does not transmit or store CSV input.</p>
+    </section>
+    <div class="layout">
+      <section id="audit" class="panel" aria-labelledby="audit-heading">
+        <p class="eyebrow">01 / Try it locally</p>
+        <h2 id="audit-heading">Quick CSV check</h2>
+        <p>Required columns: <code>sku,date,amount</code>. Identifiers must be invented, for example <code>SYN-001</code>. Maximum <strong>20</strong> data rows and <strong>4,096</strong> characters. A row is never sent anywhere.</p>
+        <label for="csv-input">Fictional CSV text</label>
+        <textarea id="csv-input" rows="10" maxlength="4096" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="csv-hint" placeholder="Choose 'Load fictional sample' to start. Never paste a real customer file."></textarea>
+        <p id="csv-hint" class="hint">Quoted CSV cells are supported. Only three synthetic columns are allowed. Nothing is retained after this page closes.</p>
+        <div class="actions">
+          <button type="button" class="button secondary" id="sample-button">Load fictional sample</button>
+          <button type="button" class="button" id="audit-button">Audit locally</button>
+          <button type="button" class="button ghost" id="clear-button">Clear input &amp; results</button>
+        </div>
+        <div class="results" aria-labelledby="results-heading">
+          <h3 id="results-heading">Audit outcome</h3>
+          <p id="status" role="status" aria-live="polite" aria-atomic="true">No data processed. Load the fictional example to see a sample audit.</p>
+          <p class="hint" id="counts">Line numbers and issue codes only. No raw cells are shown in the report.</p>
+          <div class="table-wrap">
+            <table id="issues" aria-label="Fictional CSV issues">
+              <thead><tr><th scope="col">CSV line</th><th scope="col">Issue code</th><th scope="col">Explanation</th></tr></thead>
+              <tbody id="issue-rows"><tr><td colspan="3">No audit yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <aside class="side">
+        <section class="panel" id="limits" aria-labelledby="limits-title">
+          <p class="eyebrow">02 / What this demo can check</p>
+          <h2 id="limits-title">Clear scope, no surprises</h2>
+          <ul class="tick-list">
+            <li>Exactly the <code>sku</code>, <code>date</code>, <code>amount</code> headers</li>
+            <li>Duplicate invented <code>SYN-###</code> identifiers, reported on both rows</li>
+            <li>Valid calendar days in <code>YYYY-MM-DD</code> format</li>
+            <li>Positive decimal numbers with at most two cent digits</li>
+            <li>Fail-closed input limits; no automatic row edits</li>
+          </ul>
+          <p class="muted">This is basic syntactic QA, not an actual import, financial validation, spreadsheet conversion, or assurance that customer data is correct. The demo never opens files or makes network calls. Following a link to email or GitHub is a separate action you choose.</p>
+        </section>
+        <section class="panel offer" id="pilot" aria-labelledby="pilot-title">
+          <p class="eyebrow">03 / Optional human-reviewed service</p>
+          <h2 id="pilot-title">One CSV import rescue <span class="price">from $29</span></h2>
+          <p>For one authorized CSV of up to 500 rows and 20 columns, we can diagnose one agreed import error <strong>or</strong> apply up to two specified cleanup rules. Output: findings or corrected CSV, row-count audit, a runnable check and one scope-limited revision.</p>
+          <a class="button" href="mailto:miravaloff@gmail.com?subject=USD%2029%20CSV%20import%20rescue%20pilot">Ask about a $29 pilot</a>
+          <p class="fineprint">Optional quotation only. No paid client outcome is implied; no guarantee of import success, error-free data, availability or final price. Written scope, handling permission and a funded milestone or mutually agreed protected arrangement are required before real work. Ask using fictional metadata only; <strong>do not send any real dataset in an initial enquiry.</strong></p>
+          <a class="small-link" href="https://github.com/helgephoenix/mira-val-python-data-quality/tree/main/csv_rescue_intake">Inspect the public $29 intake contract and tests</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap footer">An original Mira Val synthetic QA example. Local browser processing only; no uploaded CSVs, trackers, cookies, account access, payment or client history claimed.</footer>
+</body>
+</html>
