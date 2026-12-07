@@ -1,0 +1,72 @@
+name: "Request a small paid pilot"
+description: "Public, non-confidential first contact for CSV, QA, Python or website work."
+title: "[Paid pilot enquiry] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This request is PUBLIC.** Do not include names of customers, real invoices, contact details, account credentials, payment information, private files, API keys, or proprietary data. Use fictional or redacted examples only. This form requests a quote; no order is accepted, funded, or started by submitting it.
+        
+        Current reproducible examples: [CSV quality](../../csv_quality_pilot_v1/README.md) and [invoice reconciliation](../../invoice_reconciliation_pilot/README.md). Work is AI-assisted and independently checked.
+  - type: dropdown
+    id: service
+    attributes:
+      label: Service
+      description: Choose the nearest fit. Final scope and price are confirmed in writing.
+      options:
+        - "CSV / Excel import cleanup (entry pilot from USD 29)"
+        - "Invoice CSV validation (from USD 49)"
+        - "QA regression matrix or reproducible bug report"
+        - "Small Python script / data conversion / bug fix"
+        - "Small website fix, static deployment or QA"
+        - "Other bounded technical task"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Desired result
+      description: Describe the outcome in plain terms without sharing private data.
+      placeholder: "Example: a fictional ten-row CSV import fails because dates use two formats. I need an issues report and a source-preserving conversion."
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Example input, output and acceptance test
+      description: Fictional column names or a short pseudodata example only. No live files.
+      placeholder: |
+        Input: 250 fictional rows with invoice_id, date, subtotal, tax, total.
+        Expected output: issues.csv and a summary with reconciled row counts.
+        Acceptance: no silent row drops; invalid dates flagged; totals check to one cent.
+    validations:
+      required: true
+  - type: dropdown
+    id: approximate-budget
+    attributes:
+      label: Approximate budget
+      options:
+        - "USD 29–49"
+        - "USD 50–125"
+        - "USD 126–250"
+        - "More than USD 250"
+        - "Need a quote before deciding"
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: Desired deadline
+      description: Optional. No turnaround is guaranteed before scope and capacity are agreed.
+      placeholder: "e.g. within 5 business days after written agreement"
+    validations:
+      required: false
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Public privacy and scope acknowledgements
+      options:
+        - label: "I will not post real customer data, credentials, personal information or confidential files here."
+          required: true
+        - label: "I understand this is a public enquiry, not an accepted or funded order."
+          required: true
