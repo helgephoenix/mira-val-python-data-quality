@@ -72,6 +72,8 @@ jobs:
         run: node --test docs/intake/test_logic.cjs
       - name: C10 no-upload fictional CSV quick audit (63 tests)
         run: node --test csv_quick_audit_c10/test_quick_audit.cjs
+      - name: C11 six-question no-backend conversion intake (70 tests)
+        run: node --test conversion_intake_c11/test_intake.cjs
       - name: Offline CSV contract validator
         working-directory: csv_contract
         run: python -B -m unittest -v test_csv_contract test_cli
