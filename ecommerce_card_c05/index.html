@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Mira Val C05 — fictional product card</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; }
+    body { margin: 0; padding: 2rem; background: #f0f3f5; color: #172738; }
+    main { max-width: 760px; margin: auto; }
+    .card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 1.7rem; border-radius: 20px; padding: 1.4rem; background: white;
+            box-shadow: 0 6px 26px #162b391a; }
+    img { width: 100%; border-radius: 14px; background: #e8eef1; }
+    h1 { margin: 0.1rem 0 0.8rem; line-height: 1.2; }
+    .price { display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+    .sale { font-size: 1.5rem; font-weight: 750; }
+    .discount { background: #e5f5ec; color: #11603b; padding: 0.2rem 0.5rem;
+                border-radius: 5px; font-weight: bold; }
+    fieldset { border: 0; margin: 1.2rem 0; padding: 0; }
+    legend { margin-bottom: 0.5rem; font-weight: 650; }
+    .choice { display: inline-flex; gap: 0.3rem; padding: 0.5rem;
+              margin: 0.25rem 0.25rem 0.25rem 0; border: 1px solid #c6d0dc; border-radius: 8px; }
+    .choice:focus-within { outline: 3px solid #246fbb; outline-offset: 3px; }
+    button { display: block; width: 100%; border: 0; border-radius: 8px;
+             padding: 0.8rem; font-size: 1rem; margin-top: 0.5rem; }
+    button:disabled { background: #e3e7ec; color: #526170; cursor: not-allowed; }
+    .notice { margin-top: 1.1rem; font-size: 0.92rem; }
+    @media (max-width: 620px) { .card { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main data-synthetic="true">
+    <article id="product-card" class="card" data-list-cents="5000"
+             data-sale-cents="4000" data-discount-pct="20" data-currency="USD">
+      <div>
+        <img id="product-art" src="product-art.svg"
+             alt="Original vector illustration of a fictional blue notebook sleeve"
+             data-image-rights="original-synthetic" data-image-license="Mira Val original demo art">
+      </div>
+      <section aria-labelledby="product-heading">
+        <h1 id="product-heading">Fictional notebook sleeve</h1>
+        <p>Original, synthetic demo merchandise; nothing is available to purchase.</p>
+        <div class="price">
+          <output id="sale-price" class="sale">$40.00</output>
+          <s id="list-price">$50.00</s>
+          <span id="discount" class="discount">20% off</span>
+        </div>
+        <fieldset id="shade-options">
+          <legend>Choose a fictional shade (arrow keys work with radio buttons)</legend>
+          <div class="choice"><input id="shade-blue" type="radio" name="shade" value="blue"
+                   data-stock="4"><label for="shade-blue">Blue</label></div>
+          <div class="choice"><input id="shade-sand" type="radio" name="shade" value="sand"
+                   data-stock="0" checked><label for="shade-sand">Sand</label></div>
+          <div class="choice"><input id="shade-forest" type="radio" name="shade" value="forest"
+                   data-stock="2"><label for="shade-forest">Forest</label></div>
+        </fieldset>
+        <p id="stock-message" role="status" aria-live="polite">Sand is out of stock in this fictional demo.</p>
+        <button id="preview-btn" type="button" disabled aria-describedby="stock-message">Preview selection (no order)</button>
+        <button id="checkout-btn" type="button" disabled aria-disabled="true">Checkout permanently disabled</button>
+        <p class="notice">Offline synthetic QA fixture: no store, no cart, no checkout, no payment,
+           no API, no tracking, no customer information and no external network requests.</p>
+      </section>
+    </article>
+  </main>
+  <script>
+    "use strict";
+    const previewButton = document.getElementById("preview-btn");
+    const checkoutButton = document.getElementById("checkout-btn");
+    const statusMessage = document.getElementById("stock-message");
+    const variants = Array.from(document.querySelectorAll('input[name="shade"]'));
+    function syncSelection() {
+      const selected = variants.find(input => input.checked);
+      if (!selected) {
+        previewButton.disabled = true;
+        checkoutButton.disabled = true;
+        return;
+      }
+      const stock = Number(selected.dataset.stock);
+      const available = Number.isInteger(stock) && stock > 0;
+      previewButton.disabled = !available;
+      checkoutButton.disabled = true;
+      statusMessage.textContent = available
+        ? selected.value + ": " + stock + " synthetic units; local preview only."
+        : selected.value + " is out of stock. No action is available.";
+    }
+    variants.forEach(input => input.addEventListener("change", syncSelection));
+    previewButton.addEventListener("click", () => {
+      if (previewButton.disabled) return;
+      statusMessage.textContent = "Local selection preview recorded; no order created.";
+    });
+    syncSelection();
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-labelledby="t d">
+<title id="t">Original synthetic sleeve illustration</title>
+<desc id="d">A fictional blue notebook sleeve on a pale background, made from original geometric vector shapes.</desc>
+<rect width="640" height="640" rx="46" fill="#e1eaef"/>
+<circle cx="488" cy="144" r="115" fill="#c6dce6" opacity=".8"/>
+<path d="M124 170 Q124 135 162 135 H474 Q513 135 513 173 V480 Q513 510 480 510 H158 Q124 510 124 476 Z" fill="#345d86"/>
+<path d="M140 230 H498 V465 Q498 493 472 493 H168 Q140 493 140 462 Z" fill="#2a496a"/>
+<path d="M140 229 L319 341 L498 229 V174 H140 Z" fill="#517da4"/>
+<path d="M140 225 L319 338 L498 225" fill="none" stroke="#90bad8" stroke-width="9"/>
+<circle cx="321" cy="337" r="12" fill="#e4d3ad"/>
+<path d="M188 453 H274" stroke="#e4d3ad" stroke-width="12" stroke-linecap="round"/>
+</svg>
