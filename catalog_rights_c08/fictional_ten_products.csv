@@ -1,0 +1,11 @@
+sku,title,description,price,currency,image_file,rights_status,image_reuse_allowed,stock
+SYN-001,Fictional Blue Sleeve,Handmade sample sleeve for offline tests,19.5,usd,art-001.svg,DEMO_ORIGINAL,NO,3
+SYN-002,Sand Pencil Case,Synthetic pencil case with clean finish," 12,5 ", eur ,art-002.svg,DEMO_ORIGINAL,NO,4
+SYN-003,Canvas Notebook,Synthetic notebook preview and blank pages,9.99,USD,art-003.svg,DEMO_ORIGINAL,NO,8
+SYN-004,Desk Tray,Synthetic desk tray option in gray,15.00,EUR,art-004.svg,DEMO_ORIGINAL,NO,2
+SYN-004,Desk Tray Variant,Synthetic duplicate identifier example,15.00,EUR,art-005.svg,DEMO_ORIGINAL,NO,2
+SYN-006,Forest Folder,Synthetic folder with duplicated art slot,29.00,USD,art-shared.svg,DEMO_ORIGINAL,NO,2
+SYN-007,Slate Folder,Synthetic folder with forbidden reuse flag,30.00,USD,art-shared.svg,DEMO_ORIGINAL,NO,3
+SYN-008,Ceramic Clip,Synthetic clip with unverified image rights,7.00,USD,art-008.svg,UNVERIFIED,NO,5
+SYN-009,Paper Tabs,Synthetic tabs for sample planning notes,"3,99",eur,art-009.svg,DEMO_ORIGINAL,NO,12
+SYN-010,Mock Tote,Synthetic bag with invalid negative price,-5.00,USD,art-010.svg,DEMO_ORIGINAL,NO,2
