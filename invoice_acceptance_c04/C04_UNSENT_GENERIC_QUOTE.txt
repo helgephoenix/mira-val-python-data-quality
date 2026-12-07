@@ -1,0 +1,7 @@
+UNSENT GENERIC SAMPLE — HOLD: no verified buyer-specific bid/contact eligibility; no message transmitted.
+
+Subject: Fixed USD 49 invoice CSV validation — 10-record acceptance pilot
+
+Hello, I can offer a narrowly scoped, validation-only pilot for one client-authorized UTF-8 invoice CSV containing 10 records and the six agreed fields: invoice ID, ISO date, currency, subtotal, tax and total. I would check five acceptance gates: structural format, redaction/allowed fields, duplicate IDs, date and currency values, and cent-accurate arithmetic. You would receive a reproducible Python standard-library check, a row-number-only issues CSV, SHA-backed summary and one retest of buyer-provided corrections. This does not include entering PDF or scanned invoices into Excel, OCR, an XLSX workbook, accounting advice, tax assurances or system access. A fictional sample is available publicly. No real data should be shared before written permission, secure handling and payment terms are agreed.
+
+Status: DRAFT ONLY; buyer NOT verified; NOT SENT; no funding or contract claimed.
