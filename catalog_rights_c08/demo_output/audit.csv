@@ -1,0 +1,13 @@
+csv_line,synthetic_sku,severity,code,resolution
+2,SYN-001,INFO,CURRENCY_NORMALIZED,Synthetic preview only: uppercase ISO currency code
+2,SYN-001,INFO,PRICE_NORMALIZED,Synthetic preview only: canonical dot decimal with exactly two places
+3,SYN-002,INFO,CURRENCY_NORMALIZED,Synthetic preview only: uppercase ISO currency code
+3,SYN-002,INFO,PRICE_NORMALIZED,Synthetic preview only: canonical dot decimal with exactly two places
+5,SYN-004,HIGH,DUPLICATE_SKU,HOLD: both duplicated records require unique fictional SKU
+6,SYN-004,HIGH,DUPLICATE_SKU,HOLD: both duplicated records require unique fictional SKU
+7,SYN-006,HIGH,PROHIBITED_IMAGE_REUSE,HOLD: both image references need original per-product art or verified reuse rights
+8,SYN-007,HIGH,PROHIBITED_IMAGE_REUSE,HOLD: both image references need original per-product art or verified reuse rights
+9,SYN-008,HIGH,IMAGE_RIGHTS_UNVERIFIED,HOLD: no use or publish before verified commercial image permission
+10,SYN-009,INFO,CURRENCY_NORMALIZED,Synthetic preview only: uppercase ISO currency code
+10,SYN-009,INFO,PRICE_NORMALIZED,Synthetic preview only: canonical dot decimal with exactly two places
+11,SYN-010,HIGH,INVALID_PRICE,HOLD: buyer must confirm strictly positive unambiguous price

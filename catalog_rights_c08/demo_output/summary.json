@@ -1,0 +1,35 @@
+{
+  "all_images_are_synthetic_metadata_no_files_read": true,
+  "audit_csv_sha256": "be8b1efc251ee52229c09e63289246b1f0fc4404cfdc2119a3c75fb258124208",
+  "buyer_contract_verified": false,
+  "customer_data_used": false,
+  "customer_images_reused": false,
+  "held_row_count": 6,
+  "held_synthetic_skus": [
+    "SYN-004",
+    "SYN-006",
+    "SYN-007",
+    "SYN-008",
+    "SYN-010"
+  ],
+  "image_rights_verified_for_real_buyer": false,
+  "issues_by_code": {
+    "CURRENCY_NORMALIZED": 3,
+    "DUPLICATE_SKU": 2,
+    "IMAGE_RIGHTS_UNVERIFIED": 1,
+    "INVALID_PRICE": 1,
+    "PRICE_NORMALIZED": 3,
+    "PROHIBITED_IMAGE_REUSE": 2
+  },
+  "listing_html_sha256": "01a9b7469a549892848f9cff682da89dc8ca726beca7788385c0840c20762471",
+  "note": "Synthetic-only test: a DEMO_ORIGINAL flag is NOT evidence of a third-party license.",
+  "output_file_count": 4,
+  "real_store_published": false,
+  "row_count": 10,
+  "safe_preview_csv_sha256": "6f339390ec37833c76400a2807a237f70b6fa036b91725340044af7b573c9ce1",
+  "safe_preview_row_count": 4,
+  "schema": "mira.c08.synthetic_product_rights.v1",
+  "source_sha256": "ad36c2b277c58a7a1d37c2ec01e781e970d14ca5285977fa91b0f962beec9a8e",
+  "status": "HOLD_NOT_IMPORT_READY",
+  "work_may_start": false
+}

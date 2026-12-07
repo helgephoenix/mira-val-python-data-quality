@@ -1,0 +1,5 @@
+sku,title,description,price,currency,image_file,rights_status,stock
+SYN-001,Fictional Blue Sleeve,Handmade sample sleeve for offline tests,19.50,USD,art-001.svg,DEMO_ORIGINAL,3
+SYN-002,Sand Pencil Case,Synthetic pencil case with clean finish,12.50,EUR,art-002.svg,DEMO_ORIGINAL,4
+SYN-003,Canvas Notebook,Synthetic notebook preview and blank pages,9.99,USD,art-003.svg,DEMO_ORIGINAL,8
+SYN-009,Paper Tabs,Synthetic tabs for sample planning notes,3.99,EUR,art-009.svg,DEMO_ORIGINAL,12
