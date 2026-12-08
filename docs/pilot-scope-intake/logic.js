@@ -75,10 +75,10 @@
     }
     if (!PILOTS.includes(data.pilot)) {
       errors.push(err("PILOT_OPTION_INVALID", "Explicitly choose preview only or one pilot."));
-    } else if (data.pilot === "csv29" && ["under29", "unsure"].includes(data.budget)) {
+    } else if (data.pilot === "csv29" && data.budget === "under29") {
       errors.push(err("BUDGET_BELOW_29", "The optional USD 29 pilot requires a budget of at least USD 29."));
     } else if (data.pilot === "invoice49") {
-      if (!["49to98", "99plus"].includes(data.budget)) {
+      if (!["49to98", "99plus", "unsure"].includes(data.budget)) {
         errors.push(err("BUDGET_BELOW_49", "The optional USD 49 pilot requires a budget of at least USD 49."));
       }
       if (data.output === "corrected_csv") {
