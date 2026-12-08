@@ -335,3 +335,151 @@ test("78 on-page synthetic unsure option after explicit invoice opt-in creates l
  assert.equal(o.elements.get("email-link").hidden,false);
  assert.ok(o.elements.get("email-link").attributes.href.includes("subject="));
 });
+
+
+/* S19: a mailto preview can be opened only for the precise currently verified
+ * synthetic form content. Every later field edit revokes it, requiring revalidation.
+ * No browser, client data, network, storage, GitHub comment or email send.
+ */
+const S19_MUTATIONS = Object.freeze([
+  ["unsafe_header", o => {o.elements.get("headers").value="id,password";}],
+  ["safe_header_changed", o => {o.elements.get("headers").value="sku,date,amount,flag";}],
+  ["valid_count_changed", o => {o.elements.get("count").value="499";}],
+  ["invalid_count", o => {o.elements.get("count").value="501";}],
+  ["new_output", o => {o.elements.get("output").value="summary_json";}],
+  ["withdraw_permission", o => {o.elements.get("permission").checked=false;}],
+  ["later_deadline", o => {o.elements.get("deadline").value="2027-01-16";}],
+  ["budget_unsure", o => {o.elements.get("budget").value="unsure";}],
+  ["budget_too_small", o => {o.elements.get("budget").value="under29";}],
+  ["switch_to_preview", o => {
+    o.radios.csv29.checked=false; o.radios.invoice49.checked=false;
+    o.radios.none.checked=true;
+  }],
+  ["switch_to_other_paid_pilot", (o,pilot) => {
+    o.radios[pilot].checked=false;
+    o.radios[pilot==="csv29"?"invoice49":"csv29"].checked=true;
+  }],
+  ["corrected_csv_output", o => {o.elements.get("output").value="corrected_csv";}]
+]);
+function s19Prepared(pilot) {
+  const ui=fakeDOM();
+  ui.events.get("example-button:click")();
+  ui.radios.none.checked=false; ui.radios[pilot].checked=true;
+  ui.events.get("prepare-button:click")();
+  const link=ui.elements.get("email-link");
+  assert.equal(link.hidden,false);
+  assert.match(link.attributes.href,/^mailto:miravaloff@gmail\.com\?/);
+  assert.equal(link.events,undefined);
+  return ui;
+}
+for (const pilot of ["csv29","invoice49"]) {
+  for (const [label,apply] of S19_MUTATIONS) {
+    for (const editEvent of ["input","change"]) {
+      test("S19 revoke stale "+pilot+" link on "+label+" / "+editEvent,()=>{
+        const ui=s19Prepared(pilot);
+        apply(ui,pilot);
+        const handler=ui.events.get("scope-form:"+editEvent);
+        assert.equal(typeof handler,"function","form-level bubbling edit listener required");
+        handler({target:ui.elements.get("headers")}); // a synthetic bubbled edit event
+        const link=ui.elements.get("email-link");
+        assert.equal(link.hidden,true);
+        assert.equal(link.attributes.href,undefined);
+        assert.equal(ui.elements.get("preview").textContent,"No draft prepared.");
+        assert.match(ui.elements.get("status").textContent,/Answers changed/);
+        assert.equal(link.events,undefined,"email draft must never auto-open");
+      });
+    }
+  }
+}
+test("S19 initial form input has no contact or email link",()=>{
+ const ui=fakeDOM();
+ ui.events.get("scope-form:input")({target:ui.elements.get("headers")});
+ assert.equal(ui.elements.get("email-link").hidden,true);
+ assert.equal(ui.elements.get("email-link").attributes.href,undefined);
+});
+test("S19 initial form change has no contact or email link",()=>{
+ const ui=fakeDOM();
+ ui.events.get("scope-form:change")({target:ui.elements.get("budget")});
+ assert.equal(ui.elements.get("email-link").hidden,true);
+ assert.equal(ui.elements.get("email-link").attributes.href,undefined);
+});
+test("S19 after input a newly validated safe draft reflects changed generic header",()=>{
+ const ui=s19Prepared("csv29");
+ ui.elements.get("headers").value="id,date,amount";
+ ui.events.get("scope-form:input")({target:ui.elements.get("headers")});
+ assert.equal(ui.elements.get("email-link").hidden,true);
+ ui.events.get("prepare-button:click")();
+ const href=ui.elements.get("email-link").attributes.href;
+ assert.equal(ui.elements.get("email-link").hidden,false);
+ assert.equal(new URL(href).searchParams.get("body").includes("id,date,amount"),true);
+});
+test("S19 after forbidden header change new prepare HOLDS and cannot restore old mailto",()=>{
+ const ui=s19Prepared("csv29");
+ ui.elements.get("headers").value="sku,password";
+ ui.events.get("scope-form:change")({target:ui.elements.get("headers")});
+ ui.events.get("prepare-button:click")();
+ assert.equal(ui.elements.get("email-link").hidden,true);
+ assert.equal(ui.elements.get("email-link").attributes.href,undefined);
+ assert.match(ui.elements.get("status").textContent,/HOLD/);
+});
+test("S19 switching CSV pilot to preview revokes old mailto and cannot trigger new one",()=>{
+ const ui=s19Prepared("csv29");
+ ui.radios.csv29.checked=false;ui.radios.none.checked=true;
+ ui.events.get("scope-form:change")({target:ui.radios.none});
+ assert.equal(ui.elements.get("email-link").hidden,true);
+ ui.events.get("prepare-button:click")();
+ assert.equal(ui.elements.get("email-link").hidden,true);
+ assert.match(ui.elements.get("status").textContent,/Local preview only/);
+});
+test("S19 switching to invoice with corrected CSV HOLDS after invalidation",()=>{
+ const ui=s19Prepared("csv29");
+ ui.elements.get("output").value="corrected_csv";
+ ui.radios.csv29.checked=false;ui.radios.invoice49.checked=true;
+ ui.events.get("scope-form:change")({target:ui.radios.invoice49});
+ assert.equal(ui.elements.get("email-link").hidden,true);
+ ui.events.get("prepare-button:click")();
+ assert.equal(ui.elements.get("email-link").hidden,true);
+ assert.match(ui.elements.get("status").textContent,/HOLD/);
+});
+test("S19 invoice below $49 after edit cannot create another email",()=>{
+ const ui=s19Prepared("invoice49");
+ ui.elements.get("budget").value="29to48";
+ ui.events.get("scope-form:input")({target:ui.elements.get("budget")});
+ ui.events.get("prepare-button:click")();
+ assert.equal(ui.elements.get("email-link").hidden,true);
+ assert.equal(ui.elements.get("email-link").attributes.href,undefined);
+});
+test("S19 no-login CSV quote undecided is valid only after reprepare",()=>{
+ const ui=s19Prepared("csv29");
+ ui.elements.get("budget").value="unsure";
+ ui.events.get("scope-form:change")({target:ui.elements.get("budget")});
+ assert.equal(ui.elements.get("email-link").hidden,true);
+ ui.events.get("prepare-button:click")();
+ const link=ui.elements.get("email-link");
+ assert.equal(link.hidden,false);
+ const url=new URL(link.attributes.href);
+ assert.equal(url.searchParams.get("subject"),"USD 29 CSV import rescue pilot");
+ assert.match(url.searchParams.get("body"),/Budget category: unsure/);
+ assert.equal(link.events,undefined);
+});
+test("S19 no-login invoice quote undecided is valid only after reprepare",()=>{
+ const ui=s19Prepared("invoice49");
+ ui.elements.get("budget").value="unsure";
+ ui.events.get("scope-form:change")({target:ui.elements.get("budget")});
+ assert.equal(ui.elements.get("email-link").hidden,true);
+ ui.events.get("prepare-button:click")();
+ const link=ui.elements.get("email-link");
+ assert.equal(link.hidden,false);
+ assert.equal(new URL(link.attributes.href).searchParams.get("subject"),"USD 49 Invoice CSV validation pilot");
+ assert.equal(link.events,undefined);
+});
+test("S19 source-bounded edit invalidation never sends or makes network calls",()=>{
+ const page=fs.readFileSync(path.join(pagePath,"page.js"),"utf8");
+ assert.match(page,/form\.addEventListener\("input", invalidateDraftOnEdit\)/);
+ assert.match(page,/form\.addEventListener\("change", invalidateDraftOnEdit\)/);
+ assert.match(page,/Answers changed\. Prepare a new locally validated draft/);
+ assert.equal(page.includes("window.location"),false);
+ assert.equal(page.includes("fetch("),false);
+ assert.equal(page.includes("form.submit("),false);
+ assert.equal(page.includes("email-link").valueOf(),true);
+});
