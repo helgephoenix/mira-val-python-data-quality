@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Original Mira Val Alpha 0.2 offline fictional first25 CSV audit: 22 PASS, 3 HOLD, with source and receipt SHA256; no uploads.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Mira Val — verified fictional first25 Alpha audit</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body{max-width:980px;margin:2rem auto;padding:0 1.2rem;background:#0d1924;color:#edf4f8;line-height:1.55}
+a{color:#8be7cd}a:focus-visible,summary:focus-visible{outline:2px solid #f5cd79;outline-offset:3px}
+h1{font-size:clamp(1.7rem,4vw,2.4rem)}h2{font-size:1.3rem}
+.lead{color:#c0d0da}.notice{border:2px solid #e8c879;border-radius:10px;padding:1rem;background:#24313c}
+.grid{display:flex;flex-wrap:wrap;gap:1rem}.tile{min-width:145px;background:#1a303e;padding:1rem;border-radius:9px}
+.number{font-size:2rem;font-weight:800}.pass{color:#95e6c6}.hold{color:#ffdc94}
+table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{padding:.55rem;border-bottom:1px solid #536a7c;text-align:left;overflow-wrap:anywhere}
+th:nth-child(1){width:11%}th:nth-child(2){width:16%}th:nth-child(3){width:16%}
+tr.held{background:#46382b}code{overflow-wrap:anywhere} .small{font-size:.87rem;color:#c5d0d9}
+@media print{body{background:white;color:black}.tile,.notice{background:white;color:black}a{color:black}tr.held{background:#eee}}
+</style></head>
+<body>
+<p><a href="../">Mira Val services</a> · <a href="../csv-quick-audit/">Try browser-only 20-row synthetic audit</a></p>
+<h1>What an offline 25-row CSV check actually flags</h1>
+<p class="lead">Accepted local Mira Val Alpha 0.2 <strong>first25</strong> example, run on 8 December 2026.
+It is an entirely fictional, read-only demonstration — <strong>not</strong> a completed client project,
+customer testimonial, payment, contract or data-cleaning guarantee.</p>
+<div class="notice"><strong>Privacy and safety:</strong> The source uses invented &ldquo;Fictional Customer&rdquo;
+labels and non-deliverable <code>@example.invalid</code> addresses. The source is published only as inert
+<code>.csv.txt</code> text, because a deliberately unsafe formula-like value appears in one row.
+<strong>Never open or import the source in a spreadsheet application without first neutralizing formula cells.</strong>
+No input form, uploads, account access, scripts, trackers, data collection, or automatic sending.</div>
+<div class="grid" aria-label="Verified counts">
+<div class="tile"><div class="number">25</div><div>Fictional rows audited</div></div>
+<div class="tile"><div class="number pass">22</div><div>PASS</div></div>
+<div class="tile"><div class="number hold">3</div><div>HOLD for human review</div></div>
+</div>
+<h2>Source-bound evidence and exact limits</h2>
+<p>Scope: first 25 rows; unique ID; required fictional <code>name</code> and <code>email</code> fields;
+formula-like cells detected. Numeric values are <strong>not</strong> validated by this accepted test.
+PASS does not mean that a CSV is correct for a specific importer. No automatic changes are made.</p>
+<ul>
+<li>Original fictional input SHA256: <code>4a2e472e78e9c73666c64fe31c0b19e25aeda62bec25487742e5340a86fa8de0</code></li>
+<li>Alpha 0.2 job manifest SHA256: <code>ffcf7c50d22594265524aef893d0232b9787d39e5920f85cca9ec3d41400bb16</code></li>
+<li>Immutable output report SHA256: <code>f960a87e7545aeef8e3307fc65974ed125d5ae64588047405474556d7ef4b7c4</code></li>
+<li>Immutable receipt SHA256: <code>b261ed58c7f4533790643107fc29fa7567e7b2166458b15bee0ad2f0b4125645</code></li>
+</ul>
+<p><a href="fictional_first25.csv.txt">Inspect original fictional CSV as inert text</a>
+· <a href="first25_issues.json">Inspect redacted row-level JSON results</a>.
+The linked files are public and use no real persons or accounts.</p>
+<h2>Row-by-row result (values hidden)</h2>
+<table><thead><tr><th scope="col">Row</th><th scope="col">CSV line</th><th scope="col">Result</th><th scope="col">Reason / boundary</th></tr></thead>
+<tbody><tr class="passed"><th scope="row">1</th><td>2</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">2</th><td>3</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">3</th><td>4</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">4</th><td>5</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">5</th><td>6</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">6</th><td>7</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">7</th><td>8</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">8</th><td>9</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">9</th><td>10</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="held"><th scope="row">10</th><td>11</td><td><strong>HOLD</strong></td><td>Repeated row identifier</td></tr><tr class="passed"><th scope="row">11</th><td>12</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">12</th><td>13</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">13</th><td>14</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="held"><th scope="row">14</th><td>15</td><td><strong>HOLD</strong></td><td>Required synthetic field missing</td></tr><tr class="passed"><th scope="row">15</th><td>16</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">16</th><td>17</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">17</th><td>18</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">18</th><td>19</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">19</th><td>20</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">20</th><td>21</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="held"><th scope="row">21</th><td>22</td><td><strong>HOLD</strong></td><td>Formula-like value (unsafe to open in a spreadsheet)</td></tr><tr class="passed"><th scope="row">22</th><td>23</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">23</th><td>24</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">24</th><td>25</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr><tr class="passed"><th scope="row">25</th><td>26</td><td><strong>PASS</strong></td><td>No issue in the agreed two-field audit</td></tr></tbody></table>
+<h2>Request a small pilot — optional</h2>
+<p>For a <strong>$29 fixed-scope</strong> CSV import rescue, the published offer is one authorized
+UTF-8 CSV up to 500 rows / 20 columns, one reproducible import-format error
+<strong>or</strong> up to two agreed cleanup rules, a runnable check and one limited revision.
+This demonstration is <strong>25-row validation-only</strong>, not proof that the full paid scope has been delivered.
+Written scope approval and a protected funded milestone or mutually agreed secure payment arrangement are
+required before handling real client data.</p>
+<p><a href="mailto:miravaloff@gmail.com?subject=Mira%20Val%20pilot%20quote&amp;body=Please%20share%20only%20non-confidential%20project%20metadata.%20Do%20not%20send%20customer%20records%2C%20real%20invoices%2C%20personal%20data%2C%20bank%20or%20card%20details%2C%20passwords%2C%20API%20keys%2C%20or%20attachments.%0A%0AProject%20type%20%28CSV%2C%20invoice%20QA%2C%20automation%29%3A%0AApproximate%20row%20count%3A%0AExpected%20output%3A%0ABudget%3A%0ADeadline%3A">Open a private quote email draft — no GitHub login (UNSENT)</a>.
+If no email app opens, contact <strong>miravaloff@gmail.com</strong> in your own email service with subject
+<strong>Mira Val pilot quote</strong>. Do not send customer records, real invoices, names,
+bank/card details, passwords, API keys, private files or attachments in the initial enquiry.
+Opening an email draft does not send a message or accept payment.</p>
+<p class="small">Engineering evidence is synthetic; a valid checksum proves artifact consistency, not a
+real customer identity, paid work, success rate or guaranteed data correctness. No model calls or buyer
+messages were made by the demonstrated Alpha job.</p></body></html>

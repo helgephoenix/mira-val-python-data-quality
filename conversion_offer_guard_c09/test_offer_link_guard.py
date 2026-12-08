@@ -84,8 +84,8 @@ class ConversionQA(unittest.TestCase):
   self.assertGreater(report["held"],0)
 
  def test_10_csv_price_mutation_detected(self):
-  changed=mutate(HTML,'<span class="price">from $29</span>',
-                 '<span class="price">from $30</span>')
+  changed=mutate(HTML,'<span class="price">$29 fixed scope</span>',
+                 '<span class="price">$30 fixed scope</span>')
   self.assertEqual(status(inspect(changed)[0],"csv_29","PRICE"),"HOLD")
 
  def test_11_invoice_readme_missing_price_detected(self):
@@ -145,10 +145,10 @@ class ConversionQA(unittest.TestCase):
                  "mailto:unapproved@example.invalid?subject=USD%2049")
   self.assertEqual(status(inspect(changed)[0],"invoice_49","EMAIL_CTA"),"HOLD")
 
- def test_23_added_mailto_body_is_held(self):
-  changed=mutate(HTML,"subject=USD%2049%20Invoice%20CSV%20validation%20pilot",
-                 "subject=USD%2049%20Invoice%20CSV%20validation%20pilot&amp;body=Send%20invoice%20data")
-  self.assertEqual(status(inspect(changed)[0],"invoice_49","EMAIL_CTA"),"HOLD")
+ def test_23_missing_csv_privacy_warning_is_held(self):
+  changed=mutate(HTML,"Do%20not%20attach%20actual%20customer%20records",
+                 "Please%20attach%20actual%20customer%20records")
+  self.assertEqual(status(inspect(changed)[0],"csv_29","EMAIL_CTA"),"HOLD")
 
  def test_24_missing_signin_disclosure_is_held(self):
   changed=HTML.decode("utf-8").replace("GitHub quote (sign-in required)","GitHub quote")

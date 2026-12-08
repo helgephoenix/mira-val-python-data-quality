@@ -112,7 +112,8 @@ def inspect(html_bytes,csv_readme,invoice_readme,contract_bytes):
   doc=docs[sid].casefold()
   links=card["links"] if card else []
   price_ok=(card is not None and card["title_count"]==1 and
-   card["price_count"]==1 and card["price"]==("from $"+str(item["price_usd"])) and
+   card["price_count"]==1 and
+   card["price"]==("$29 fixed scope" if sid=="csv_29" else "from $49") and
    "from" in doc and str(item["price_usd"]) in doc)
   add(sid,"PRICE",price_ok,"PRICE_TITLE_OR_CARD_COUNT_DRIFT")
   scope_ok=(card is not None and re.search(r"\b500\s+rows\b",text) is not None
@@ -131,8 +132,16 @@ def inspect(html_bytes,csv_readme,invoice_readme,contract_bytes):
   email_ok=False
   if len(mailto)==1:
    u=urlsplit(mailto[0]);query=parse_qs(u.query,keep_blank_values=True)
+   body=query.get("body",[""])[0].casefold()
+   safe_warning=("do not attach actual customer records"
+                 if sid=="csv_29" else "do not send customer records")
+   safe_draft=("opening this draft neither sends"
+               if sid=="csv_29" else "opening a draft does not send")
+   safe_body=(50<=len(body)<=2500 and "(unsent)" in body
+              and safe_warning in body and safe_draft in body
+              and ("confidential files" in body if sid=="csv_29" else "passwords" in body))
    email_ok=(u.scheme=="mailto" and u.path==item["mailto_address"]
-    and set(query)=={"subject"} and
+    and set(query)=={"subject","body"} and safe_body and
     query.get("subject")==[item["mailto_subject"]] and "#" not in mailto[0])
   add(sid,"EMAIL_CTA",email_ok,"EMAIL_ROUTE_OR_CLEAR_PRICE_SUBJECT_DRIFT")
   safety_ok=(card is not None and "github quote (sign-in required)" in global_text
