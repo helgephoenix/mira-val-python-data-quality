@@ -1,0 +1,21 @@
+sale_id,sale_date,region,product,amount,currency
+S001,2026-12-01,North,Widget,125.00,USD
+S002,02.12.2026, South ,Gear,"1.234,50",EUR
+S003,13/12/2026,West,Widget,"75,50",EUR
+S004,12/13/2026,East,Gear,43.25,USD
+S005,2026-12-04,North,Widget,"1,234.50",USD
+S006,05.12.2026,North ,Gear,0.99,USD
+S007,2026-12-06,South,Gear,-5.00,USD
+S008,03/04/2026,North,Gear,40.00,USD
+S009,2026-12-08,West,Gear,"1,234",USD
+S010,2026-12-09,East,Widget,,USD
+S011,2026-12-10,South,Widget,77.00,USD
+S012,11.12.2026,West,Widget,"333,33",EUR
+S013,2026-12-12,North,Gear,88.88,USD
+S014,13/12/2026,East,Widget,9.40,USD
+S015,12/14/2026,West,Widget,3.20,USD
+S016,2026-12-15,South,Gear,12.25,USD
+S017,2026-12-16,East,Gear,10.00,USD
+S017,2026-12-16,East,Gear,99.00,USD
+S019,2026-12-17,North,Widget,xx,USD
+S020,2026-12-18,,Widget,200.00,USD
