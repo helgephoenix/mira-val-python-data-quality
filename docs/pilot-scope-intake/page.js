@@ -80,5 +80,12 @@
     event.preventDefault(); // keyboard Enter never posts even if form-action is disabled
     render();
   });
+  // S19: a prepared mailto must never outlive the form data it validated.
+  // Both events bubble from input, select and radio controls; no auto-send.
+  function invalidateDraftOnEdit() {
+    clearDraft("Answers changed. Prepare a new locally validated draft. Nothing sent.");
+  }
+  form.addEventListener("input", invalidateDraftOnEdit);
+  form.addEventListener("change", invalidateDraftOnEdit);
   clearDraft("Nothing processed or sent. Complete six fields or load the invented example.");
 })();
