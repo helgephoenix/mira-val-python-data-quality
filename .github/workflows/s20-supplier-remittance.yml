@@ -1,0 +1,31 @@
+name: S20 supplier invoice-remittance synthetic first25
+
+on:
+  pull_request:
+    paths:
+      - 'supplier_remittance_s20/**'
+      - '.github/workflows/s20-supplier-remittance.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'supplier_remittance_s20/**'
+      - '.github/workflows/s20-supplier-remittance.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-python-312:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: S20 Python stdlib 78 independent fictional reconciliation cases
+        working-directory: supplier_remittance_s20
+        run: python -B -m unittest -v test_match_remittance
+      - name: S20 first25 published originals and report exact SHA verification
+        working-directory: supplier_remittance_s20
+        run: python -B match_remittance.py FICTIONAL_SUPPLIER_INVOICES.csv FICTIONAL_REMITTANCES.csv --out . --verify
