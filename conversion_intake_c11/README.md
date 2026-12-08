@@ -11,7 +11,7 @@ This is a new, original, **no-backend local-only questionnaire**, not a complete
 3. **Expected output:** row-number-only report, corrected CSV, or a JSON summary. `invoice49` explicitly **HOLD**s corrected-CSV requests: the invoice pilot is validation-only.
 4. **Permissions:** an explicit self-attestation allowing discussion of generic metadata only. It is **not independent proof of source ownership, confidentiality rights or commercial authority**.
 5. **Requested deadline:** a valid calendar date **today through 180 days**. A requested date does not guarantee delivery.
-6. **Budget range:** below USD 29, USD 29–48, USD 49–98, USD 99+, or undecided. A selected quote requires at least its indicative starting price; otherwise **HOLD**.
+6. **Budget range:** below USD 29, USD 29–48, USD 49–98, USD 99+, or undecided. A known budget below the chosen pilot starting price produces **HOLD**. An undecided budget may request an indicative quote only, not authorize a purchase, price or payment.
 
 The **seventh, optional interaction is deliberately separate**: a three-way radio choice defaults to **preview only**, or an explicit opt-in to a **USD 29 CSV** or **USD 49 invoice** *test-pilot inquiry*. Selecting one does not contact anyone. A valid metadata-only summary is shown locally. **Only after the visitor deliberately selects a paid option and prepares a valid draft** will a `mailto:` link appear; opening that link creates a draft in their own app and **does not send an email**. The visitor must decide separately whether to send it. Initially the form includes no actual customer contact information.
 
