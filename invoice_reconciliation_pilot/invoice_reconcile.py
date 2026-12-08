@@ -55,7 +55,7 @@ def analyze(raw:bytes,max_rows=500,max_cols=20):
  if len(headers)>max_cols:raise ScopeError("too_many_columns")
  if len(set(headers))!=len(headers) or not set(REQUIRED).issubset(set(headers)):
   raise ScopeError("required_or_unique_headers_missing")
- issues=[];seen=set();rows=0
+ issues=[];seen=set();casefold_seen={};rows=0
  for row in reader:
   rows+=1
   if rows>max_rows:raise ScopeError("too_many_rows")
@@ -66,7 +66,15 @@ def analyze(raw:bytes,max_rows=500,max_cols=20):
   invoice=str(row["invoice_id"]).strip()
   if not invoice:issues.append((n,"missing_invoice_id"))
   elif invoice in seen:issues.append((n,"duplicate_invoice_id"))
-  else:seen.add(invoice)
+  else:
+   # Same spelling under Unicode casefold may collide in a downstream importer.
+   # This is review-only: case-sensitive invoice IDs can legitimately differ.
+   fold=invoice.casefold()
+   earlier=casefold_seen.get(fold)
+   if earlier is not None and earlier!=invoice:
+    issues.append((n,"invoice_id_casefold_collision_review"))
+   else:casefold_seen.setdefault(fold,invoice)
+   seen.add(invoice)
   if not check_date(row["invoice_date"]):issues.append((n,"invalid_invoice_date"))
   if not CUR.fullmatch(str(row["currency"]).strip()):
    issues.append((n,"invalid_currency_code"))
