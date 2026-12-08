@@ -145,7 +145,7 @@ test("54 live demo no external script or image sources",() => {
  assert.ok(!/<form\b/i.test(html));
 });
 test("55 live demo exact email optional from USD29",() => {
- assert.match(html,/from \$29/);
+ assert.match(html,/\$29 fixed scope/);
  assert.match(html,/mailto:miravaloff@gmail\.com\?subject=USD%2029%20CSV%20import%20rescue%20pilot/);
  assert.match(html,/funded milestone/);
  assert.match(html,/No paid client outcome is implied/);
