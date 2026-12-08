@@ -56,6 +56,11 @@ jobs:
       - name: C09 public CSV $29 and invoice $49 conversion static QA (44 tests)
         working-directory: conversion_offer_guard_c09
         run: python -B -m unittest -v test_offer_link_guard
+      - name: Invoice ID casefold guard + synthetic First25 acceptance (96 tests)
+        working-directory: invoice_reconciliation_pilot
+        run: |
+          python -B -m unittest -v test_invoice_reconcile s09_casefold_first25.test_s09_fixture
+          python -B s09_casefold_first25/s09_fixture.py verify
       - name: Public landing page structure (7 tests)
         working-directory: docs
         run: python -B -m unittest -v test_site

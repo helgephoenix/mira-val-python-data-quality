@@ -1,0 +1,39 @@
+{
+  "files": {
+    "s09_acceptance.json": {
+      "bytes": 1339,
+      "sha256": "6e3ce5e4c28e1ebb278de482df455142acd14c98daab799ec0f64fe7af4e2b12"
+    },
+    "s09_baseline_issues.csv": {
+      "bytes": 46,
+      "sha256": "224a95a4d983441c92f46cc5a7e6aa022800d3515e1729e3aefed927c3357d5f"
+    },
+    "s09_candidate_25.csv": {
+      "bytes": 1129,
+      "sha256": "2b2a856c29ce4ad405f2ac30a5dd0a98fc7a7b01818d7181d2191de39da9c3f3"
+    },
+    "s09_candidate_issues.csv": {
+      "bytes": 165,
+      "sha256": "00c518c5e6b422b17db7eddd1b21043324116649b26807a2ffb27331d025ace1"
+    },
+    "s09_guarded_issues.csv": {
+      "bytes": 165,
+      "sha256": "00c518c5e6b422b17db7eddd1b21043324116649b26807a2ffb27331d025ace1"
+    },
+    "s09_original_25.csv": {
+      "bytes": 1140,
+      "sha256": "b7b355f3513d2f7e061d94fae3cc2b9d045d77d400432aef42b0d4b340572da3"
+    },
+    "s09_original_byte_copy.csv": {
+      "bytes": 1140,
+      "sha256": "b7b355f3513d2f7e061d94fae3cc2b9d045d77d400432aef42b0d4b340572da3"
+    },
+    "s09_row_decisions_25.csv": {
+      "bytes": 8042,
+      "sha256": "f31af5f8da3705575bf24d992de8638deab284e2796b7d39ee14f815f1a286b0"
+    }
+  },
+  "schema": "mira.s09.sha256.file.manifest.v1",
+  "self_excluded_to_avoid_circular_hash": true,
+  "source_job_sha256": "4253ccb4cd041350d3b7d3df33ab164391e4c7e87e5326385c9f6b553fc40dd9"
+}
