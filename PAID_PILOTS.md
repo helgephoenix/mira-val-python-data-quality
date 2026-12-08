@@ -2,6 +2,16 @@
 
 **What we deliver:** tested Python code, deterministic input/output examples, a validation report, and a clear acceptance checklist. AI-assisted implementation with operator oversight. Published demos use synthetic data and are not claims of previous paid client work.
 
+<!-- A57_PUBLIC_OWNED_INBOUND_CTA_START -->
+## Quick no-login quote for a small CSV import issue — USD 29
+
+**Start without registering on GitHub or buying platform bids:** [open an addressed, **UNSENT** email with a six-field checklist](mailto:miravaloff@gmail.com?subject=Mira%20Val%20%E2%80%94%20USD%2029%20CSV%20import%20rescue%20enquiry&body=Software%2Fimporter%20%28no%20credentials%29%3A%20%0AApproximate%20rows%20and%20columns%3A%20%0AImport%20error%20%28without%20private%20data%29%3A%20%0ADesired%20outcome%20%28acceptance%20criteria%20may%20be%20undecided%29%3A%20%0ADeadline%20%28optional%29%3A%20%0ABudget%20%28optional%29%3A%20). Your email app opens a draft; **you** review and send it if you choose. This is a **client-initiated enquiry**, not a bid, a submitted application, a confirmed booking, or evidence that any client has paid.
+
+A USD 29 first milestone covers **one authorized UTF-8 CSV** (maximum **500 rows, 20 columns**) with **one reproducible import-format issue** or **up to two written cleanup rules**. Deliverables: unchanged original, corrected CSV or validation-only findings, row-count/issue report, small runnable Python check, and one revision against the agreed criteria. **XLSX files, macros, CRM access, scraping and invoice tax decisions are separate quotes.**
+
+For a quote, name the importer, approximate size and error, and desired outcome. **Budget and deadline are optional; acceptance criteria can be proposed together.** Use only **fictional or redacted examples**. Do not send customer records, credentials, personal information or private invoices in an initial enquiry. Price, timetable, authorized handling and protected funding require **written agreement before any real-data work**. No availability or result is guaranteed.
+<!-- A57_PUBLIC_OWNED_INBOUND_CTA_END -->
+
 ## Invoice CSV reconciliation pilot — from USD 49
 
 **Validation only.** For one client-authorized UTF-8 invoice CSV of up to **500 rows, 20 columns and 1 MB**, we can review duplicate invoice IDs, ISO dates, 3-letter currency codes, cent-accurate subtotal/tax/total arithmetic, and report missing or invalid values. The client keeps their unmodified original. The agreed output is an issues CSV (row numbers and issue codes, without copying sensitive values) plus a checksum-backed JSON summary and three acceptance checks. Any correction, tax-specific logic or business-system integration requires separate written agreement.
