@@ -55,8 +55,20 @@ test("10 invoice $49 corrected-file request explicitly held",()=>assert.ok(codes
 test("11 invoice $49 report-only request allowed",()=>assert.equal(valid({pilot:"invoice49",output:"issue_report"}).errors.length,0));
 test("12 invoice $49 JSON summary allowed",()=>assert.equal(valid({pilot:"invoice49",output:"summary_json"}).errors.length,0));
 test("13 CSV $29 corrected-file request allowed within stated scope",()=>assert.equal(valid({pilot:"csv29",output:"corrected_csv"}).errors.length,0));
-test("14 CSV $29 with undecided budget held",()=>assert.ok(codes({pilot:"csv29",budget:"unsure"}).includes("BUDGET_BELOW_29")));
-test("15 invoice $49 with undecided budget held",()=>assert.ok(codes({pilot:"invoice49",budget:"unsure"}).includes("BUDGET_BELOW_49")));
+test("14 CSV $29 undecided budget can request a private quote without a purchase",()=>{
+ const x=draft({pilot:"csv29",budget:"unsure"});
+ assert.equal(x.status,"OPTIONAL_EMAIL_DRAFT_READY");
+ assert.equal(x.errors.length,0);
+ assert.equal(new URL(x.mailto).searchParams.get("body"),x.summary);
+ assert.ok(x.summary.includes("Budget category: unsure"));
+});
+test("15 invoice $49 undecided budget can request an indicative quote without a purchase",()=>{
+ const x=draft({pilot:"invoice49",budget:"unsure"});
+ assert.equal(x.status,"OPTIONAL_EMAIL_DRAFT_READY");
+ assert.equal(x.errors.length,0);
+ assert.equal(new URL(x.mailto).searchParams.get("subject"),"USD 49 Invoice CSV validation pilot");
+ assert.ok(x.summary.includes("Budget category: unsure"));
+});
 test("16 invoice $49 with $99+ budget accepted",()=>assert.equal(valid({pilot:"invoice49",budget:"99plus"}).errors.length,0));
 test("17 missing headers rejected without echo",()=>assert.ok(codes({headers:""}).includes("HEADERS_REQUIRED")));
 test("18 confidential-looking password header rejected",()=>assert.ok(codes({headers:"id,password"}).includes("UNSAFE_HEADERS")));
@@ -106,7 +118,7 @@ test("46 date parser rejects overflow and bad format",()=>{
  assert.equal(core.dateNumber("31/12/2026"),null);
 });
 test("47 unknown budget rejected",()=>assert.ok(codes({budget:"unlimited"}).includes("BUDGET_REQUIRED")));
-test("48 only preview with unsure budget permitted, not a quote",()=>{
+test("48 preview with unsure budget stays preview and cannot trigger an email",()=>{
  assert.equal(valid({budget:"unsure",pilot:"none"}).status,"LOCAL_PREVIEW_ONLY");
 });
 test("49 proper quote metadata never includes original files or credentials",()=>{
@@ -276,4 +288,50 @@ test("70 six required requirements are not automatically sent through a hidden f
  assert.match(html,/type="button" class="button" id="prepare-button"/);
  assert.match(html,/type="radio" name="pilot" value="none" checked/);
  assert.ok(!/http-equiv="refresh"/i.test(html));
+});
+
+test("71 no selected pilot with unsure budget still has no email",()=>{
+ const x=draft({budget:"unsure",pilot:"none"});
+ assert.equal(x.mailto,null);assert.equal(x.status,"LOCAL_PREVIEW_ONLY");
+});
+test("72 CSV quote with unsure budget is only a local mailto, never a send",()=>{
+ const x=draft({budget:"unsure",pilot:"csv29"});
+ assert.ok(x.mailto.startsWith("mailto:miravaloff@gmail.com?"));
+ assert.equal(x.status,"OPTIONAL_EMAIL_DRAFT_READY");
+ assert.ok(x.summary.includes("No results, timeline, availability or payment is guaranteed."));
+});
+test("73 invoice unsure budget and validation-only output accepted",()=>{
+ const x=draft({budget:"unsure",pilot:"invoice49",output:"summary_json"});
+ assert.equal(x.status,"OPTIONAL_EMAIL_DRAFT_READY");
+ assert.ok(x.mailto.includes("body="));
+});
+test("74 invoice unsure budget with automatic corrected CSV is still held",()=>{
+ const x=draft({budget:"unsure",pilot:"invoice49",output:"corrected_csv"});
+ assert.equal(x.mailto,null);
+ assert.ok(x.errors.some(e=>e.code==="INVOICE_VALIDATION_ONLY"));
+});
+test("75 known budget under $29 remains held for CSV $29",()=>{
+ const x=draft({budget:"under29",pilot:"csv29"});
+ assert.equal(x.status,"HOLD");assert.equal(x.mailto,null);
+});
+test("76 known budget $29–48 remains held for invoice $49",()=>{
+ const x=draft({budget:"29to48",pilot:"invoice49"});
+ assert.equal(x.status,"HOLD");assert.equal(x.mailto,null);
+});
+test("77 on-page synthetic unsure option after explicit CSV opt-in creates link only",()=>{
+ const o=fakeDOM();o.events.get("example-button:click")();
+ o.elements.get("budget").value="unsure";
+ o.radios.none.checked=false;o.radios.csv29.checked=true;
+ o.events.get("prepare-button:click")();
+ const l=o.elements.get("email-link");
+ assert.equal(l.hidden,false);assert.ok(l.attributes.href.startsWith("mailto:"));
+ assert.equal(l.events,undefined);
+});
+test("78 on-page synthetic unsure option after explicit invoice opt-in creates link only",()=>{
+ const o=fakeDOM();o.events.get("example-button:click")();
+ o.elements.get("budget").value="unsure";
+ o.radios.none.checked=false;o.radios.invoice49.checked=true;
+ o.events.get("prepare-button:click")();
+ assert.equal(o.elements.get("email-link").hidden,false);
+ assert.ok(o.elements.get("email-link").attributes.href.includes("subject="));
 });
