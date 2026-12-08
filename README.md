@@ -36,7 +36,7 @@
 
 
 
-**Request a quote:** [open the short public paid-pilot enquiry form](https://github.com/helgephoenix/mira-val-python-data-quality/issues/new?template=paid-pilot-request.yml) (service type, budget, outcome and acceptance criteria only). **Do not post confidential information or client data in public issues.** For a confidential first enquiry, email miravaloff@gmail.com instead.
+**Request a quote:** [open the $29-compatible public paid-pilot enquiry form](https://github.com/helgephoenix/mira-val-python-data-quality/issues/new?template=paid_pilot_enquiry.yml) (service type, budget, outcome and acceptance criteria; GitHub sign-in is required). [See the factual four-row fictional invoice example and UNSENT private reply template](conversion_s08/S08_BUYER_EXAMPLE_AND_REPLY.md). **Do not post confidential information or client data in public issues.** For a confidential first enquiry without a GitHub login, [email Mira Val](mailto:miravaloff@gmail.com?subject=Mira%20Val%20small%20pilot%20quote) instead.
 
 **Now available on Contra (new service listings, not prior client contracts):** [offline CSV quality audit — USD 69](https://contra.com/s/YrEbokEq-csv-quality-audit-and-offline-issue-report) and [Windows Python automation pilot — USD 125](https://contra.com/s/QOEYbOmc-windows-python-automation-with-logs-and-tests). Both require an agreed scope, acceptance criteria, authorized data/access and payment arrangement before work. These are service offers, not claims of completed orders or earnings.
 
