@@ -1,0 +1,20 @@
+{
+  "files": {
+    "FICTIONAL_REMITTANCES.csv": {
+      "bytes": 468,
+      "sha256": "97c38196bbf666512bcb0ea044e3cbb003030e8a6f1a4c4135bcfaa92e2b91e9"
+    },
+    "FICTIONAL_SUPPLIER_INVOICES.csv": {
+      "bytes": 372,
+      "sha256": "fe03c69b9554973f2355ed3ad62ff9b8a31b9561e949cb6695e9b09e5593881d"
+    },
+    "S20_RECONCILIATION.json": {
+      "bytes": 6079,
+      "sha256": "45bec9980bd7e6831e61edf2b1d17e28086ba02ad1e9468160b55df883ff822b"
+    }
+  },
+  "schema": "mira.s20.supplier_remittance.sha256_manifest.v1",
+  "self_hash_excluded": true,
+  "source_job_sha256": "42eab272a16111e16f501572de4dfe90456aefb8b643b5eaadb1d93b5ec3eb46",
+  "source_originals_preserved": true
+}
