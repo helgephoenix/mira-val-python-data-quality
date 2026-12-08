@@ -1,0 +1,276 @@
+{
+  "fixed_scope": {
+    "fx_and_tax_assurance": false,
+    "max_rows_each": 25,
+    "one_to_one_exact_case_sensitive_ids": true,
+    "partial_or_split_payments_not_combined": true,
+    "remittances_headers": [
+      "remittance_id",
+      "supplier_id",
+      "invoice_id",
+      "currency",
+      "paid_amount"
+    ],
+    "supplier_invoices_headers": [
+      "supplier_id",
+      "invoice_id",
+      "currency",
+      "invoice_amount"
+    ]
+  },
+  "input_sha256": {
+    "remittances": "97c38196bbf666512bcb0ea044e3cbb003030e8a6f1a4c4135bcfaa92e2b91e9",
+    "supplier_invoices": "fe03c69b9554973f2355ed3ad62ff9b8a31b9561e949cb6695e9b09e5593881d"
+  },
+  "invoice_rows": [
+    {
+      "issue_codes": [],
+      "partner_row_number": 2,
+      "row_number": 2,
+      "status": "MATCH_EXACT"
+    },
+    {
+      "issue_codes": [
+        "HOLD_AMOUNT_MISMATCH"
+      ],
+      "partner_row_number": null,
+      "row_number": 3,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [
+        "HOLD_CURRENCY_MISMATCH"
+      ],
+      "partner_row_number": null,
+      "row_number": 4,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [
+        "HOLD_NO_REMITTANCE"
+      ],
+      "partner_row_number": null,
+      "row_number": 5,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [
+        "HOLD_MULTIPLE_INVOICES",
+        "HOLD_NO_REMITTANCE"
+      ],
+      "partner_row_number": null,
+      "row_number": 6,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [
+        "HOLD_MULTIPLE_INVOICES",
+        "HOLD_NO_REMITTANCE"
+      ],
+      "partner_row_number": null,
+      "row_number": 7,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [
+        "HOLD_MULTIPLE_REMITTANCES"
+      ],
+      "partner_row_number": null,
+      "row_number": 8,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [
+        "HOLD_AMBIGUOUS_ID"
+      ],
+      "partner_row_number": null,
+      "row_number": 9,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [],
+      "partner_row_number": 8,
+      "row_number": 10,
+      "status": "MATCH_EXACT"
+    },
+    {
+      "issue_codes": [
+        "HOLD_MISSING_INVOICE_ID"
+      ],
+      "partner_row_number": null,
+      "row_number": 11,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [],
+      "partner_row_number": 9,
+      "row_number": 12,
+      "status": "MATCH_EXACT"
+    },
+    {
+      "issue_codes": [
+        "HOLD_NO_REMITTANCE"
+      ],
+      "partner_row_number": null,
+      "row_number": 13,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [
+        "HOLD_COUNTERPART_INVALID"
+      ],
+      "partner_row_number": null,
+      "row_number": 14,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [],
+      "partner_row_number": 12,
+      "row_number": 15,
+      "status": "MATCH_EXACT"
+    }
+  ],
+  "matched_row_pairs": [
+    {
+      "invoice_row_number": 2,
+      "remittance_row_number": 2
+    },
+    {
+      "invoice_row_number": 10,
+      "remittance_row_number": 8
+    },
+    {
+      "invoice_row_number": 12,
+      "remittance_row_number": 9
+    },
+    {
+      "invoice_row_number": 15,
+      "remittance_row_number": 12
+    }
+  ],
+  "note": "Fictional validation-only first25. HOLD does not imply a financial error; manual review required.",
+  "originals_modified": false,
+  "paid_order_or_payment_verified": false,
+  "real_client_records_used": false,
+  "remittance_rows": [
+    {
+      "issue_codes": [],
+      "partner_row_number": 2,
+      "row_number": 2,
+      "status": "MATCH_EXACT"
+    },
+    {
+      "issue_codes": [
+        "HOLD_AMOUNT_MISMATCH"
+      ],
+      "partner_row_number": null,
+      "row_number": 3,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [
+        "HOLD_CURRENCY_MISMATCH"
+      ],
+      "partner_row_number": null,
+      "row_number": 4,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [
+        "HOLD_MULTIPLE_REMITTANCES"
+      ],
+      "partner_row_number": null,
+      "row_number": 5,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [
+        "HOLD_MULTIPLE_REMITTANCES"
+      ],
+      "partner_row_number": null,
+      "row_number": 6,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [
+        "HOLD_AMBIGUOUS_ID"
+      ],
+      "partner_row_number": null,
+      "row_number": 7,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [],
+      "partner_row_number": 10,
+      "row_number": 8,
+      "status": "MATCH_EXACT"
+    },
+    {
+      "issue_codes": [],
+      "partner_row_number": 12,
+      "row_number": 9,
+      "status": "MATCH_EXACT"
+    },
+    {
+      "issue_codes": [
+        "HOLD_NO_INVOICE"
+      ],
+      "partner_row_number": null,
+      "row_number": 10,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [
+        "HOLD_INVALID_AMOUNT"
+      ],
+      "partner_row_number": null,
+      "row_number": 11,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [],
+      "partner_row_number": 15,
+      "row_number": 12,
+      "status": "MATCH_EXACT"
+    },
+    {
+      "issue_codes": [
+        "HOLD_NO_INVOICE"
+      ],
+      "partner_row_number": null,
+      "row_number": 13,
+      "status": "HOLD"
+    },
+    {
+      "issue_codes": [
+        "HOLD_MISSING_INVOICE_ID"
+      ],
+      "partner_row_number": null,
+      "row_number": 14,
+      "status": "HOLD"
+    }
+  ],
+  "report_contains_raw_supplier_or_invoice_ids": false,
+  "schema": "mira.s20.supplier_invoice_remittance.first25.reconciliation.v1",
+  "source_job_sha256": "42eab272a16111e16f501572de4dfe90456aefb8b643b5eaadb1d93b5ec3eb46",
+  "summary": {
+    "held_invoice_rows": 10,
+    "held_remittance_rows": 9,
+    "invoice_rows": 14,
+    "issue_code_counts": {
+      "HOLD_AMBIGUOUS_ID": 2,
+      "HOLD_AMOUNT_MISMATCH": 2,
+      "HOLD_COUNTERPART_INVALID": 1,
+      "HOLD_CURRENCY_MISMATCH": 2,
+      "HOLD_INVALID_AMOUNT": 1,
+      "HOLD_MISSING_INVOICE_ID": 2,
+      "HOLD_MULTIPLE_INVOICES": 2,
+      "HOLD_MULTIPLE_REMITTANCES": 3,
+      "HOLD_NO_INVOICE": 2,
+      "HOLD_NO_REMITTANCE": 4
+    },
+    "matched_pairs": 4,
+    "remittance_rows": 13,
+    "status": "HOLD_REVIEW_REQUIRED"
+  }
+}
