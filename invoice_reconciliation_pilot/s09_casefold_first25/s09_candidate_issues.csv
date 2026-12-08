@@ -1,0 +1,5 @@
+row_number,issue_code
+6,invoice_id_casefold_collision_review
+12,invoice_id_casefold_collision_review
+14,duplicate_invoice_id
+21,invoice_id_casefold_collision_review
