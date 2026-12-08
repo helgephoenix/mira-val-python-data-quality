@@ -36,7 +36,7 @@ body:
       label: Example input, output and acceptance test
       description: Fictional column names or a short pseudodata example only. No live files.
       placeholder: |
-        Input: 250 fictional rows with invoice_id, date, subtotal, tax, total.
+        Input: 250 fictional invoice rows with invoice_id, invoice_date, currency, subtotal, tax, total.
         Expected output: issues.csv and a summary with reconciled row counts.
         Acceptance: no silent row drops; invalid dates flagged; totals check to one cent.
     validations:
