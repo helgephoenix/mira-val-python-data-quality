@@ -64,6 +64,9 @@ jobs:
       - name: S27 Alpha 0.2 synthetic first25 public proof (50+ tests)
         working-directory: docs/alpha-first25
         run: python -B -m unittest -v test_s27_first25
+      - name: S31 synthetic original-preserving first25 before/after audit (50+ tests)
+        working-directory: docs/alpha-first25
+        run: python -B -m unittest -v test_s31_before_after
       - name: Public landing page structure (7 tests)
         working-directory: docs
         run: python -B -m unittest -v test_site
