@@ -1,0 +1,216 @@
+{
+  "buyerMessagesSent": 0,
+  "columnsChecked": [
+    "id",
+    "name",
+    "email"
+  ],
+  "holdRowNumbers": [
+    10,
+    14,
+    21
+  ],
+  "neverModifiedOriginal": true,
+  "noBuyerOrFundedOrder": true,
+  "noModelCalls": true,
+  "noNetworkRuntime": true,
+  "noUpload": true,
+  "notAClientDeliverable": true,
+  "origin": "Native Windows Mira Val Alpha 0.2 local CSV audit",
+  "originalImmutableReceiptSHA256": "b261ed58c7f4533790643107fc29fa7567e7b2166458b15bee0ad2f0b4125645",
+  "originalJobManifestSHA256": "ffcf7c50d22594265524aef893d0232b9787d39e5920f85cca9ec3d41400bb16",
+  "originalReportSHA256": "f960a87e7545aeef8e3307fc65974ed125d5ae64588047405474556d7ef4b7c4",
+  "originalSourceSHA256": "4a2e472e78e9c73666c64fe31c0b19e25aeda62bec25487742e5340a86fa8de0",
+  "ownerTaskSHA256": "d699d8b1ebf2446e500f4563a6d4c6afea7ef5af2e44d4036984fcfcb10b9231",
+  "privacyBoundary": "Fictional names and .invalid addresses only; display omits values; never upload real data.",
+  "results": [
+    {
+      "csvLine": 2,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 1,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 3,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 2,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 4,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 3,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 5,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 4,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 6,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 5,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 7,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 6,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 8,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 7,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 9,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 8,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 10,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 9,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 11,
+      "issueCodes": [
+        "DUPLICATE_PRIMARY_KEY"
+      ],
+      "note": "Repeated row identifier",
+      "row": 10,
+      "status": "HOLD"
+    },
+    {
+      "csvLine": 12,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 11,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 13,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 12,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 14,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 13,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 15,
+      "issueCodes": [
+        "MISSING_email"
+      ],
+      "note": "Required synthetic field missing",
+      "row": 14,
+      "status": "HOLD"
+    },
+    {
+      "csvLine": 16,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 15,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 17,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 16,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 18,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 17,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 19,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 18,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 20,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 19,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 21,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 20,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 22,
+      "issueCodes": [
+        "UNSAFE_FORMULA_name"
+      ],
+      "note": "Formula-like value (unsafe to open in a spreadsheet)",
+      "row": 21,
+      "status": "HOLD"
+    },
+    {
+      "csvLine": 23,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 22,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 24,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 23,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 25,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 24,
+      "status": "PASS"
+    },
+    {
+      "csvLine": 26,
+      "issueCodes": [],
+      "note": "No issue in the agreed two-field audit",
+      "row": 25,
+      "status": "PASS"
+    }
+  ],
+  "rowsAudited": 25,
+  "rowsHeld": 3,
+  "rowsPassed": 22,
+  "schema": "mira.alpha.s27.public.fictional_first25.v1",
+  "sourceIsInertTextFile": true,
+  "status": "DONE_WITH_HOLDS",
+  "syntheticOnly": true
+}
