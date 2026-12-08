@@ -41,11 +41,10 @@ class CsvDedupeTests(unittest.TestCase):
         out,r=dedupe([self.a,richer],self.cols,key_fields=["sku","title","price"])
         self.assertEqual(out[0],richer)
         self.assertEqual((r["removed_rows"],r["more_complete_replacements"]),(1,1))
-    def test_keyed_tie_keeps_earlier(self):
+    def test_keyed_conflicting_tie_holds_instead_of_silent_deletion(self):
         alt={**self.a,"color":"green"}
-        out,r=dedupe([self.a,alt],self.cols,key_fields=["sku"])
-        self.assertEqual(out[0],self.a)
-        self.assertEqual(r["more_complete_replacements"],0)
+        with self.assertRaisesRegex(ValueError,"HOLD_AMBIGUOUS_KEY_COLLISION"):
+            dedupe([self.a,alt],self.cols,key_fields=["sku"])
     def test_empty_key_row_never_deleted(self):
         no_sku={**self.a,"sku":""}
         out,r=dedupe([no_sku,no_sku],self.cols,key_fields=["sku"])
@@ -117,5 +116,62 @@ class CsvDedupeTests(unittest.TestCase):
         o,r=dedupe([self.a,self.a],self.cols)
         self.assertFalse(r["case_insensitive"])
         self.assertEqual(r["mode"],"exact_full_row")
+
+
+    def test_keyed_conflicting_price_holds(self):
+        conflicting={**self.a,"price":"3.00"}
+        with self.assertRaisesRegex(ValueError,"HOLD_AMBIGUOUS_KEY_COLLISION"):
+            dedupe([self.a,conflicting],self.cols,key_fields=["sku"])
+
+    def test_keyed_conflicting_title_holds(self):
+        conflicting={**self.a,"title":"Different invented product"}
+        with self.assertRaisesRegex(ValueError,"HOLD_AMBIGUOUS_KEY_COLLISION"):
+            dedupe([self.a,conflicting],self.cols,key_fields=["sku"])
+
+    def test_keyed_complementary_incomplete_records_hold(self):
+        left={**self.a,"color":"","notes":"one"}
+        right={**self.a,"color":"blue","notes":""}
+        with self.assertRaisesRegex(ValueError,"HOLD_AMBIGUOUS_KEY_COLLISION"):
+            dedupe([left,right],self.cols,key_fields=["sku"])
+
+    def test_keyed_identical_records_still_merge(self):
+        out,r=dedupe([self.a,self.a.copy()],self.cols,key_fields=["sku"])
+        self.assertEqual((out,r["removed_rows"]),([self.a],1))
+
+    def test_keyed_strict_superset_still_replaces(self):
+        partial={**self.a,"notes":"","color":""}
+        complete={**self.a,"notes":"synthetic note"}
+        out,r=dedupe([partial,complete],self.cols,key_fields=["sku"])
+        self.assertEqual(out,[complete])
+        self.assertEqual(r["more_complete_replacements"],1)
+
+    def test_keyed_reverse_strict_superset_keeps_first(self):
+        partial={**self.a,"notes":"","color":""}
+        complete={**self.a,"notes":"synthetic note"}
+        out,r=dedupe([complete,partial],self.cols,key_fields=["sku"])
+        self.assertEqual(out,[complete])
+        self.assertEqual(r["more_complete_replacements"],0)
+
+    def test_keyed_hold_does_not_expose_values_in_error(self):
+        conflicting={**self.a,"price":"SECRET_FICTIONAL_PRICE_23"}
+        try:
+            dedupe([self.a,conflicting],self.cols,key_fields=["sku"])
+        except ValueError as exc:
+            self.assertIn("HOLD_AMBIGUOUS_KEY_COLLISION",str(exc))
+            self.assertNotIn("SECRET_FICTIONAL_PRICE_23",str(exc))
+        else:
+            self.fail("Ambiguity must fail closed")
+
+    def test_keyed_conflict_cli_preserves_input_and_outputs_absent(self):
+        with tempfile.TemporaryDirectory() as d:
+            src=Path(d)/"synthetic-conflict.csv"
+            dst=Path(d)/"candidate.csv"
+            src.write_text("sku,title,price,color,notes\nSYN-001,Pen,12.50,blue,\nSYN-001,Pen,13.00,blue,\n",encoding="utf-8")
+            prior=sha256_file(src)
+            with self.assertRaisesRegex(ValueError,"HOLD_AMBIGUOUS_KEY_COLLISION"):
+                run([str(src),str(dst),"--key-fields","sku"])
+            self.assertEqual(sha256_file(src),prior)
+            self.assertFalse(dst.exists())
+            self.assertFalse(dst.with_suffix(".csv.report.json").exists())
 
 if __name__=="__main__":unittest.main(verbosity=1)
