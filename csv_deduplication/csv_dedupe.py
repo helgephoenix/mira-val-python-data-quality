@@ -59,10 +59,28 @@ def dedupe(rows: list[dict[str,str]], cols: list[str], *,
             kept.append(row.copy())
             kept_positions.append(source_index)
             continue
-        dropped += 1
         pos = seen[identifier]
+        if key_fields:
+            # One keyed record may replace another only if it preserves EVERY
+            # nonblank, non-key value from both. Conflicting values and two
+            # complementary incomplete records require explicit human review.
+            # Report record positions only: never print or leak cell values.
+            nonkeys = [col for col in cols if col not in key_fields]
+            prior = kept[pos]
+            def contains_all_nonblank(candidate: dict[str, str],
+                                      other: dict[str, str]) -> bool:
+                return all(not other[col].strip() or
+                           candidate[col] == other[col] for col in nonkeys)
+            if not (contains_all_nonblank(prior, row) or
+                    contains_all_nonblank(row, prior)):
+                raise ValueError(
+                    "HOLD_AMBIGUOUS_KEY_COLLISION: "
+                    f"records {kept_positions[pos] + 1},{source_index + 1}; "
+                    "no rows deleted")
+        dropped += 1
         if key_fields and completeness(row) > completeness(kept[pos]):
             kept[pos] = row.copy()
+            kept_positions[pos] = source_index
             replacements += 1
     report = {
         "mode": "business_key_best_row" if key_fields else "exact_full_row",
