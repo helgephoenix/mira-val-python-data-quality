@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: CSV deduplication (24 tests)
+      - name: CSV deduplication (32 tests)
         working-directory: csv_deduplication
         run: python -B -m unittest -v test_csv_dedupe
       - name: CRM contact consolidation (13 tests)
