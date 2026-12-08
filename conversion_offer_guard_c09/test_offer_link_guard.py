@@ -282,5 +282,70 @@ class ConversionQA(unittest.TestCase):
   for marker in ("urllib.request","socket.socket(","smtplib.SMTP","requests.post(","subprocess.run("):
    self.assertNotIn(marker,source)
 
+
+# S17 one proven buyer-conversion defect: public issue dropdown previously
+# bundled Excel/XLSX into a USD29 offer intended exclusively for UTF-8 CSV.
+ISSUE_FORM=(REPO/".github"/"ISSUE_TEMPLATE"/"paid_pilot_enquiry.yml").read_bytes()
+PAID_TERMS=(REPO/"PAID_PILOTS.md").read_text("utf-8")
+CSV_SCOPE=CSV_DOC.decode("utf-8")
+INVOICE_SCOPE=INV_DOC.decode("utf-8")
+S17_CSV='CSV import rescue (one UTF-8 CSV; from USD 29)'
+S17_XLSX='Excel/XLSX cleanup or conversion (separate quote; not included in USD 29 CSV pilot)'
+S17_OLD='CSV / Excel import cleanup (entry pilot from USD 29)'
+def s17_scope_contract(blob:bytes)->bool:
+ try:source=blob.decode("utf-8")
+ except UnicodeDecodeError:return False
+ return (source.count('        - "'+S17_CSV+'"')==1
+         and source.count('        - "'+S17_XLSX+'"')==1
+         and S17_OLD not in source)
+
+class S17BuyerConversionScope(unittest.TestCase):
+ def test_45_public_dropdown_two_distinct_services(self):
+  self.assertTrue(s17_scope_contract(ISSUE_FORM))
+ def test_46_legacy_price_conflation_absent(self):
+  self.assertNotIn(S17_OLD,ISSUE_FORM.decode("utf-8"))
+ def test_47_usd29_one_csv_file_explicit(self):
+  self.assertIn("one UTF-8 CSV; from USD 29",ISSUE_FORM.decode("utf-8"))
+ def test_48_excel_separately_quoted(self):
+  self.assertIn("Excel/XLSX cleanup or conversion (separate quote",ISSUE_FORM.decode("utf-8"))
+ def test_49_excel_not_automatically_usd29(self):
+  self.assertIn("not included in USD 29 CSV pilot",ISSUE_FORM.decode("utf-8"))
+ def test_50_published_csv29_contract_untouched(self):
+  self.assertIn("Entry-level paid pilot — USD 29",PAID_TERMS)
+  self.assertIn("one client-authorized UTF-8 CSV",CSV_SCOPE)
+ def test_51_original_terms_exclude_proprietary_excel(self):
+  self.assertIn("proprietary Excel/macros",PAID_TERMS)
+ def test_52_invoice_49_stays_its_own_scope(self):
+  self.assertIn('Invoice CSV validation (from USD 49)',ISSUE_FORM.decode("utf-8"))
+  self.assertIn("from USD 49 for one authorized invoice CSV validation only",INVOICE_SCOPE)
+ def test_53_budget_undecided_is_still_supported(self):
+  self.assertIn('"Need a quote before deciding"',ISSUE_FORM.decode("utf-8"))
+ def test_54_public_privacy_disclosure_retained(self):
+  source=ISSUE_FORM.decode("utf-8")
+  for marker in ("This request is PUBLIC","Do not include names of customers",
+                 "Do not include", "real invoices","credentials",
+                 "Use fictional or redacted examples only"):
+   self.assertIn(marker,source)
+ def test_55_not_an_order_or_funded_engagement(self):
+  self.assertIn("no order is accepted, funded, or started by submitting it",ISSUE_FORM.decode("utf-8"))
+ def test_56_no_login_quote_route_retained(self):
+  landing=HTML.decode("utf-8")
+  self.assertIn("Email for a quote (no GitHub account)",landing)
+  self.assertIn("mailto:miravaloff@gmail.com?subject=Mira%20Val%20pilot%20quote",landing)
+ def test_57_mutated_old_wrong_option_fails_guard(self):
+  mutated=ISSUE_FORM.replace(('        - "'+S17_XLSX+'"').encode(),
+      ('        - "'+S17_OLD+'"').encode())
+  self.assertFalse(s17_scope_contract(mutated))
+ def test_58_mutated_missing_excel_service_fails_guard(self):
+  mutated=ISSUE_FORM.replace(('        - "'+S17_XLSX+'"').encode(),b'')
+  self.assertFalse(s17_scope_contract(mutated))
+ def test_59_mutated_excess_excel_price_claim_fails_guard(self):
+  mutated=ISSUE_FORM.replace(('        - "'+S17_XLSX+'"').encode(),
+       b'        - "Excel/XLSX cleanup (from USD 29)"')
+  self.assertFalse(s17_scope_contract(mutated))
+ def test_60_public_form_source_is_synthetic_only(self):
+  source=ISSUE_FORM.decode("utf-8")
+  self.assertIn("Use fictional or redacted examples only.",source)
+
 if __name__=="__main__":
  unittest.main(verbosity=2)

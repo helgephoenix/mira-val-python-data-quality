@@ -14,7 +14,8 @@ body:
       label: Service
       description: Choose the nearest fit. Final scope and price are confirmed in writing.
       options:
-        - "CSV / Excel import cleanup (entry pilot from USD 29)"
+        - "CSV import rescue (one UTF-8 CSV; from USD 29)"
+        - "Excel/XLSX cleanup or conversion (separate quote; not included in USD 29 CSV pilot)"
         - "Invoice CSV validation (from USD 49)"
         - "QA regression matrix or reproducible bug report"
         - "Small Python script / data conversion / bug fix"
