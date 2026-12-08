@@ -12,6 +12,10 @@ A USD 29 first milestone covers **one authorized UTF-8 CSV** (maximum **500 rows
 For a quote, name the importer, approximate size and error, and desired outcome. **Budget and deadline are optional; acceptance criteria can be proposed together.** Use only **fictional or redacted examples**. Do not send customer records, credentials, personal information or private invoices in an initial enquiry. Price, timetable, authorized handling and protected funding require **written agreement before any real-data work**. No availability or result is guaranteed.
 <!-- A57_PUBLIC_OWNED_INBOUND_CTA_END -->
 
+<!-- A59_SALES_MIS_DEMO_START -->
+**See one actual executable, fictional data-quality demonstration:** [20-row daily sales MIS audit — before/after, row-level differences and fail-closed HOLD](demos/a59_sales_mis_20row/README.md). The demo checks transaction-key duplicates, ambiguous dates and USD/EUR values; 8 of 20 example rows correctly remain on HOLD and no clean master is published until a **separate fictional review** resolves them. A **$49 fixed validation-only first milestone** can be quoted separately; it does not include an Excel Power Query/VBA dashboard. The demo has **60/60 + 60/60 native Windows Python 3.12 checks**, uses only invented data and **is not previous client work or proof of funding**. The linked no-login email opens **UNSENT** and requires the visitor's choice to send.
+<!-- A59_SALES_MIS_DEMO_END -->
+
 ## Invoice CSV reconciliation pilot — from USD 49
 
 **Validation only.** For one client-authorized UTF-8 invoice CSV of up to **500 rows, 20 columns and 1 MB**, we can review duplicate invoice IDs, ISO dates, 3-letter currency codes, cent-accurate subtotal/tax/total arithmetic, and report missing or invalid values. The client keeps their unmodified original. The agreed output is an issues CSV (row numbers and issue codes, without copying sensitive values) plus a checksum-backed JSON summary and three acceptance checks. Any correction, tax-specific logic or business-system integration requires separate written agreement.
