@@ -93,7 +93,8 @@ class ConversionQA(unittest.TestCase):
   self.assertEqual(status(inspect(inv_doc=changed)[0],"invoice_49","PRICE"),"HOLD")
 
  def test_12_invoice_size_limit_missing_detected(self):
-  changed=mutate(HTML,"500 rows / 20 columns / 1 MB","500 rows / 20 columns")
+  changed=mutate(HTML,"Validation for one authorized UTF-8 invoice CSV (up to 500 rows / 20 columns / 1 MB):",
+                 "Validation for one authorized UTF-8 invoice CSV (up to 500 rows / 20 columns):")
   self.assertEqual(status(inspect(changed)[0],"invoice_49","SCOPE"),"HOLD")
 
  def test_13_csv_row_limit_mutation_detected(self):
@@ -101,8 +102,8 @@ class ConversionQA(unittest.TestCase):
   self.assertEqual(status(inspect(changed)[0],"csv_29","SCOPE"),"HOLD")
 
  def test_14_invoice_row_limit_mutation_detected(self):
-  changed=mutate(HTML,"up to 500 rows / 20 columns / 1 MB",
-                 "up to 999 rows / 20 columns / 1 MB")
+  changed=mutate(HTML,"Validation for one authorized UTF-8 invoice CSV (up to 500 rows / 20 columns / 1 MB):",
+                 "Validation for one authorized UTF-8 invoice CSV (up to 999 rows / 20 columns / 1 MB):")
   self.assertEqual(status(inspect(changed)[0],"invoice_49","SCOPE"),"HOLD")
 
  def test_15_csv_agreed_rules_mutation_detected(self):

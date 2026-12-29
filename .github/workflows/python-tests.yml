@@ -73,12 +73,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Offline event idempotency and n8n Code-node evaluation (29 tests)
+      - name: Offline event idempotency and n8n Code-node evaluation (43 tests)
         working-directory: n8n_event_qa
         run: |
           python -B build_workflow.py
           git diff --exit-code -- mira_event_qa_workflow.json
-          node --test test_event_qa.cjs test_workflow.cjs
+          node --test test_event_qa.cjs test_workflow.cjs test_event_id_conflict.cjs test_numeric_guard.cjs test_overflow_uncommitted.cjs
       - name: Public browser intake and privacy gates (15 tests)
         run: node --test docs/intake/test_logic.cjs
       - name: C10 no-upload fictional CSV quick audit (63 tests)
