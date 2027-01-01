@@ -1,0 +1,39 @@
+{
+  "files": {
+    "LICENSE": {
+      "bytes": 1073,
+      "sha256": "8e3420f1d4507dcf881cac806756057ead20cd56b5b26dfcf1bb2fe248468984"
+    },
+    "README.md": {
+      "bytes": 4456,
+      "sha256": "107f0a6bba93fd0ac822007b51c2f6dcbe34466be7bf1653287f1464eaa0c326"
+    },
+    "csv_to_event_json.py": {
+      "bytes": 5549,
+      "sha256": "9c24a62c20bd95468fc55145d74b9ac654e526c1f947bf29c18d46c2aa5b5433"
+    },
+    "demo-events.csv": {
+      "bytes": 322,
+      "sha256": "88fb1678eff53ab201824bd2c10ca2f769a0521afd3f19fc35016b0554292961"
+    },
+    "direct_event_reconcile.cjs": {
+      "bytes": 4758,
+      "sha256": "cac769e63ef85bf6da09ac1c0935b2c4d394165a3a42a2eb4d597d67cbf2f1e8"
+    },
+    "event_qa.js": {
+      "bytes": 4784,
+      "sha256": "5492c4dc21cd574ce409e4f0de03204240cb875c32abe73e93abd70e344b8493"
+    },
+    "format_reconciliation_report.py": {
+      "bytes": 13536,
+      "sha256": "d8939dc90650b6de9288fb3cfc2260b71242df3c6201469ac2d386b2b7499ed8"
+    },
+    "mira_reconcile_csv.py": {
+      "bytes": 13839,
+      "sha256": "31ff5c583f88256246aef78baba4b9971f62bcd3bf597de0a89e55d451dfdecd"
+    }
+  },
+  "schema": "mira.public-source-manifest.v1",
+  "scope": "offline-local-synthetic-demo-source",
+  "upstream_core_commit": "dcae842522feefe336b3591f919d9f39b8c030f6"
+}

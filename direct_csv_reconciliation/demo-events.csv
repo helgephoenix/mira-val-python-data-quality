@@ -1,0 +1,6 @@
+event_id,order_id,type,amount_cents,occurred_at
+sale_01,order_01,sale,7500,2026-11-28T00:00:00.000Z
+refund_02,order_02,refund,2000,2026-11-28T00:01:00.000Z
+sale_02,order_02,sale,5000,2026-11-28T00:02:00.000Z
+sale_01,order_01,sale,7500,2026-11-28T00:00:00.000Z
+refund_03,order_03,refund,1500,2026-11-28T00:04:00.000Z
